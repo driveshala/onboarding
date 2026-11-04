@@ -2,7 +2,7 @@ interface SectionWrapperProps {
   children: React.ReactNode
   id?: string
   className?: string
-  background?: 'white' | 'light' | 'blue' | 'dark'
+  background?: 'white' | 'light' | 'yellow' | 'dark'
 }
 
 export default function SectionWrapper({
@@ -14,7 +14,7 @@ export default function SectionWrapper({
   const backgrounds = {
     white: 'bg-white',
     light: 'bg-brand-surface',
-    blue: 'bg-brand-blue-light',
+    yellow: 'bg-[#FFFDF0]',
     dark: 'bg-brand-dark text-white',
   }
 

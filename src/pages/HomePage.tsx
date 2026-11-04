@@ -7,13 +7,14 @@ import ServicesSection from '../components/sections/ServicesSection'
 import WhatWeOfferSection from '../components/sections/WhatWeOfferSection'
 import AboutBrandSection from '../components/sections/AboutBrandSection'
 import FAQSection from '../components/sections/FAQSection'
+import FinalCTASection from '../components/sections/FinalCTASection'
 
 export default function HomePage() {
   return (
     <PageContainer>
       <SEOHead
-        title="DriveShala — India's #1 Driving School Booking Platform"
-        description="Learn driving from certified schools near you. Book lessons, track progress, and get licensed — all in one app. DriveShala is India's most trusted driving school platform."
+        title="DriveShala — India's Premier Driving School & Compliance Network"
+        description="Learn driving with verified motor training schools. Driving schools: register online for cloud portal access and automated WhatsApp document renewal reminders with a 30-day free trial."
         canonical="https://driveshala.com"
       />
       <Header />
@@ -23,6 +24,7 @@ export default function HomePage() {
         <WhatWeOfferSection />
         <AboutBrandSection />
         <FAQSection />
+        <FinalCTASection />
       </main>
       <Footer />
     </PageContainer>

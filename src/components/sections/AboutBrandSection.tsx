@@ -57,7 +57,7 @@ export default function AboutBrandSection() {
             </div>
 
             <div className="mt-6 h-px bg-brand-border max-w-[380px]" />
-            <p className="mt-4 text-[12px] text-brand-muted italic">India's Upcoming Driving School Platform</p>
+            <p className="mt-4 text-[12px] font-semibold tracking-wide text-brand-dark uppercase">India's Leading Motor Training School Network & Compliance Platform</p>
           </div>
         </div>
       </div>

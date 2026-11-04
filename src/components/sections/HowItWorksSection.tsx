@@ -78,7 +78,7 @@ export default function HowItWorksSection() {
             {/* Content */}
             <div className={`flex flex-col justify-center p-6 sm:p-8 lg:p-12 xl:p-16 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
               <div className="flex items-center gap-3 mb-4 sm:mb-5">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-yellow flex items-center justify-center text-[#002366] text-[13px] sm:text-[14px] font-bold group-hover:bg-brand-yellow-dark transition-colors duration-300 flex-shrink-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-yellow flex items-center justify-center text-[#0A0D14] text-[13px] sm:text-[14px] font-black group-hover:bg-brand-yellow-dark transition-colors duration-300 flex-shrink-0">
                   {item.step}
                 </div>
                 <div className="h-[2px] flex-1 bg-gradient-to-r from-brand-yellow/40 to-transparent rounded-full" />

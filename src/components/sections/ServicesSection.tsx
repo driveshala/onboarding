@@ -60,7 +60,7 @@ export default function ServicesSection() {
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-lg)' }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-sm)' }}
             >
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-brand-blue/[0.04] flex items-center justify-center text-brand-body group-hover:text-brand-yellow group-hover:bg-brand-yellow/[0.15] transition-all duration-200 mb-3 sm:mb-5">
+              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:text-[#0A0D14] group-hover:bg-[#FFD000] transition-all duration-200 mb-3 sm:mb-5">
                 {service.icon}
               </div>
               <h3 className="text-[14px] sm:text-[17px] font-bold text-brand-dark tracking-tight font-display mb-1 sm:mb-2">

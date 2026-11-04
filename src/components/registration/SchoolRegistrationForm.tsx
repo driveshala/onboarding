@@ -528,7 +528,7 @@ export default function SchoolRegistrationForm() {
                 </div>
                 {otpError && <p className="text-red-500 text-xs text-center mb-2">{otpError}</p>}
                 <button type="button" onClick={verifyOTP} disabled={otpLoading || otpCode.join('').length !== 6}
-                  className="w-full py-3 bg-brand-dark text-white rounded-xl font-bold hover:bg-blue-900 transition disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2">
+                  className="w-full py-3 bg-[#0A0D14] text-white rounded-xl font-bold hover:bg-black transition disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2">
                   {otpLoading ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
                   {otpLoading ? 'Verifying...' : 'Verify OTP'}
                 </button>
@@ -778,8 +778,8 @@ export default function SchoolRegistrationForm() {
                   {docs.docPanCard && <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">PAN ✓</span>}
                   {docs.docAadhaarCard && <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">Aadhaar ✓</span>}
                   {docs.docOwnerPhoto && <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">Photo ✓</span>}
-                  {docs.docGstCert && <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">GST ✓</span>}
-                  {docs.docBusinessReg && <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Business Reg ✓</span>}
+                  {docs.docGstCert && <span className="px-3 py-1 bg-[#FFD000]/20 text-[#0A0D14] rounded-full text-xs font-bold">GST ✓</span>}
+                  {docs.docBusinessReg && <span className="px-3 py-1 bg-[#FFD000]/20 text-[#0A0D14] rounded-full text-xs font-bold">Business Reg ✓</span>}
                 </div>
               </div>
 
@@ -823,13 +823,13 @@ export default function SchoolRegistrationForm() {
 
         {currentStep < 6 ? (
           <button type="button" onClick={handleNext}
-            className="flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold bg-brand-yellow text-brand-dark hover:bg-yellow-500 transition shadow-md text-sm cursor-pointer">
+            className="flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold bg-[#FFD000] text-[#0A0D14] hover:bg-[#E5BC00] transition shadow-md text-sm cursor-pointer">
             Next Step <ArrowRight size={18} />
           </button>
         ) : (
           <button type="button" onClick={handleSubmit} disabled={isSubmitting}
             className={`flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold transition shadow-md text-sm cursor-pointer ${
-              isSubmitting ? 'bg-gray-400 text-white cursor-not-allowed' : 'bg-brand-dark text-white hover:bg-blue-900'
+              isSubmitting ? 'bg-gray-400 text-white cursor-not-allowed' : 'bg-[#0A0D14] text-white hover:bg-black'
             }`}>
             {isSubmitting ? (
               <><Loader2 size={18} className="animate-spin" /> Submitting...</>

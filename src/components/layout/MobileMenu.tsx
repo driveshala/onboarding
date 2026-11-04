@@ -32,7 +32,7 @@ export default function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProp
 
       {/* Full-screen panel */}
       <div
-        className={`fixed inset-0 bg-brand-blue-deeper z-50 transition-all duration-400 lg:hidden ${
+        className={`fixed inset-0 bg-[#0A0D14] z-50 transition-all duration-400 lg:hidden ${
           isOpen
             ? 'opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
@@ -44,13 +44,13 @@ export default function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProp
       >
         <div className="flex flex-col h-full safe-bottom">
           {/* Header */}
-          <div className="flex items-center justify-between px-5 h-[64px] border-b border-brand-border-light/10 flex-shrink-0">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-white border border-brand-border flex items-center justify-center shadow-[0_2px_6px_rgba(0,0,0,0.05)]">
-                <img src="/logo.png" alt="DriveShala" className="h-5 w-5 object-contain" />
+          <div className="flex items-center justify-between px-5 h-[64px] border-b border-white/10 flex-shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-black border border-[#FFD000]/40 flex items-center justify-center p-1.5 shadow-sm">
+                <img src="/logo/symbol-yellow-transparent.svg" alt="DriveShala" className="h-5 w-5 object-contain" />
               </div>
-              <span className="text-[18px] font-extrabold tracking-[-0.02em] text-white font-display">
-                Drive<span className="text-brand-yellow">Shala</span>
+              <span className="text-[18px] font-black tracking-[-0.03em] text-white font-display">
+                Drive<span className="text-[#FFD000]">Shala</span>
               </span>
             </div>
             <button
@@ -77,7 +77,7 @@ export default function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProp
                         isOpen ? 'menu-link-enter' : ''
                       } ${
                         location.pathname === link.href
-                          ? 'text-brand-yellow bg-brand-yellow/10 font-semibold'
+                          ? 'text-[#FFD000] bg-[#FFD000]/10 font-semibold'
                           : 'text-white hover:bg-white/10 active:bg-white/10'
                       }`}
                       style={isOpen ? { animationDelay: `${60 + i * 40}ms` } : {}}
@@ -102,21 +102,15 @@ export default function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProp
           </nav>
 
           {/* CTA — slides up */}
-          <div className={`px-5 pb-6 pt-3 border-t border-brand-border-light/10 space-y-3 flex-shrink-0 ${isOpen ? 'menu-cta-enter' : ''}`}
+          <div className={`px-5 pb-6 pt-3 border-t border-white/10 space-y-3 flex-shrink-0 ${isOpen ? 'menu-cta-enter' : ''}`}
                style={isOpen ? { animationDelay: '320ms' } : {}}>
-            <button
-              onClick={() => {
-                onClose()
-                setTimeout(() => {
-                  const el = document.getElementById('home')
-                  if (el) el.scrollIntoView({ behavior: 'smooth' })
-                }, 100)
-              }}
-              className="btn-primary w-full text-[15px] py-4 rounded-2xl"
+            <Link
+              to="/register-school"
+              onClick={onClose}
+              className="btn-primary w-full text-[15px] py-4 rounded-2xl font-bold text-center block"
             >
-              Find Driving Schools
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </button>
+              Register Driving School →
+            </Link>
             <Link
               to="/contact"
               onClick={onClose}

@@ -60,43 +60,42 @@ export default function Header() {
             {/* Logo */}
             <Link
               to="/"
-              className="flex items-center gap-2.5 group flex-shrink-0"
+              className="flex items-center gap-3 group flex-shrink-0"
               aria-label="DriveShala Home"
               onClick={(e) => {
                 if (location.pathname === '/') {
                   e.preventDefault()
                   window.scrollTo({ top: 0, behavior: 'smooth' })
-                  window.location.reload()
                 }
               }}
             >
-              <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-white border border-brand-border flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform duration-500 group-hover:scale-110">
+              <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-[#0A0D14] border border-[#FFD000]/40 flex items-center justify-center p-1.5 shadow-[0_2px_12px_rgba(255,208,0,0.2)] transition-all duration-300 group-hover:border-[#FFD000] group-hover:scale-105">
                 <img
-                  src="/logo.png"
+                  src="/logo/symbol-yellow-transparent.svg"
                   alt="DriveShala"
                   className="h-6 w-6 lg:h-7 lg:w-7 object-contain"
                 />
               </div>
-              <span className="text-[20px] lg:text-[22px] font-extrabold tracking-[-0.02em] text-white font-display">
-                Drive<span className="text-brand-yellow">Shala</span>
+              <span className="text-[20px] lg:text-[22px] font-black tracking-[-0.03em] text-white font-display">
+                Drive<span className="text-[#FFD000]">Shala</span>
               </span>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
               {navLinks.map((link) => (
                 link.href.startsWith('/') && !link.href.startsWith('/#') ? (
                   <Link
                     key={link.label}
                     to={link.href}
-                    className={`relative px-4 py-2 text-[14px] font-medium transition-colors duration-300 rounded-lg group ${
+                    className={`relative px-3.5 py-2 text-[14px] font-medium transition-colors duration-200 rounded-lg group ${
                       location.pathname === link.href
-                        ? 'text-brand-yellow font-semibold'
-                        : 'text-white hover:text-brand-yellow'
+                        ? 'text-[#FFD000] font-semibold'
+                        : 'text-white/90 hover:text-[#FFD000]'
                     }`}
                   >
                     {link.label}
-                    <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-brand-yellow rounded-full transition-all duration-300 ${
+                    <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#FFD000] rounded-full transition-all duration-200 ${
                       location.pathname === link.href ? 'w-5' : 'w-0 group-hover:w-5'
                     }`} />
                   </Link>
@@ -105,10 +104,10 @@ export default function Header() {
                     key={link.label}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="relative px-4 py-2 text-[14px] font-medium text-white hover:text-brand-yellow transition-colors duration-300 rounded-lg group"
+                    className="relative px-3.5 py-2 text-[14px] font-medium text-white/90 hover:text-[#FFD000] transition-colors duration-200 rounded-lg group"
                   >
                     {link.label}
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-brand-yellow rounded-full transition-all duration-300 group-hover:w-5" />
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-[#FFD000] rounded-full transition-all duration-200 group-hover:w-5" />
                   </a>
                 )
               ))}
@@ -116,19 +115,15 @@ export default function Header() {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
-              <button
-                onClick={() => {
-                  const el = document.getElementById('home')
-                  if (el) el.scrollIntoView({ behavior: 'smooth' })
-                  else navigate('/')
-                }}
-                className="btn-primary py-2.5 px-5 text-[13px] rounded-lg"
+              <Link
+                to="/register-school"
+                className="btn-primary py-2.5 px-5 text-[13px] rounded-xl font-bold tracking-tight shadow-sm"
               >
-                Find Schools
+                Register School
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="ml-0.5">
-                  <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-              </button>
+              </Link>
             </div>
 
             {/* Mobile Menu Toggle */}

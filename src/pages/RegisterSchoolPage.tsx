@@ -16,46 +16,44 @@ export default function RegisterSchoolPage() {
 
       <main className="flex-grow pb-24">
         {/* ── Premium Hero Section ── */}
-        <div className="relative bg-brand-dark text-white pt-28 sm:pt-32 pb-28 sm:pb-32 overflow-hidden">
-          {/* Background elements */}
-          <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-2/5 h-full bg-gradient-to-l from-brand-yellow/8 to-transparent" />
-            <div className="absolute bottom-0 left-0 w-1/3 h-3/4 bg-gradient-to-tr from-brand-blue/30 to-transparent rounded-tr-[120px]" />
-            <div className="absolute top-20 left-10 w-72 h-72 bg-brand-yellow/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-10 right-20 w-56 h-56 bg-brand-blue/10 rounded-full blur-3xl" />
-          </div>
-          {/* Grid pattern */}
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'radial-gradient(rgba(245,166,35,0.06) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }} />
+        <div className="relative bg-[#0A0D14] text-white pt-28 sm:pt-36 pb-28 sm:pb-36 overflow-hidden border-b border-white/10">
+          {/* Subtle architectural background */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(255,208,0,0.1),transparent_75%)]" />
+          <div
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(255,208,0,0.2) 1px, transparent 1px)',
+              backgroundSize: '24px 24px',
+            }}
+          />
 
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-yellow/15 rounded-full text-brand-yellow text-xs font-bold uppercase tracking-wider mb-5">
-              <Award size={14} /> Join India's Largest Network
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FFD000]/15 border border-[#FFD000]/40 rounded-full text-[#FFD000] text-xs font-bold uppercase tracking-wider mb-5">
+              <Award size={14} className="text-[#FFD000]" />
+              Official Motor Training School Onboarding
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-5 leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-5 leading-tight font-display">
               Register Your <br className="hidden sm:block" />
-              <span className="text-brand-yellow">Driving School</span>
+              <span className="text-[#FFD000]">Driving School</span>
             </h1>
-            <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
-              Grow your business with DriveShala's digital platform. Reach thousands of students, manage bookings, and build your brand online.
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+              Join India's verified driving school network. Receive direct student admissions, automate WhatsApp document renewal reminders, and streamline candidate RTO scheduling.
             </p>
 
             {/* Trust Indicators */}
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-5">
               {[
-                { icon: ShieldCheck, text: 'Verified Listing', desc: 'Build trust' },
-                { icon: Clock, text: '48hr Verification', desc: 'Quick process' },
-                { icon: MapPin, text: 'Pan India', desc: 'All states' },
+                { icon: ShieldCheck, text: 'RTO Certified Listing', desc: 'Motor Vehicles Act compliant' },
+                { icon: Clock, text: '48hr Fast Verification', desc: 'Quick RTO document audit' },
+                { icon: MapPin, text: 'Pan-India Coverage', desc: 'All state transport offices' },
               ].map((item, i) => (
-                <div key={i} className="flex items-center gap-2.5 px-4 py-2.5 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-                  <div className="w-9 h-9 bg-brand-yellow/15 rounded-lg flex items-center justify-center">
-                    <item.icon size={16} className="text-brand-yellow" />
+                <div key={i} className="flex items-center gap-3 px-4 py-2.5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 shadow-sm">
+                  <div className="w-9 h-9 bg-[#FFD000]/15 border border-[#FFD000]/30 rounded-lg flex items-center justify-center">
+                    <item.icon size={17} className="text-[#FFD000]" />
                   </div>
                   <div className="text-left">
                     <p className="text-white text-sm font-bold leading-tight">{item.text}</p>
-                    <p className="text-gray-400 text-[11px]">{item.desc}</p>
+                    <p className="text-slate-400 text-[11px] mt-0.5">{item.desc}</p>
                   </div>
                 </div>
               ))}

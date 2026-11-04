@@ -3,13 +3,34 @@ import { Link } from 'react-router-dom'
 import useScrollReveal from '../../hooks/useScrollReveal'
 
 const faqs = [
-  { q: 'What is DriveShala?', a: 'DriveShala is India\'s premier driving school booking platform. We help learners discover trusted driving schools, book lessons effortlessly, and manage their entire driving education journey from one elegant interface.' },
-  { q: 'How does DriveShala help learners?', a: 'DriveShala removes the complexity from learning to drive. Instead of phone calls and scattered schedules, learners get a streamlined digital experience with real-time booking, transparent pricing, and smart reminders — all from their phone.' },
-  { q: 'What courses are available?', a: 'Beginner Driving, Advanced Driving, License Assistance for LLR and driving license processes, Refresher Courses for those returning after a break, and access to Personal Instructors near you.' },
-  { q: 'Is the app available on Android and iPhone?', a: 'DriveShala is being built for both Android and iOS. The app will be available for free on Google Play Store and Apple App Store once launched.' },
-  { q: 'When will the app launch?', a: 'DriveShala is in its final stages of development and will be launching soon. Our team is focused on delivering a polished, high-quality product.' },
-  { q: 'How do I find driving schools near me?', a: 'Enter your location, select your course type, choose a date, and we will show you the best verified driving schools near you with transparent pricing and ratings.' },
-  { q: 'Are the driving schools verified?', a: 'Yes. Every school on DriveShala goes through rigorous verification — licensing, vehicle safety, instructor credentials, and training quality.' },
+  {
+    q: 'What is DriveShala?',
+    a: 'DriveShala is India\'s premier mobility training and school compliance network. We connect learners with verified Motor Training Schools, provide students with structured lesson tracking, and equip driving schools with a comprehensive cloud portal for admissions and automated document renewals.',
+  },
+  {
+    q: 'How do Driving Schools onboard with DriveShala?',
+    a: 'Driving schools can register directly via our online onboarding portal (/register-school). Following verification of RTO licensing and fleet details by our verification team, your school portal account is approved with instant access to student admissions and document tracking.',
+  },
+  {
+    q: 'What is the 30-Day Free Trial on Document Renewal Reminders?',
+    a: 'Every newly onboarded driving school receives 30 days of full, unrestricted access to the automated Document Renewal Reminder service. You can upload vehicle fitness certificates, insurance, PUC, LL/DL, and commercial permit renewals with automated WhatsApp alerts.',
+  },
+  {
+    q: 'What document categories are supported by the compliance vault?',
+    a: 'The DriveShala compliance suite tracks expiration timelines and sends WhatsApp alerts for Learner Licenses (LL), Permanent Driving Licenses (DL), Vehicle Insurance, Fitness Certificates, Pollution Under Control (PUC), and commercial Permit Renewals.',
+  },
+  {
+    q: 'How does DriveShala help learners?',
+    a: 'DriveShala replaces chaotic scheduling and phone calls with structured, high-quality driving education. Learners find RTO-certified schools in their pin code, track curriculum progress, and prepare thoroughly for the practical driving test.',
+  },
+  {
+    q: 'What training courses can students book?',
+    a: 'Complete Beginner Driving, Defensive Driving, License Assistance for Learner and Driving License tests, Refresher Courses for experienced drivers returning to traffic, and Personal Instructor 1-on-1 sessions.',
+  },
+  {
+    q: 'Are all partner driving schools certified?',
+    a: 'Yes. Every school on DriveShala undergoes stringent verification of their RTO training license, dual-control vehicle fitness, instructor badges, and safety equipment.',
+  },
 ]
 
 export default function FAQSection() {
@@ -23,12 +44,14 @@ export default function FAQSection() {
         <div className="max-w-[760px] mx-auto">
 
           <div ref={headerRef} className={`text-center mb-8 sm:mb-12 reveal-hidden ${headerVisible ? 'reveal-visible' : ''}`}>
-            <p className="text-[11px] sm:text-[12px] font-semibold text-brand-yellow tracking-[0.14em] uppercase mb-3">Support</p>
+            <p className="text-[11px] sm:text-[12px] font-semibold text-[#0A0D14] bg-[#FFD000]/30 px-3 py-1 rounded-md inline-block tracking-[0.14em] uppercase mb-3">
+              Knowledge Base
+            </p>
             <h2 className="font-display text-[24px] sm:text-[34px] lg:text-[44px] font-extrabold leading-[1.1] tracking-[-0.025em] text-brand-dark">
               Frequently Asked Questions
             </h2>
-            <p className="mt-3 text-[13px] sm:text-[15px] text-brand-body leading-[1.7] max-w-[400px] mx-auto">
-              Everything you need to know about DriveShala.
+            <p className="mt-3 text-[13px] sm:text-[15px] text-brand-body leading-[1.7] max-w-[440px] mx-auto">
+              Everything you need to know about DriveShala for schools, learners, and instructors.
             </p>
           </div>
 
@@ -39,30 +62,30 @@ export default function FAQSection() {
                 <div
                   key={index}
                   className={`bg-white rounded-xl border transition-all duration-200 reveal-hidden reveal-delay-${Math.min(index + 1, 6)} ${listVisible ? 'reveal-visible' : ''} ${
-                    isOpen ? 'border-brand-yellow border-l-[3px]' : 'border-brand-border border-l-[3px]'
+                    isOpen ? 'border-[#0A0D14] border-l-[4px]' : 'border-brand-border border-l-[3px]'
                   }`}
                   style={isOpen ? { boxShadow: 'var(--shadow-md)' } : {}}
                 >
                   <button
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="w-full flex items-center gap-3 px-4 sm:px-6 py-4 text-left cursor-pointer group"
+                    className="w-full flex items-center gap-3 px-4 sm:px-6 py-4 sm:py-5 text-left cursor-pointer group"
                     aria-expanded={isOpen}
                   >
                     <span className="text-[11px] sm:text-[12px] font-bold text-brand-muted font-display w-5 sm:w-6 flex-shrink-0">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span className={`flex-1 text-[14px] sm:text-[15px] font-semibold transition-colors duration-200 ${
-                      isOpen ? 'text-brand-dark' : 'text-brand-dark hover:text-brand-yellow'
+                      isOpen ? 'text-brand-dark' : 'text-brand-dark group-hover:text-black'
                     }`}>
                       {faq.q}
                     </span>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`flex-shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-90' : ''}`}>
-                      <path d="M6 4l4 4-4 4" stroke={isOpen ? 'var(--color-brand-yellow)' : '#6B7A99'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      <path d="M6 4l4 4-4 4" stroke="#0A0D14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </button>
                   <div className={`accordion-grid ${isOpen ? 'open' : ''}`}>
                     <div className="accordion-inner">
-                      <div className="px-4 sm:px-6 pb-4 pl-[44px] sm:pl-[60px] text-[13px] sm:text-[14px] text-brand-body leading-[1.7]">
+                      <div className="px-4 sm:px-6 pb-4 sm:pb-5 pl-[44px] sm:pl-[60px] text-[13px] sm:text-[14px] text-brand-body leading-[1.75]">
                         {faq.a}
                       </div>
                     </div>
@@ -73,11 +96,15 @@ export default function FAQSection() {
           </div>
 
           <div className={`mt-8 sm:mt-10 text-center reveal-hidden ${listVisible ? 'reveal-visible' : ''}`} style={{ transitionDelay: '0.4s' }}>
-            <p className="text-[13px] sm:text-[14px] text-brand-body mb-3">Still have questions?</p>
-            <Link to="/contact" className="btn-outline py-3 px-6 text-[14px]">
-              Contact Us
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </Link>
+            <p className="text-[13px] sm:text-[14px] text-brand-body mb-3">Looking to onboard your school or have further questions?</p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link to="/register-school" className="btn-primary py-3 px-6 text-[14px]">
+                Register Driving School
+              </Link>
+              <Link to="/contact" className="btn-outline py-3 px-6 text-[14px]">
+                Contact Support
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ export function GooglePlayBadge({ className = '' }: { className?: string }) {
       <defs>
         <linearGradient id="gp_grad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#00C3FF" />
-          <stop offset="100%" stopColor="#002366" />
+          <stop offset="100%" stopColor="#0A0D14" />
         </linearGradient>
       </defs>
       <rect width="135" height="40" rx="5" fill="#000" />
