@@ -4,33 +4,14 @@ import SEOHead from '../components/ui/SEOHead'
 import PageContainer from '../components/layout/PageContainer'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
-import SectionWrapper from '../components/layout/SectionWrapper'
 
 const instructorFaqs = [
-  {
-    q: 'Who is eligible to become a DriveShala Instructor?',
-    a: 'Any certified driving instructor with valid commercial driving credentials, a spotless driving record, and a passion for teaching modern, defensive driving techniques is welcome to apply. We value patience, punctuality, and student empathy.',
-  },
-  {
-    q: 'Do I need to be affiliated with a registered driving school?',
-    a: 'No. DriveShala supports both independent certified instructors and instructors affiliated with existing partner motor training schools. If your driving school is already registered on DriveShala, your instructor profile can be linked directly.',
-  },
-  {
-    q: 'What tools will instructors receive?',
-    a: 'Instructors receive a dedicated mobile application for managing real-time lesson schedules, candidate session progress, route checklists, and student feedback.',
-  },
-  {
-    q: 'How does the instructor onboarding process work?',
-    a: 'Submit your interest through our instructor pathway. Our team validates your commercial driving badge and licensing, followed by a brief orientation on platform safety standards and student etiquette.',
-  },
-  {
-    q: 'Will I be able to set my own hourly availability?',
-    a: 'Yes. The instructor mobile app gives you complete autonomy over your calendar. Set your teaching slots, accept or reschedule lessons, and take time off according to your preferences.',
-  },
-  {
-    q: 'What kind of earnings and payout support does DriveShala provide?',
-    a: 'DriveShala offers transparent compensation with direct bank payouts for completed training sessions, eliminating delays and cash-handling friction.',
-  },
+  { q: 'Who is eligible?', a: 'Any certified driving instructor with valid commercial driving credentials and a clean driving record. We welcome both independent instructors and those affiliated with existing schools.' },
+  { q: 'Do I need to be with a school?', a: 'No. DriveShala supports independent instructors and school-affiliated trainers. If your school is already on DriveShala, your profile can be linked.' },
+  { q: 'What tools do instructors get?', a: 'A dedicated mobile app for managing lesson schedules, tracking student progress, route checklists, and submitting session verifications.' },
+  { q: 'How does onboarding work?', a: 'Submit your interest, our team verifies your commercial driving badge, then you complete a brief orientation on platform standards.' },
+  { q: 'Can I set my own hours?', a: 'Yes. Full autonomy over your calendar — set teaching slots, accept or reschedule lessons, and take time off as needed.' },
+  { q: 'How do payouts work?', a: 'Transparent compensation with direct bank payouts for completed sessions. No delays, no cash handling.' },
 ]
 
 export default function PartnerInstructorPage() {
@@ -39,231 +20,119 @@ export default function PartnerInstructorPage() {
   return (
     <PageContainer>
       <SEOHead
-        title="Become an Instructor — DriveShala | Professional Driving Instructor Partnership"
-        description="Join DriveShala as a certified driving instructor. Access our dedicated mobile app for managing schedules, candidate progress, and earnings with top-tier student matching."
+        title="Become an Instructor — DriveShala"
+        description="Join DriveShala as a certified driving instructor. Mobile app for managing schedules, student progress, and transparent earnings."
         canonical="https://driveshala.com/become-a-partner/instructor"
       />
-
       <Header />
 
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-[#0A0D14] text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(255,208,0,0.12),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-
-        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 pt-28 sm:pt-36 lg:pt-44 pb-20 sm:pb-28">
-          <div className="max-w-[720px]">
-            <Link
-              to="/become-a-partner"
-              className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-wider uppercase text-white/60 hover:text-[#FFD000] transition-colors duration-300 mb-6 group"
-            >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="transition-transform duration-300 group-hover:-translate-x-1">
-                <path d="M13 8H3M7 4L3 8L7 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              Partnership Pathways
+      {/* Hero */}
+      <section className="bg-[#0A0D14] text-white">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 pt-28 sm:pt-36 lg:pt-44 pb-16 sm:pb-24">
+          <div className="max-w-[600px]">
+            <Link to="/become-a-partner" className="inline-flex items-center gap-2 text-[13px] text-white/40 hover:text-white transition-colors mb-6">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8L7 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              Back to partnerships
             </Link>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold tracking-wide uppercase text-[#FFD000] mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#FFD000] animate-pulse" />
-              Certified Instructor Network
-            </div>
-
-            <h1 className="text-[34px] sm:text-[48px] lg:text-[62px] font-black leading-[1.08] tracking-[-0.035em] text-white">
-              Teach Driving. Inspire Confidence.{' '}
-              <span className="text-[#FFD000]">Earn More.</span>
+            <h1 className="text-[32px] sm:text-[44px] lg:text-[52px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+              Teach driving with DriveShala
             </h1>
 
-            <p className="mt-6 text-[16px] sm:text-[18px] text-white/70 leading-[1.7] max-w-[580px]">
-              Join India's premier mobility education platform. Connect with serious learners, set your own working hours, and manage lessons seamlessly with modern mobile tools.
+            <p className="mt-5 text-[16px] sm:text-[17px] text-white/50 leading-[1.7] max-w-[480px]">
+              Receive steady student bookings, manage lessons from your phone, and get paid directly to your bank account.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a
-                href="mailto:support@driveshala.com?subject=Instructor%20Partnership%20Application"
-                className="px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] text-center shadow-[0_4px_24px_rgba(255,208,0,0.3)] flex items-center justify-center gap-2"
-              >
-                Apply as an Instructor
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="mailto:support@driveshala.com?subject=Instructor%20Application" className="px-7 py-3.5 text-[14px] font-semibold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#E5BC00] transition-colors">
+                Apply as instructor
               </a>
-              <Link
-                to="/become-a-partner/school"
-                className="px-7 py-4 text-[14px] font-semibold text-white/80 border border-white/20 rounded-xl hover:bg-white/[0.05] hover:border-white/40 transition-all duration-300 text-center"
-              >
-                I Manage a Driving School →
+              <Link to="/become-a-partner/school" className="px-5 py-3.5 text-[14px] font-medium text-white/50 hover:text-white transition-colors">
+                I manage a school →
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Why Join ── */}
-      <SectionWrapper background="white">
-        <div className="max-w-[620px] mx-auto text-center mb-16">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A0D14] bg-[#FFD000]/30 px-3 py-1 rounded-md mb-3">
-            Instructor Advantages
-          </span>
-          <h2 className="text-[28px] sm:text-[38px] lg:text-[44px] font-extrabold tracking-[-0.03em] text-[#0A0D14]">
-            Why Top Instructors Partner with DriveShala
-          </h2>
-        </div>
-
-        <div className="max-w-4xl mx-auto space-y-4">
-          {[
-            {
-              title: 'Guaranteed Qualified Learners',
-              text: 'Receive motivated learners who have cleared their Learner License (LL) test and are eager to complete hands-on practical road training.',
-            },
-            {
-              title: 'Flexible Schedule & Complete Autonomy',
-              text: 'Choose your teaching days, preferred morning or evening slots, and radius of operation. You remain in control of your daily hours.',
-            },
-            {
-              title: 'Dedicated Mobile Workflow',
-              text: 'View upcoming student slots, track session completion checkpoints, and submit lesson verification with zero paperwork.',
-            },
-            {
-              title: 'Transparent, Direct Payouts',
-              text: 'Every training milestone is logged digitally. Get paid directly into your verified bank account with itemized statements.',
-            },
-            {
-              title: 'Professional Reputation Building',
-              text: 'Earn verified student ratings and badges that enhance your standing as an elite, safety-certified professional trainer.',
-            },
-          ].map((item, i) => (
-            <div
-              key={item.title}
-              className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#0A0D14] transition-all duration-200 flex items-start gap-5"
-            >
-              <span className="text-[22px] font-black text-[#0A0D14]/20 select-none flex-shrink-0 pt-0.5">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h3 className="text-[17px] font-bold text-[#0A0D14] mb-1">
-                  {item.title}
-                </h3>
-                <p className="text-[14px] text-slate-600 leading-relaxed">
-                  {item.text}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </SectionWrapper>
-
-      {/* ── Mobile Experience ── */}
-      <section className="py-20 bg-[#FAFAFC] border-t border-b border-slate-200">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-[600px] mx-auto text-center mb-16">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A0D14] bg-[#FFD000]/30 px-3 py-1 rounded-md mb-3">
-              Field Ready
-            </span>
-            <h2 className="text-[28px] sm:text-[38px] font-extrabold tracking-[-0.03em] text-[#0A0D14]">
-              Mobile First Tools for the Road
+      {/* Benefits */}
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
+          <div className="max-w-[480px] mb-10">
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0D14]">
+              Why instructors choose DriveShala
             </h2>
-            <p className="mt-3 text-[15px] text-slate-600">
-              Designed specifically for in-vehicle use with quick taps and crystal clear visibility.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="max-w-3xl space-y-3">
             {[
-              {
-                title: 'Daily Roster & Timeline',
-                text: 'See your day at a glance — student names, pickup locations, and assigned training vehicle numbers.',
-              },
-              {
-                title: 'Session Curriculum Log',
-                text: 'Mark off defensive driving maneuvers: reverse parking, highway overtaking, hill starts, and emergency braking.',
-              },
-              {
-                title: 'Student Progress Milestones',
-                text: 'Keep track of student confidence metrics and readiness for the official RTO practical driving test.',
-              },
-              {
-                title: 'Instant Chat & Directions',
-                text: 'Direct communication channels with learners and built-in navigation to scheduled meeting points.',
-              },
-              {
-                title: 'Real-time Earnings Tab',
-                text: 'Track session credits, approved hours, incentives, and bank transfer receipts transparently.',
-              },
-              {
-                title: 'Offline Sync Support',
-                text: 'Continue logging lesson completions even when driving through low-connectivity cell zones.',
-              },
-            ].map((card, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-xl bg-white border border-slate-200 hover:border-slate-300 transition-all duration-200"
-              >
-                <div className="w-2.5 h-2.5 rounded-full bg-[#FFD000] mb-3" />
-                <h3 className="text-[16px] font-bold text-[#0A0D14] mb-2">
-                  {card.title}
-                </h3>
-                <p className="text-[13px] text-slate-600 leading-relaxed">
-                  {card.text}
-                </p>
+              { title: 'Qualified learners', text: 'Students who have cleared their Learner License and are ready for practical road training.' },
+              { title: 'Flexible schedule', text: 'Choose your teaching days, preferred slots, and operating area. Full calendar control.' },
+              { title: 'Mobile workflow', text: 'View upcoming slots, track session progress, and submit lesson verification — zero paperwork.' },
+              { title: 'Direct payouts', text: 'Every session is logged digitally. Weekly bank payouts with itemized statements.' },
+              { title: 'Build your reputation', text: 'Earn verified student ratings and badges that establish you as a certified professional trainer.' },
+            ].map((item, i) => (
+              <div key={i} className="flex items-start gap-4 p-5 rounded-xl border border-slate-100">
+                <span className="text-[14px] font-semibold text-brand-muted pt-0.5 flex-shrink-0 w-6 text-right">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-[15px] font-semibold text-[#0A0D14] mb-0.5">{item.title}</h3>
+                  <p className="text-[14px] text-brand-body leading-[1.65]">{item.text}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-[720px] mx-auto px-5 sm:px-8">
-          <div className="text-center mb-12">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A0D14] bg-[#FFD000]/30 px-3 py-1 rounded-md mb-3">
-              FAQ
-            </span>
-            <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[#0A0D14]">
-              Instructor Questions
+      {/* Mobile tools */}
+      <section className="py-16 sm:py-24 bg-[#F9FAFB]">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
+          <div className="max-w-[480px] mb-10">
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0D14]">
+              Mobile-first tools
             </h2>
+            <p className="mt-3 text-[15px] text-brand-body">Designed for in-vehicle use with quick taps and clear visibility.</p>
           </div>
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-border rounded-2xl overflow-hidden border border-brand-border max-w-4xl">
+            {[
+              { title: 'Daily roster', text: 'See your day at a glance — student names, pickup locations, and vehicle assignments.' },
+              { title: 'Curriculum log', text: 'Mark off maneuvers: reverse parking, highway driving, hill starts, emergency braking.' },
+              { title: 'Progress tracking', text: 'Monitor student confidence metrics and readiness for the RTO practical test.' },
+              { title: 'Chat and directions', text: 'Direct messaging with learners and built-in navigation to meeting points.' },
+              { title: 'Earnings dashboard', text: 'Track session credits, approved hours, and bank transfer receipts.' },
+              { title: 'Offline sync', text: 'Continue logging sessions even in low-connectivity zones. Syncs automatically.' },
+            ].map((card, idx) => (
+              <div key={idx} className="bg-white p-6">
+                <h3 className="text-[15px] font-semibold text-[#0A0D14] mb-1">{card.title}</h3>
+                <p className="text-[13px] text-brand-body leading-[1.65]">{card.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-[680px] mx-auto px-5 sm:px-6">
+          <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0D14] mb-8">
+            Common questions
+          </h2>
+          <div className="space-y-1">
             {instructorFaqs.map((faq, i) => {
               const isOpen = openFaq === i
               return (
-                <div
-                  key={i}
-                  className={`bg-white rounded-xl border transition-all duration-200 ${
-                    isOpen ? 'border-[#0A0D14] shadow-sm' : 'border-slate-200 hover:border-slate-300'
-                  }`}
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between px-6 py-5 text-left cursor-pointer group"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-[15px] font-bold pr-4 text-[#0A0D14] group-hover:text-black">
-                      {faq.q}
-                    </span>
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className={`flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
-                    >
-                      <path
-                        d="M8 3V13M3 8H13"
-                        stroke="#0A0D14"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
+                <div key={i} className={`rounded-lg transition-colors ${isOpen ? 'bg-[#F9FAFB]' : ''}`}>
+                  <button onClick={() => setOpenFaq(isOpen ? null : i)} className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer" aria-expanded={isOpen}>
+                    <span className={`text-[15px] font-medium pr-4 ${isOpen ? 'font-semibold' : ''} text-[#0A0D14]`}>{faq.q}</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`flex-shrink-0 transition-transform duration-200 text-brand-muted ${isOpen ? 'rotate-180' : ''}`}>
+                      <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </button>
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ease-out ${
-                      isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                  >
-                    <div className="px-6 pb-5 text-[14px] text-slate-600 leading-[1.75] border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </div>
+                  <div className={`overflow-hidden transition-all duration-250 ease-out ${isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'}`}>
+                    <div className="px-5 pb-4 text-[14px] text-brand-body leading-[1.75]">{faq.a}</div>
                   </div>
                 </div>
               )
@@ -272,29 +141,22 @@ export default function PartnerInstructorPage() {
         </div>
       </section>
 
-      {/* ── Final CTA ── */}
-      <section className="relative py-20 bg-[#0A0D14] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_120%,rgba(255,208,0,0.15),transparent)]" />
-        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 text-center">
-          <div className="max-w-[540px] mx-auto">
-            <h2 className="text-[30px] sm:text-[40px] font-black leading-tight text-white mb-4">
-              Step Into the Future of Driver Training
+      {/* CTA */}
+      <section className="bg-[#0A0D14] text-white py-16 sm:py-24">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 text-center">
+          <div className="max-w-[440px] mx-auto">
+            <h2 className="text-[28px] sm:text-[36px] font-extrabold text-white mb-4">
+              Start teaching with DriveShala
             </h2>
-            <p className="text-[15px] text-white/70 leading-relaxed mb-8">
-              Join our network of verified driving instructors and elevate your teaching career today.
+            <p className="text-[15px] text-white/45 mb-8">
+              Join our network of verified driving instructors.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="mailto:support@driveshala.com?subject=Instructor%20Partnership%20Application"
-                className="w-full sm:w-auto px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] shadow-[0_4px_24px_rgba(255,208,0,0.3)]"
-              >
-                Apply as an Instructor →
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a href="mailto:support@driveshala.com?subject=Instructor%20Application" className="w-full sm:w-auto px-7 py-3.5 text-[14px] font-semibold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#E5BC00] transition-colors">
+                Apply as instructor
               </a>
-              <Link
-                to="/become-a-partner/school"
-                className="w-full sm:w-auto px-7 py-4 text-[14px] font-semibold text-white/80 border border-white/20 rounded-xl hover:bg-white/[0.05] transition-all duration-300 text-center"
-              >
-                Register a Driving School
+              <Link to="/become-a-partner/school" className="w-full sm:w-auto px-6 py-3.5 text-[14px] font-medium text-white/60 border border-white/12 rounded-xl hover:text-white transition-colors text-center">
+                Register a school
               </Link>
             </div>
           </div>

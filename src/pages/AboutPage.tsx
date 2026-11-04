@@ -20,7 +20,7 @@ export default function AboutPage() {
         <section className="pt-20 sm:pt-28 lg:pt-36 pb-12 sm:pb-18 lg:pb-24">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
             <div className="max-w-[800px]">
-              <p className="text-[11px] sm:text-[13px] font-semibold text-brand-yellow mb-3 sm:mb-4 tracking-[0.14em] uppercase">Our Story</p>
+              <p className="text-[11px] sm:text-[13px] font-semibold text-brand-muted mb-3 sm:mb-4 tracking-[0.14em] uppercase">Our Story</p>
               <h1 className="font-display text-[28px] sm:text-[44px] lg:text-[56px] xl:text-[64px] font-extrabold leading-[1.06] tracking-[-0.04em] text-brand-dark">
                 Reimagining how{' '}
                 <br className="hidden sm:block" />
@@ -48,7 +48,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
               <div className="lg:col-span-4">
-                <p className="text-[13px] font-semibold text-brand-yellow tracking-wide">The Problem</p>
+                <p className="text-[13px] font-semibold text-brand-muted tracking-wide">The Problem</p>
               </div>
               <div className="lg:col-span-8">
                 <h2 className="font-display text-[24px] sm:text-[30px] lg:text-[38px] font-extrabold leading-[1.12] tracking-[-0.03em] text-brand-dark mb-6">
@@ -75,7 +75,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
               <div className="lg:col-span-4">
-                <p className="text-[13px] font-semibold text-brand-yellow tracking-wide">Our Mission</p>
+                <p className="text-[13px] font-semibold text-brand-muted tracking-wide">Our Mission</p>
               </div>
               <div className="lg:col-span-8">
                 <h2 className="font-display text-[24px] sm:text-[30px] lg:text-[38px] font-extrabold leading-[1.12] tracking-[-0.03em] text-brand-dark mb-6">
@@ -108,11 +108,10 @@ export default function AboutPage() {
 
         {/* ═══════ What We Believe ═══════ */}
         <section className="pb-16 sm:pb-24 lg:pb-32 relative">
-          <div className="absolute inset-0 bg-dots opacity-15" />
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-12 sm:mb-16">
               <div className="lg:col-span-4">
-                <p className="text-[13px] font-semibold text-brand-yellow tracking-wide">What We Believe</p>
+                <p className="text-[13px] font-semibold text-brand-muted tracking-wide">What We Believe</p>
               </div>
               <div className="lg:col-span-8">
                 <h2 className="font-display text-[24px] sm:text-[30px] lg:text-[38px] font-extrabold leading-[1.12] tracking-[-0.03em] text-brand-dark">
@@ -159,18 +158,18 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
               <div className="lg:col-span-5">
-                <p className="text-[13px] font-semibold text-brand-yellow tracking-wide mb-4 sm:mb-5">Where We Are</p>
+                <p className="text-[13px] font-semibold text-brand-muted tracking-wide mb-4 sm:mb-5">Where We Are</p>
                 <h2 className="font-display text-[24px] sm:text-[30px] lg:text-[38px] font-extrabold leading-[1.12] tracking-[-0.03em] text-brand-dark mb-5 sm:mb-6">
-                  Preparing to launch across India.
+                  Building across India.
                 </h2>
                 <p className="text-[15px] sm:text-[17px] text-brand-body leading-[1.7] mb-6">
-                  We are in the final stages of building a premium experience — the mobile
-                  apps, the school partner network, and the systems that will power
-                  seamless driving education for thousands of learners.
+                  We're building the technology layer that connects learner drivers with
+                  verified motor training schools — the mobile apps, the school portal,
+                  and the compliance systems that power structured driving education.
                 </p>
                 <p className="text-[15px] sm:text-[17px] text-brand-body leading-[1.7]">
-                  DriveShala will launch first in select cities, expanding rapidly with
-                  a focus on quality and learner outcomes.
+                  The school portal is live. The learner app is expanding to new cities
+                  with a focus on quality and outcomes.
                 </p>
               </div>
               <div className="lg:col-span-7">
@@ -186,7 +185,7 @@ export default function AboutPage() {
         <section className="py-16 sm:py-24 lg:py-32 bg-brand-surface">
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-12">
             <div className="max-w-[580px] mb-10 sm:mb-14">
-              <p className="text-[13px] font-semibold text-brand-yellow tracking-wide mb-4">The Team</p>
+              <p className="text-[13px] font-semibold text-brand-muted tracking-wide mb-4">The Team</p>
               <h2 className="font-display text-[24px] sm:text-[30px] lg:text-[38px] font-extrabold leading-[1.12] tracking-[-0.03em] text-brand-dark mb-5">
                 Engineers, designers, and driving education experts.
               </h2>
@@ -220,7 +219,7 @@ export default function AboutPage() {
               we're building?
             </h2>
             <p className="mt-4 text-[16px] sm:text-[18px] text-brand-body max-w-[420px] mx-auto leading-[1.6]">
-              DriveShala is launching soon. Explore the platform or get in touch.
+              Explore the platform or get in touch with our team.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
