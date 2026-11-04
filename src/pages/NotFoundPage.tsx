@@ -31,12 +31,14 @@ export default function NotFoundPage() {
             >
               Return Home
             </Link>
-            <Link 
-              to="/register-school" 
+            <a 
+              href="https://school.driveshala.com" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-3.5 bg-white/10 text-white font-semibold border border-white/20 hover:bg-white/15 rounded-xl transition-colors text-center"
             >
               Register Driving School
-            </Link>
+            </a>
           </div>
         </div>
       </main>

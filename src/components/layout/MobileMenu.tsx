@@ -69,7 +69,20 @@ export default function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProp
             <ul className="space-y-1">
               {navLinks.map((link, i) => (
                 <li key={link.label}>
-                  {link.href.startsWith('/') && !link.href.startsWith('/#') ? (
+                  {link.href.startsWith('http') ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={onClose}
+                      className={`block px-4 py-4 text-[17px] font-medium text-white hover:bg-white/10 active:bg-white/10 rounded-2xl transition-all duration-200 ${
+                        isOpen ? 'menu-link-enter' : ''
+                      }`}
+                      style={isOpen ? { animationDelay: `${60 + i * 40}ms` } : {}}
+                    >
+                      {link.label}
+                    </a>
+                  ) : link.href.startsWith('/') && !link.href.startsWith('/#') ? (
                     <Link
                       to={link.href}
                       onClick={onClose}
@@ -104,13 +117,15 @@ export default function MobileMenu({ isOpen, onClose, navLinks }: MobileMenuProp
           {/* CTA — slides up */}
           <div className={`px-5 pb-6 pt-3 border-t border-white/10 space-y-3 flex-shrink-0 ${isOpen ? 'menu-cta-enter' : ''}`}
                style={isOpen ? { animationDelay: '320ms' } : {}}>
-            <Link
-              to="/register-school"
+            <a
+              href="https://school.driveshala.com"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={onClose}
               className="btn-primary w-full text-[15px] py-4 rounded-2xl font-bold text-center block"
             >
               Register Driving School →
-            </Link>
+            </a>
             <Link
               to="/contact"
               onClick={onClose}

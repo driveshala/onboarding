@@ -55,12 +55,14 @@ export default function AppStoreComingSoon() {
                 <p className="text-[12px] text-slate-600 mt-1">
                   Access the desktop cloud portal with a 30-Day Free Trial on automated WhatsApp document renewal reminders.
                 </p>
-                <Link
-                  to="/register-school"
+                <a
+                  href="https://school.driveshala.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block mt-3 text-[13px] font-bold text-[#0A0D14] underline hover:text-black"
                 >
                   Register your school &rarr;
-                </Link>
+                </a>
               </div>
 
               <div className="mt-8">

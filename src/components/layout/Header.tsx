@@ -9,7 +9,7 @@ const navLinks = [
   { label: 'How It Works', href: '/#what-we-offer' },
   { label: 'Contact', href: '/contact' },
   { label: 'Become a Partner', href: '/become-a-partner' },
-  { label: 'Register School', href: '/register-school' },
+  { label: 'Register School', href: 'https://school.driveshala.com' },
 ]
 
 export default function Header() {
@@ -84,7 +84,18 @@ export default function Header() {
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
               {navLinks.map((link) => (
-                link.href.startsWith('/') && !link.href.startsWith('/#') ? (
+                link.href.startsWith('http') ? (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative px-3.5 py-2 text-[14px] font-medium text-white/90 hover:text-[#FFD000] transition-colors duration-200 rounded-lg group"
+                  >
+                    {link.label}
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-[#FFD000] rounded-full transition-all duration-200 group-hover:w-5" />
+                  </a>
+                ) : link.href.startsWith('/') && !link.href.startsWith('/#') ? (
                   <Link
                     key={link.label}
                     to={link.href}
@@ -115,15 +126,17 @@ export default function Header() {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
-              <Link
-                to="/register-school"
-                className="btn-primary py-2.5 px-5 text-[13px] rounded-xl font-bold tracking-tight shadow-sm"
+              <a
+                href="https://school.driveshala.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary py-2.5 px-5 text-[13px] rounded-xl font-bold tracking-tight shadow-sm inline-flex items-center gap-1.5"
               >
                 Register School
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="ml-0.5">
                   <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-              </Link>
+              </a>
             </div>
 
             {/* Mobile Menu Toggle */}

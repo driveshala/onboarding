@@ -4,7 +4,7 @@ const companyLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
   { label: 'Become a Partner', href: '/become-a-partner' },
-  { label: 'Register School', href: '/register-school' },
+  { label: 'Register School', href: 'https://school.driveshala.com' },
 ]
 
 const resourceLinks = [
@@ -57,7 +57,13 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-[13px] text-white/70 hover:text-[#FFD000] transition-colors duration-200">{link.label}</Link>
+                  {link.href.startsWith('http') ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/70 hover:text-[#FFD000] transition-colors duration-200">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.href} className="text-[13px] text-white/70 hover:text-[#FFD000] transition-colors duration-200">{link.label}</Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -28,12 +28,14 @@ export default function FinalCTASection() {
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/register-school"
+            <a
+              href="https://school.driveshala.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] shadow-[0_4px_24px_rgba(255,208,0,0.3)] text-center"
             >
               Register Driving School (30-Day Trial) →
-            </Link>
+            </a>
 
             <Link
               to="/download/android"

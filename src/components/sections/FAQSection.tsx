@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: 'How do Driving Schools onboard with DriveShala?',
-    a: 'Driving schools can register directly via our online onboarding portal (/register-school). Following verification of RTO licensing and fleet details by our verification team, your school portal account is approved with instant access to student admissions and document tracking.',
+    a: 'Driving schools can register directly via our school portal (https://school.driveshala.com). Following verification of RTO licensing and fleet details by our verification team, your school portal account is approved with instant access to student admissions and document tracking.',
   },
   {
     q: 'What is the 30-Day Free Trial on Document Renewal Reminders?',
@@ -98,9 +98,14 @@ export default function FAQSection() {
           <div className={`mt-8 sm:mt-10 text-center reveal-hidden ${listVisible ? 'reveal-visible' : ''}`} style={{ transitionDelay: '0.4s' }}>
             <p className="text-[13px] sm:text-[14px] text-brand-body mb-3">Looking to onboard your school or have further questions?</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link to="/register-school" className="btn-primary py-3 px-6 text-[14px]">
+              <a
+                href="https://school.driveshala.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary py-3 px-6 text-[14px]"
+              >
                 Register Driving School
-              </Link>
+              </a>
               <Link to="/contact" className="btn-outline py-3 px-6 text-[14px]">
                 Contact Support
               </Link>

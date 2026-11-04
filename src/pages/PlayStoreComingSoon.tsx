@@ -57,12 +57,14 @@ export default function PlayStoreComingSoon() {
                 <p className="text-[12px] text-slate-600 mt-1">
                   The DriveShala School Portal is live now with a 30-Day Free Trial on automated WhatsApp document renewals.
                 </p>
-                <Link
-                  to="/register-school"
+                <a
+                  href="https://school.driveshala.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block mt-3 text-[13px] font-bold text-[#0A0D14] underline hover:text-black"
                 >
                   Register your school online &rarr;
-                </Link>
+                </a>
               </div>
 
               <div className="mt-8">

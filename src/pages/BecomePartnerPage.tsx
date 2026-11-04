@@ -67,12 +67,14 @@ export default function BecomePartnerPage() {
             </p>
 
             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register-school"
+              <a
+                href="https://school.driveshala.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] text-center shadow-[0_4px_24px_rgba(255,208,0,0.3)]"
               >
                 Register Driving School (Free Trial)
-              </Link>
+              </a>
               <Link
                 to="/become-a-partner/instructor"
                 className="w-full sm:w-auto px-7 py-4 text-[14px] font-semibold text-white/80 border border-white/20 rounded-xl hover:bg-white/[0.05] hover:border-white/40 transition-all duration-300 text-center"
@@ -157,12 +159,14 @@ export default function BecomePartnerPage() {
               </div>
 
               <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
-                <Link
-                  to="/register-school"
+                <a
+                  href="https://school.driveshala.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex-1 py-3.5 px-6 rounded-xl font-bold text-[14px] text-[#0A0D14] bg-[#FFD000] hover:bg-[#FFE600] transition-colors text-center"
                 >
                   Register School (Free Trial)
-                </Link>
+                </a>
                 <Link
                   to="/become-a-partner/school"
                   className="py-3.5 px-5 rounded-xl font-semibold text-[13px] text-white/80 border border-white/20 hover:bg-white/[0.05] transition-colors text-center"
@@ -317,12 +321,14 @@ export default function BecomePartnerPage() {
               Step into the future of automotive training. Register your driving school or apply as a certified instructor today.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register-school"
-                className="w-full sm:w-auto px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] shadow-[0_4px_24px_rgba(255,208,0,0.3)]"
+              <a
+                href="https://school.driveshala.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] shadow-[0_4px_24px_rgba(255,208,0,0.3)] text-center"
               >
                 Register Driving School (Free Trial)
-              </Link>
+              </a>
               <Link
                 to="/become-a-partner/instructor"
                 className="w-full sm:w-auto px-7 py-4 text-[14px] font-semibold text-white/80 border border-white/20 rounded-xl hover:bg-white/[0.05] transition-all duration-300 text-center"

@@ -85,7 +85,9 @@ export default function HeroSection() {
             {/* Quick Action Badges */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="/register-school"
+                href="https://school.driveshala.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFD000] text-[#0A0D14] text-xs font-bold shadow-sm hover:bg-[#E5BC00] transition"
               >
                 <span>For Schools: Register &amp; Onboard</span>

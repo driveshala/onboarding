@@ -106,15 +106,17 @@ export default function PartnerSchoolPage() {
             </div>
 
             <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                to="/register-school"
+              <a
+                href="https://school.driveshala.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] text-center shadow-[0_4px_24px_rgba(255,208,0,0.3)] flex items-center justify-center gap-2"
               >
                 Register Your School (Free Trial)
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </Link>
+              </a>
               <a
                 href="#capabilities"
                 className="px-7 py-4 text-[14px] font-semibold text-white/80 border border-white/20 rounded-xl hover:bg-white/[0.05] hover:border-white/40 transition-all duration-300 text-center"
@@ -439,12 +441,14 @@ export default function PartnerSchoolPage() {
               Register now to unlock the DriveShala School Portal with a 30-Day Free Trial for automated document renewal reminders.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register-school"
-                className="w-full sm:w-auto px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] shadow-[0_4px_24px_rgba(255,208,0,0.3)]"
+              <a
+                href="https://school.driveshala.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-8 py-4 text-[15px] font-bold text-[#0A0D14] bg-[#FFD000] rounded-xl hover:bg-[#FFE600] transition-all duration-300 active:scale-[0.98] shadow-[0_4px_24px_rgba(255,208,0,0.3)] text-center"
               >
                 Register Driving School →
-              </Link>
+              </a>
               <a
                 href="mailto:support@driveshala.com?subject=School%20Partnership%20Inquiry"
                 className="w-full sm:w-auto px-7 py-4 text-[14px] font-semibold text-white/80 border border-white/20 rounded-xl hover:bg-white/[0.05] transition-all duration-300 text-center"
