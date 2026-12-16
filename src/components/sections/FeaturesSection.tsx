@@ -4,7 +4,7 @@ const features = [
   {
     title: 'Intelligent Booking',
     description: 'Book lessons with real-time availability. Select instructor, vehicle, and time — confirmed instantly.',
-    image: '/images/im1.png',
+    image: '/photos/steering-open-road.jpg',
     imageAlt: 'Learner using DriveShala app for intelligent lesson booking',
     icon: (
       <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
@@ -17,7 +17,7 @@ const features = [
   {
     title: 'Course Packages',
     description: 'Browse defined lesson packages with transparent pricing. Choose exactly the training you need.',
-    image: '/images/im8.png',
+    image: '/photos/instructor-evaluation.jpg',
     imageAlt: 'Theory training classroom session as part of a DriveShala course',
     icon: (
       <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
@@ -29,7 +29,7 @@ const features = [
   {
     title: 'Slot Scheduling',
     description: 'View open slots across days and weeks. Find the perfect fit without back-and-forth calls.',
-    image: '/images/im5.png',
+    image: '/photos/steering-open-road.jpg',
     imageAlt: 'DriveShala app showing available lesson time slots',
     icon: (
       <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
@@ -41,7 +41,7 @@ const features = [
   {
     title: 'In-Car Training',
     description: 'Learn from certified instructors in well-maintained vehicles. Build road confidence with guided practice.',
-    image: '/images/im4.png',
+    image: '/photos/cockpit-two-lane.jpg',
     imageAlt: 'DriveShala instructor guiding student during an in-car lesson',
     icon: (
       <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
@@ -55,7 +55,7 @@ const features = [
   {
     title: 'Session Visibility',
     description: 'Always know what is next — date, time, instructor, and location for every upcoming lesson.',
-    image: '/images/im6.png',
+    image: '/photos/mirror-highway.jpg',
     imageAlt: 'DriveShala management dashboard showing session details',
     icon: (
       <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
@@ -68,7 +68,7 @@ const features = [
   {
     title: 'Certification Ready',
     description: 'Complete structured training designed to prepare you for your driving test with confidence.',
-    image: '/images/im9.png',
+    image: '/photos/mirror-highway.jpg',
     imageAlt: 'DriveShala learner holding her driving certification',
     icon: (
       <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
@@ -82,10 +82,10 @@ export default function FeaturesSection() {
   return (
     <SectionWrapper id="features" background="light">
       <div className="max-w-[580px] mx-auto text-center mb-10 sm:mb-16 lg:mb-20">
-        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-yellow mb-3 sm:mb-4">Features</span>
+        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A] mb-3 sm:mb-4">Features</span>
         <h2 className="text-[26px] sm:text-[34px] lg:text-[44px] font-extrabold leading-[1.12] tracking-[-0.025em] text-brand-dark">
           Designed for{' '}
-          <span className="text-brand-yellow">Excellence</span>
+          <span className="text-[#0A0A0A]">Excellence</span>
         </h2>
         <p className="mt-4 text-[15px] lg:text-[17px] text-brand-body leading-[1.7] max-w-[460px] mx-auto">
           Every feature exists with purpose — organized, transparent, enjoyable.
@@ -94,7 +94,7 @@ export default function FeaturesSection() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {features.map((feature) => (
-          <div key={feature.title} className="premium-card bg-white rounded-xl sm:rounded-2xl border border-brand-border hover:border-brand-yellow/30 group overflow-hidden">
+          <div key={feature.title} className="premium-card bg-white rounded-xl sm:rounded-2xl border border-brand-border hover:border-[#0A0A0A]/30 group overflow-hidden">
             <div className="aspect-[16/10] overflow-hidden">
               <img
                 src={feature.image}
@@ -104,7 +104,7 @@ export default function FeaturesSection() {
               />
             </div>
             <div className="p-5 sm:p-7">
-              <div className="w-10 h-10 rounded-xl bg-brand-yellow/20 text-brand-yellow flex items-center justify-center mb-4 group-hover:bg-brand-yellow/30 transition-colors duration-300">
+              <div className="w-10 h-10 rounded-xl bg-[#0A0A0A] text-[#FAFAFA]/20 text-[#0A0A0A] flex items-center justify-center mb-4 group-hover:bg-[#0A0A0A] text-[#FAFAFA]/30 transition-colors duration-300">
                 {feature.icon}
               </div>
               <h3 className="text-[16px] sm:text-[17px] font-bold text-brand-dark mb-2 tracking-tight">{feature.title}</h3>

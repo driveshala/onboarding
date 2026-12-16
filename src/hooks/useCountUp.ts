@@ -8,7 +8,12 @@ interface CountUpOptions {
 }
 
 export default function useCountUp({ end, duration = 2000, suffix = '', decimals = 0 }: CountUpOptions) {
-  const [value, setValue] = useState('0')
+  const [value, setValue] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return end.toFixed(decimals) + suffix
+    }
+    return '0'
+  })
   const ref = useRef<HTMLSpanElement>(null)
   const hasAnimated = useRef(false)
 
@@ -18,7 +23,6 @@ export default function useCountUp({ end, duration = 2000, suffix = '', decimals
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) {
-      setValue(end.toFixed(decimals) + suffix)
       return
     }
 

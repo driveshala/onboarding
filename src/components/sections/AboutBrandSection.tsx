@@ -13,7 +13,7 @@ export default function AboutBrandSection() {
           <div ref={imageRef} className={`reveal-hidden ${imageVisible ? 'reveal-visible' : ''}`}>
             <div className="rounded-2xl overflow-hidden">
               <img
-                src="/images/im7.png"
+                src="/photos/steering-open-road.jpg"
                 alt="DriveShala branded car driving in a modern city"
                 className="w-full h-auto object-cover aspect-[16/10] sm:aspect-[4/5]"
                 loading="lazy"
@@ -25,7 +25,7 @@ export default function AboutBrandSection() {
           <div ref={contentRef} className={`reveal-hidden ${contentVisible ? 'reveal-visible' : ''}`} style={{ transitionDelay: '0.08s' }}>
             <p className="text-[12px] font-medium text-brand-muted tracking-wide uppercase mb-3">About DriveShala</p>
 
-            <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0A0D14]">
+            <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]">
               Building India's most trusted driving school network
             </h2>
 
@@ -39,17 +39,17 @@ export default function AboutBrandSection() {
 
             <div className="mt-8 flex items-center gap-8">
               <div>
-                <span className="block text-[28px] font-bold text-[#0A0D14] tracking-tight">50+</span>
+                <span className="block text-[28px] font-bold text-[#0A0A0A] tracking-tight">50+</span>
                 <span className="text-[13px] text-brand-muted">Schools</span>
               </div>
               <div className="w-px h-10 bg-brand-border" />
               <div>
-                <span className="block text-[28px] font-bold text-[#0A0D14] tracking-tight">10+</span>
+                <span className="block text-[28px] font-bold text-[#0A0A0A] tracking-tight">10+</span>
                 <span className="text-[13px] text-brand-muted">Cities</span>
               </div>
               <div className="w-px h-10 bg-brand-border" />
               <div>
-                <span className="block text-[28px] font-bold text-[#0A0D14] tracking-tight">100%</span>
+                <span className="block text-[28px] font-bold text-[#0A0A0A] tracking-tight">100%</span>
                 <span className="text-[13px] text-brand-muted">RTO verified</span>
               </div>
             </div>

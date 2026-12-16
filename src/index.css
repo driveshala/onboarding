@@ -1,29 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-yellow: #FFD000;
-  --color-brand-yellow-dark: #E5BC00;
-  --color-brand-yellow-deep: #C7A300;
-  --color-brand-yellow-light: #FFFDF0;
-  --color-brand-yellow-wash: #FFF9D2;
-  --color-brand-dark: #0A0D14;
-  --color-brand-dark-secondary: #121826;
-  --color-brand-dark-subtle: #1F293D;
-  --color-brand-body: #3F4654;
-  --color-brand-muted: #6B7280;
-  --color-brand-border: #E5E7EB;
-  --color-brand-border-light: #F3F4F6;
-  --color-brand-surface: #F9FAFB;
+  --color-brand-obsidian: #0A0A0A;
+  --color-brand-porcelain: #FAFAFA;
+  --color-brand-yellow: #0A0A0A;
+  --color-brand-yellow-dark: #1F1F1F;
+  --color-brand-yellow-deep: #0A0A0A;
+  --color-brand-yellow-light: #FAFAFA;
+  --color-brand-yellow-wash: #F2F2F2;
+  --color-brand-dark: #0A0A0A;
+  --color-brand-dark-secondary: #171717;
+  --color-brand-dark-subtle: #262626;
+  --color-brand-body: #404040;
+  --color-brand-muted: #666666;
+  --color-brand-border: #E5E5E5;
+  --color-brand-border-light: #F2F2F2;
+  --color-brand-surface: #FAFAFA;
   --color-brand-surface-elevated: #FFFFFF;
 
-  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Sora', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
-  --shadow-lg: 0 10px 24px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
-  --shadow-xl: 0 20px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-xs: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-sm: 0 1px 3px rgba(10, 10, 10, 0.05), 0 1px 2px rgba(10, 10, 10, 0.03);
+  --shadow-md: 0 4px 10px rgba(10, 10, 10, 0.06), 0 1px 3px rgba(10, 10, 10, 0.04);
+  --shadow-lg: 0 12px 28px rgba(10, 10, 10, 0.08), 0 2px 6px rgba(10, 10, 10, 0.04);
+  --shadow-xl: 0 20px 44px rgba(10, 10, 10, 0.1), 0 4px 12px rgba(10, 10, 10, 0.05);
 }
 
 /* ===== BASE ===== */
@@ -37,11 +40,15 @@ html {
 
 body {
   font-family: var(--font-sans);
-  color: var(--color-brand-body);
-  background-color: #ffffff;
+  color: #0A0A0A;
+  background-color: #FAFAFA;
   line-height: 1.6;
   font-size: 15px;
   overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
 }
 
 @media (min-width: 640px) {
@@ -49,8 +56,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-brand-yellow);
-  color: #0A0D14;
+  background-color: #0A0A0A;
+  color: #FAFAFA;
 }
 
 section[id] {
@@ -135,8 +142,8 @@ section[id] {
   justify-content: center;
   gap: 8px;
   padding: 13px 24px;
-  background: var(--color-brand-yellow);
-  color: #0A0D14;
+  background: #0A0A0A;
+  color: #FAFAFA;
   font-weight: 600;
   font-size: 14px;
   border-radius: 10px;
@@ -149,7 +156,7 @@ section[id] {
   -webkit-appearance: none;
 }
 .btn-primary:hover, .btn-gold:hover {
-  background: var(--color-brand-yellow-dark);
+  background: #1C1C1C;
 }
 .btn-primary:active, .btn-gold:active {
   opacity: 0.85;
@@ -274,9 +281,20 @@ section[id] {
 /* ===== UTILITIES ===== */
 
 .font-display { font-family: var(--font-display); }
+.font-mono-tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.ds-price-pin {
+  background: transparent;
+  border: 0;
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(100%) contrast(1.06) brightness(1.02);
+}
 
 .footer-light {
-  background: #0A0D14;
+  background: #0A0A0A;
 }
 
 /* Accordion */

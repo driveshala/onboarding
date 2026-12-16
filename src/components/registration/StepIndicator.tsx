@@ -11,7 +11,7 @@ export default function StepIndicator({ currentStep, steps }: StepIndicatorProps
       <div className="flex items-center justify-between relative">
         <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-gray-200 z-0">
           <div
-            className="h-full bg-[#FFD000] transition-all duration-300"
+            className="h-full bg-[#0A0A0A] transition-all duration-300"
             style={{ width: `${((currentStep - 1) / Math.max(steps.length - 1, 1)) * 100}%` }}
           />
         </div>
@@ -26,9 +26,9 @@ export default function StepIndicator({ currentStep, steps }: StepIndicatorProps
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
                   isCompleted
-                    ? 'bg-emerald-600 text-white shadow-md'
+                    ? 'bg-[#0A0A0A]/[0.06] text-white shadow-md'
                     : isCurrent
-                    ? 'bg-[#FFD000] text-[#0A0D14] shadow-md ring-4 ring-[#FFD000]/30 font-black'
+                    ? 'bg-[#0A0A0A] text-[#0A0A0A] shadow-md ring-4 ring-[#0A0A0A]/30 font-black'
                     : 'bg-white text-gray-400 border-2 border-gray-200'
                 }`}
               >
@@ -36,7 +36,7 @@ export default function StepIndicator({ currentStep, steps }: StepIndicatorProps
               </div>
               <span
                 className={`absolute -bottom-8 w-32 text-center text-xs font-bold uppercase tracking-wider ${
-                  isCurrent ? 'text-slate-900' : isCompleted ? 'text-emerald-700' : 'text-gray-400 hidden md:block'
+                  isCurrent ? 'text-slate-900' : isCompleted ? 'text-[#0A0A0A]' : 'text-gray-400 hidden md:block'
                 }`}
               >
                 {step}

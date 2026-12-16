@@ -9,11 +9,11 @@ const faqs = [
   },
   {
     q: 'How do driving schools register?',
-    a: 'Schools register directly via school.driveshala.com. After submitting your RTO license and fleet details, our team verifies your credentials. Once approved, you get instant access to the school portal with a 30-day free trial on document renewal reminders.',
+    a: 'Schools register directly via school.driveshala.com. After submitting your RTO license and location pin, our team verifies your credentials. Once approved, you get full portal access plus an included free trial for Document Reminder WhatsApp alerts.',
   },
   {
-    q: 'What is the 30-day free trial?',
-    a: 'Every newly registered driving school gets 30 days of unrestricted access to automated document renewal reminders. Upload vehicle fitness certificates, insurance, PUC, LL/DL, and permit renewals — automated WhatsApp alerts handle the rest.',
+    q: 'What is the Document Reminder trial?',
+    a: 'Every verified driving school receives a free trial period of automated document renewal reminders before choosing a plan. Upload vehicle fitness certificates, insurance, PUC, LL/DL, and permit renewals — WhatsApp alerts handle expiry follow-ups.',
   },
   {
     q: 'What document categories are tracked?',
@@ -42,7 +42,7 @@ export default function FAQSection() {
       <div ref={sectionRef} className="mx-auto max-w-[700px] px-5 sm:px-6">
 
         <div className={`text-center mb-10 sm:mb-14 reveal-hidden ${isVisible ? 'reveal-visible' : ''}`}>
-          <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0A0D14]">
+          <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]">
             Frequently asked questions
           </h2>
           <p className="mt-3 text-[15px] text-brand-body leading-[1.7] max-w-[400px] mx-auto">
@@ -64,7 +64,7 @@ export default function FAQSection() {
                   aria-expanded={isOpen}
                 >
                   <span className={`text-[15px] font-medium pr-4 transition-colors ${
-                    isOpen ? 'text-[#0A0D14] font-semibold' : 'text-[#0A0D14] group-hover:text-black'
+                    isOpen ? 'text-[#0A0A0A] font-semibold' : 'text-[#0A0A0A] group-hover:text-black'
                   }`}>
                     {faq.q}
                   </span>

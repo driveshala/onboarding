@@ -8,16 +8,17 @@ interface ScrollRevealOptions {
 export default function useScrollReveal(options: ScrollRevealOptions = {}) {
   const { threshold = 0.15, rootMargin = '0px 0px -40px 0px' } = options
   const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  )
 
   useEffect(() => {
     const element = ref.current
     if (!element) return
 
-    // Check for reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) {
-      setIsVisible(true)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return
     }
 
