@@ -68,8 +68,8 @@ const STEPS = [
   },
   {
     num: '03',
-    title: 'Pay Online or At School',
-    desc: 'Confirm immediately via Razorpay or reserve your batch free and pay directly at the school counter.',
+    title: 'Pay Securely Online',
+    desc: 'Confirm your driving course batch immediately via Razorpay with transparent fees and verified digital receipts.',
   },
 ];
 
@@ -190,7 +190,7 @@ export default function HomePage() {
           badgeText="Exact Location Search · Verified Schools"
           headlineLine1="Find verified driving"
           headlineLine2="schools near your gate"
-          subheadline="Search driving schools by city, landmark, or 6-digit PIN code. Compare courses, inspect exact distances, and reserve your batch online."
+          subheadline="Search driving schools by city, landmark, or 6-digit PIN code. Compare courses, inspect exact distances, and book your batch online."
           primaryCtaLabel="Open Map Explorer"
           primaryCtaTo={mapExplorerHref}
           secondaryCtaLabel="Register Your School"

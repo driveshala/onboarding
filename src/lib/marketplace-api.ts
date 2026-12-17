@@ -20,7 +20,6 @@ type RawSchoolRow = {
   latitude: number | null;
   longitude: number | null;
   is_featured: boolean | null;
-  phone: string | null;
   email: string | null;
   cover_image_url: string | null;
   settings?: Record<string, unknown> | null;
@@ -65,7 +64,7 @@ export async function fetchMarketplaceCatalog(forceRefresh = false): Promise<Mar
       supabase
         .from('schools')
         .select(
-          'id, name, slug, address, city, state, pincode, latitude, longitude, is_featured, phone, email, cover_image_url, settings',
+          'id, name, slug, address, city, state, pincode, latitude, longitude, is_featured, email, cover_image_url, settings',
         )
         .eq('status', 'active')
         .order('is_featured', { ascending: false })
@@ -131,7 +130,15 @@ export async function fetchMarketplaceCatalog(forceRefresh = false): Promise<Mar
     }
 
     const merged: MarketplaceSchool[] = ((schoolsRes.data ?? []) as RawSchoolRow[])
-      .filter((s) => isValidIndiaCoord(s.latitude, s.longitude))
+      .filter((s) => {
+        if (!isValidIndiaCoord(s.latitude, s.longitude)) return false;
+        const accId = typeof s.settings?.school_account_id === 'string' ? s.settings.school_account_id.trim() : '';
+        const appId = typeof s.settings?.application_id === 'string' ? s.settings.application_id.trim() : '';
+        const source = typeof s.settings?.source === 'string' ? s.settings.source.trim() : '';
+        if (!accId && !appId) return false;
+        if (source === 'razorpay_review') return false;
+        return true;
+      })
       .map((s) => {
         const photos = extractSchoolPhotos(s.cover_image_url, s.settings);
         const pkgs = pkgBySchool.get(s.id) ?? [];
@@ -162,7 +169,7 @@ export async function fetchMarketplaceCatalog(forceRefresh = false): Promise<Mar
           driveshalaReviewCount,
           is_featured: s.is_featured,
           isKycVerified: Boolean(s.settings?.application_id),
-          phone: s.phone,
+          phone: null,
           email: s.email,
           cover_image_url: photos[0] ?? null,
           photos,

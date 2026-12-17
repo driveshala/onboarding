@@ -34,7 +34,7 @@ export default function Footer() {
               />
             </Link>
             <p className="max-w-sm text-[13.5px] leading-relaxed text-[#C2CCDD]">
-              India&apos;s verified motor driving school directory and booking platform. Compare exact distances, inspect transparent fees, and reserve training slots online.
+              India&apos;s verified motor driving school directory and booking platform. Compare exact distances, inspect transparent fees, and book training courses online.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Link

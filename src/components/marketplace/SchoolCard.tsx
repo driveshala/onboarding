@@ -178,7 +178,7 @@ export function SchoolCard({
                 onClick={(e) => e.stopPropagation()}
                 className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-lg bg-[#244DED] px-3.5 text-[12.5px] font-semibold text-white transition hover:bg-[#193AC4] active:bg-[#19329E] sm:h-9 sm:px-4"
               >
-                {school.startingPriceInr != null ? 'Book Now' : 'Check Slots'}
+                {school.startingPriceInr != null ? 'Book Now' : 'View School'}
               </Link>
             </div>
           </div>
@@ -297,7 +297,7 @@ export function SchoolCard({
           className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#244DED] px-3.5 text-[12px] font-semibold text-white transition hover:bg-[#193AC4] active:bg-[#19329E] sm:px-4 sm:text-[12.5px]"
         >
           <span className="sm:hidden">{school.startingPriceInr != null ? 'Book & View' : 'View School'}</span>
-          <span className="hidden sm:inline">{school.startingPriceInr != null ? 'View Packages & Book' : 'View School & Reserve'}</span>
+          <span className="hidden sm:inline">{school.startingPriceInr != null ? 'View Packages & Book' : 'View Packages'}</span>
         </Link>
       </div>
     </article>

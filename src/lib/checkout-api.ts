@@ -26,7 +26,7 @@ export interface CheckoutBookingPayload {
 }
 
 export interface BookingConfirmationReceipt {
-  mode: 'razorpay' | 'pay_at_school' | 'quote_request';
+  mode: 'razorpay';
   bookingId: string | null;
   bookingRef: string;
   slotLabel: string;
@@ -40,7 +40,6 @@ export interface BookingConfirmationReceipt {
     address: string | null;
     city: string | null;
     pincode: string | null;
-    phone: string | null;
     latitude: number | null;
     longitude: number | null;
   };
@@ -88,22 +87,6 @@ export async function verifyRazorpayBooking(
   const json = await res.json().catch(() => null);
   if (!res.ok || !json?.ok) {
     throw new Error(json?.error || 'Could not confirm payment.');
-  }
-  return json as BookingConfirmationReceipt;
-}
-
-export async function reservePayAtSchoolBooking(
-  payload: CheckoutBookingPayload,
-): Promise<BookingConfirmationReceipt> {
-  const base = resolveMarketplaceApiBase();
-  const res = await fetch(`${base}/api/public/checkout/reserve`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const json = await res.json().catch(() => null);
-  if (!res.ok || !json?.ok) {
-    throw new Error(json?.error || 'Could not reserve booking slot.');
   }
   return json as BookingConfirmationReceipt;
 }

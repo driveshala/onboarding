@@ -3,7 +3,7 @@ import SectionWrapper from '../layout/SectionWrapper'
 const values = [
   {
     title: 'Seamless Booking',
-    description: 'Reserve lessons in seconds. Choose your instructor, time, and vehicle type — all from one intuitive interface.',
+    description: 'Book lessons online in seconds. Choose your instructor, time, and vehicle type — all from one intuitive interface.',
     image: '/photos/steering-open-road.jpg',
     imageAlt: 'Learner using the DriveShala app to book a driving lesson',
     icon: (

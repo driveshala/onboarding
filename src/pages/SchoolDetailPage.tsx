@@ -7,7 +7,6 @@ import {
   Loader2,
   MapPin,
   MessageSquarePlus,
-  Phone,
   Star,
 } from 'lucide-react';
 import SEOHead from '../components/ui/SEOHead.tsx';
@@ -233,15 +232,6 @@ export default function SchoolDetailPage() {
                         >
                           <span>Directions to School Gate</span>
                           <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                      {school.phone && (
-                        <a
-                          href={`tel:${school.phone}`}
-                          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#DEE4EF] bg-[#F6F8FC] px-3.5 font-mono text-[12.5px] font-medium text-[#102044] hover:border-[#244DED]"
-                        >
-                          <Phone className="h-3.5 w-3.5 text-[#244DED]" />
-                          <span>{school.phone}</span>
                         </a>
                       )}
                     </div>

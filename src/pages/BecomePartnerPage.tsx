@@ -22,7 +22,7 @@ const BENEFITS = [
   {
     icon: SlidersHorizontal,
     title: 'Flexible Packages & Slots',
-    desc: 'Manage Car Manual, Automatic, and Two-Wheeler plans, daily batch capacities, and online or pay-at-school checkout.',
+    desc: 'Manage Car Manual, Automatic, and Two-Wheeler plans, daily batch capacities, and instant online checkout via Razorpay.',
   },
   {
     icon: ShieldCheck,
@@ -60,7 +60,7 @@ const FAQS = [
   },
   {
     q: 'How are course fees and bookings managed?',
-    a: 'Inside School Portal Settings, you configure your course packages, session counts, training batch timings, and whether learners pay online or at your school counter.',
+    a: 'Inside School Portal Settings, you configure your course packages, session counts, training batch timings, and accept instant online bookings via Razorpay.',
   },
   {
     q: 'Are there automated document renewal alerts?',

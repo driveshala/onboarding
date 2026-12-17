@@ -21,7 +21,6 @@ import {
   Menu,
   Package,
   ShieldCheck,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { DEFAULT_TECH_PARTNERS } from "@/lib/tech-partners";
@@ -345,7 +344,6 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
     "18:00-20:00": false,
   });
   const [onlineEnabled, setOnlineEnabled] = useState(true);
-  const [schoolPayEnabled, setSchoolPayEnabled] = useState(true);
 
   return (
     <div className="flex h-full w-full flex-col bg-white text-left text-[#102044] select-none md:flex-row">
@@ -562,13 +560,10 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2">
               <button
                 type="button"
-                onClick={() => {
-                  if (onlineEnabled && !schoolPayEnabled) return;
-                  setOnlineEnabled((v) => !v);
-                }}
+                onClick={() => setOnlineEnabled((v) => !v)}
                 className={cn(
                   "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition",
                   onlineEnabled
@@ -584,30 +579,6 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                 </div>
                 <span className={cn("font-mono text-[11px] font-bold", onlineEnabled ? "text-[#244DED]" : "text-[#64748B]")}>
                   {onlineEnabled ? "ON" : "OFF"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (schoolPayEnabled && !onlineEnabled) return;
-                  setSchoolPayEnabled((v) => !v);
-                }}
-                className={cn(
-                  "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition",
-                  schoolPayEnabled
-                    ? "border-[#244DED] bg-[#EAF0FF]/50"
-                    : "border-[#DEE4EF] bg-white opacity-60"
-                )}
-              >
-                <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4 text-[#244DED]" />
-                  <span className="text-[12.5px] font-semibold text-[#102044]">
-                    Reserve — Pay at School
-                  </span>
-                </div>
-                <span className={cn("font-mono text-[11px] font-bold", schoolPayEnabled ? "text-[#244DED]" : "text-[#64748B]")}>
-                  {schoolPayEnabled ? "ON" : "OFF"}
                 </span>
               </button>
             </div>

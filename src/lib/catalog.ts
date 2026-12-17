@@ -171,30 +171,6 @@ export function extractListingConfig(
     slots = DEFAULT_MARKETPLACE_SLOTS.map((s) => ({ ...s }));
   }
 
-  const rawPay =
-    raw.payment_modes && typeof raw.payment_modes === 'object'
-      ? (raw.payment_modes as Record<string, unknown>)
-      : raw.paymentModes && typeof raw.paymentModes === 'object'
-        ? (raw.paymentModes as Record<string, unknown>)
-        : {};
-
-  let onlineRazorpay =
-    typeof rawPay.online_razorpay === 'boolean'
-      ? rawPay.online_razorpay
-      : typeof rawPay.onlineRazorpay === 'boolean'
-        ? rawPay.onlineRazorpay
-        : true;
-  const payAtSchool =
-    typeof rawPay.pay_at_school === 'boolean'
-      ? rawPay.pay_at_school
-      : typeof rawPay.payAtSchool === 'boolean'
-        ? rawPay.payAtSchool
-        : true;
-
-  if (!onlineRazorpay && !payAtSchool) {
-    onlineRazorpay = true;
-  }
-
   const rawFeat =
     raw.features && typeof raw.features === 'object' ? (raw.features as Record<string, unknown>) : {};
   const pkgHasPickup = Boolean(packages?.some((p) => Boolean(p.includes_pickup)));
@@ -203,8 +179,8 @@ export function extractListingConfig(
     description,
     slots,
     paymentModes: {
-      onlineRazorpay,
-      payAtSchool,
+      onlineRazorpay: true,
+      payAtSchool: false,
     },
     features: {
       doorstepPickup:

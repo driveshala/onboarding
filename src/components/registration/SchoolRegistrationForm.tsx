@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import StepIndicator from './StepIndicator';
 import FileUpload from './FileUpload';
 import { supabase } from '../../lib/supabase';
-import { Plus, Trash2, CheckCircle, ArrowRight, ArrowLeft, Phone, ShieldCheck, Loader2, AlertCircle } from 'lucide-react';
+import { Plus, Trash2, CheckCircle, ArrowRight, ArrowLeft, ShieldCheck, Loader2, AlertCircle } from 'lucide-react';
 
 const INDIAN_STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana',
@@ -405,9 +406,9 @@ export default function SchoolRegistrationForm() {
           >
             Return to Home
           </button>
-          <a href="tel:+919481453355" className="px-8 py-3 rounded-xl font-bold border-2 border-[#DEE4EF] text-[#102044] hover:border-[#244DED] transition text-[15px] inline-flex items-center justify-center gap-2">
-            <Phone size={16} /> Contact Support
-          </a>
+          <Link to="/contact" className="px-8 py-3 rounded-xl font-bold border-2 border-[#DEE4EF] text-[#102044] hover:border-[#244DED] transition text-[15px] inline-flex items-center justify-center gap-2">
+            Contact Support
+          </Link>
         </div>
       </div>
     );

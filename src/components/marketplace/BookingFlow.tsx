@@ -21,7 +21,6 @@ import {
   type BookingSlotValue,
   createRazorpayBookingOrder,
   loadRazorpayCheckoutScript,
-  reservePayAtSchoolBooking,
   verifyRazorpayBooking,
 } from '../../lib/checkout-api.ts';
 import { reverseGeocodeIndia } from '../../lib/marketplace-api.ts';
@@ -46,7 +45,6 @@ export function BookingFlow({
   const enriched = useMemo(() => enrichSchool(school), [school]);
   const packages = useMemo(() => school.packages ?? [], [school.packages]);
   const availableSlots = enriched.enabledSlots;
-  const paymentModes = enriched.paymentModes;
   const [todayIso] = useState(getTodayIso);
 
   const defaultPkgId = useMemo(() => {
@@ -82,7 +80,7 @@ export function BookingFlow({
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
 
-  const [busyMode, setBusyMode] = useState<'razorpay' | 'reserve' | null>(null);
+  const [busyMode, setBusyMode] = useState<'razorpay' | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<BookingConfirmationReceipt | null>(null);
 
@@ -97,8 +95,7 @@ export function BookingFlow({
   const resolvedTimeSlot = availableSlots.some((s) => s.key === timeSlot)
     ? timeSlot
     : availableSlots[0]?.key ?? '07:00-09:00';
-  const showPayOnlineBtn = effectiveTotalInr != null && paymentModes.onlineRazorpay;
-  const showPayAtSchoolBtn = effectiveTotalInr == null || paymentModes.payAtSchool;
+  const canPayOnline = effectiveTotalInr != null && selectedPkg != null;
 
   const detectPickupLocation = () => {
     if (!navigator.geolocation) {
@@ -160,7 +157,7 @@ export function BookingFlow({
       return;
     }
     if (!selectedPkg) {
-      await handleReserveSlot();
+      setErrorMsg('This school has not published online course packages yet.');
       return;
     }
 
@@ -217,31 +214,13 @@ export function BookingFlow({
 
       rzp.on('payment.failed', (resp) => {
         setBusyMode(null);
-        setErrorMsg(resp.error?.description || 'Payment did not complete. You can retry or reserve at school.');
+        setErrorMsg(resp.error?.description || 'Payment did not complete. Please retry online payment.');
       });
 
       rzp.open();
     } catch (e) {
       setBusyMode(null);
       setErrorMsg(e instanceof Error ? e.message : 'Unable to start Razorpay checkout.');
-    }
-  };
-
-  const handleReserveSlot = async () => {
-    const err = validateClientForm();
-    if (err) {
-      setErrorMsg(err);
-      return;
-    }
-    setErrorMsg(null);
-    setBusyMode('reserve');
-    try {
-      const receipt = await reservePayAtSchoolBooking(buildPayload());
-      setConfirmation(receipt);
-    } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : 'Could not complete slot reservation.');
-    } finally {
-      setBusyMode(null);
     }
   };
 
@@ -263,12 +242,10 @@ export function BookingFlow({
             </div>
             <div>
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#086745]">
-                {confirmation.mode === 'razorpay' ? 'Payment Verified & Confirmed' : 'Slot Reserved'}
+                Payment Verified &amp; Confirmed
               </span>
               <h2 className="text-xl font-extrabold tracking-tight text-[#102044]">
-                {confirmation.mode === 'quote_request'
-                  ? 'Batch & Fee Request Sent'
-                  : 'Your Driving Course Is Booked'}
+                Your Driving Course Is Booked
               </h2>
             </div>
           </div>
@@ -301,9 +278,7 @@ export function BookingFlow({
           <div>
             <dt className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">Fee Status</dt>
             <dd className="mt-1 font-mono text-[14px] font-bold text-[#102044]">
-              {confirmation.amountInr > 0
-                ? `${formatInr(confirmation.amountInr)} (${confirmation.mode === 'razorpay' ? 'Paid' : 'Pay at School'})`
-                : 'Shared on school call'}
+              {formatInr(confirmation.amountInr)} (Paid Online)
             </dd>
           </div>
           {confirmation.paymentId && (
@@ -312,12 +287,6 @@ export function BookingFlow({
               <dd className="mt-1 font-mono text-[12.5px] text-[#52617A]">{confirmation.paymentId}</dd>
             </div>
           )}
-          <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">School Phone</dt>
-            <dd className="mt-1 font-mono text-[13px] text-[#102044]">
-              {confirmation.school.phone || 'Assigned upon confirmation'}
-            </dd>
-          </div>
         </dl>
 
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#DEE4EF] pt-5">
@@ -434,10 +403,10 @@ export function BookingFlow({
           ) : (
             <div className="rounded-xl border border-[#DEE4EF] bg-[#F6F8FC] p-4 text-[13px] text-[#52617A]">
               <p className="font-semibold text-[#102044]">
-                Request batch timings &amp; customized fee directly from {school.name}
+                Online packages not published yet
               </p>
               <p className="mt-1 text-[12.5px] text-[#64748B]">
-                This recently verified school has not published fixed package tariffs online yet. Select your preferred schedule below and reserve a callback/slot with zero upfront charge.
+                {school.name} is verified on DriveShala and will open online payment once course packages are configured in the School Portal.
               </p>
             </div>
           )}
@@ -731,8 +700,8 @@ export function BookingFlow({
             </span>
           </div>
 
-          <div className="mt-5 space-y-2.5">
-            {showPayOnlineBtn && (
+          <div className="mt-5">
+            {canPayOnline ? (
               <button
                 type="button"
                 disabled={busyMode !== null}
@@ -746,25 +715,13 @@ export function BookingFlow({
                 )}
                 <span>Pay Online via Razorpay</span>
               </button>
-            )}
-
-            {showPayAtSchoolBtn && (
+            ) : (
               <button
                 type="button"
-                disabled={busyMode !== null}
-                onClick={handleReserveSlot}
-                className={`flex h-10 w-full items-center justify-center gap-2 rounded-lg text-[13px] font-semibold transition disabled:opacity-60 ${
-                  showPayOnlineBtn
-                    ? 'border border-[#DEE4EF] bg-white text-[#102044] hover:border-[#244DED] hover:text-[#244DED]'
-                    : 'h-11 bg-[#244DED] text-[13.5px] text-white hover:bg-[#193AC4]'
-                }`}
+                disabled
+                className="flex h-11 w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#DEE4EF] bg-[#F6F8FC] text-[13px] font-semibold text-[#64748B]"
               >
-                {busyMode === 'reserve' && <Loader2 className="h-4 w-4 animate-spin" />}
-                <span>
-                  {effectiveTotalInr != null
-                    ? 'Reserve Slot — Pay at School'
-                    : 'Request Batch Slot & Quote'}
-                </span>
+                Packages Not Yet Published
               </button>
             )}
           </div>
@@ -778,78 +735,42 @@ export function BookingFlow({
 
       {/* Mobile Sticky Bottom Checkout Bar */}
       <div className="safe-bottom fixed bottom-0 left-0 right-0 z-50 border-t border-[#DEE4EF] bg-white/95 px-4 py-2.5 backdrop-blur-md shadow-[0_-8px_24px_-8px_rgba(16,32,68,0.14)] lg:hidden">
-        {showPayOnlineBtn && showPayAtSchoolBtn ? (
-          <div className="mx-auto max-w-lg space-y-2">
-            <div className="flex items-center justify-between text-[12px]">
-              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#64748B]">
-                Total Payable
-              </span>
-              <span className="font-mono text-[17px] font-bold text-[#102044] tabular-nums">
-                {effectiveTotalInr != null ? formatInr(effectiveTotalInr) : 'On Call'}
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                disabled={busyMode !== null}
-                onClick={handleReserveSlot}
-                className="flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[#DEE4EF] bg-white px-2 text-[12px] font-semibold text-[#102044] hover:border-[#244DED] disabled:opacity-60"
-              >
-                {busyMode === 'reserve' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span className="truncate">Reserve at School</span>
-              </button>
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+          <div className="shrink-0">
+            <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+              Total Payable
+            </span>
+            <span className="font-mono text-[19px] font-bold text-[#102044] tabular-nums">
+              {effectiveTotalInr != null ? formatInr(effectiveTotalInr) : 'Pending'}
+            </span>
+          </div>
+
+          <div className="flex flex-1">
+            {canPayOnline ? (
               <button
                 type="button"
                 disabled={busyMode !== null}
                 onClick={handlePayOnline}
-                className="flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-[#244DED] px-2 text-[12px] font-semibold text-white hover:bg-[#193AC4] disabled:bg-[#C7D5FF]"
+                className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#244DED] px-4 text-[13px] font-semibold text-white hover:bg-[#193AC4] disabled:bg-[#C7D5FF]"
               >
-                {busyMode === 'razorpay' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span className="truncate">Pay Online</span>
+                {busyMode === 'razorpay' ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <CreditCard className="h-3.5 w-3.5" />
+                )}
+                <span>Pay Online</span>
               </button>
-            </div>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="flex h-11 w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#DEE4EF] bg-[#F6F8FC] px-4 text-[12.5px] font-semibold text-[#64748B]"
+              >
+                Packages Pending
+              </button>
+            )}
           </div>
-        ) : (
-          <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
-            <div className="shrink-0">
-              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                Total
-              </span>
-              <span className="font-mono text-[19px] font-bold text-[#102044] tabular-nums">
-                {effectiveTotalInr != null ? formatInr(effectiveTotalInr) : 'On Call'}
-              </span>
-            </div>
-
-            <div className="flex flex-1">
-              {showPayOnlineBtn && (
-                <button
-                  type="button"
-                  disabled={busyMode !== null}
-                  onClick={handlePayOnline}
-                  className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#244DED] text-[13px] font-semibold text-white hover:bg-[#193AC4] disabled:bg-[#C7D5FF]"
-                >
-                  {busyMode === 'razorpay' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  <span>Pay Online via Razorpay</span>
-                </button>
-              )}
-              {showPayAtSchoolBtn && (
-                <button
-                  type="button"
-                  disabled={busyMode !== null}
-                  onClick={handleReserveSlot}
-                  className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#244DED] text-[13px] font-semibold text-white hover:bg-[#193AC4] disabled:opacity-60"
-                >
-                  {busyMode === 'reserve' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  <span>
-                    {effectiveTotalInr != null
-                      ? 'Reserve Slot — Pay at School'
-                      : 'Request Batch Slot & Quote'}
-                  </span>
-                </button>
-              )}
-            </div>
-          </div>
-        )}
+        </div>
       </div>
     </div>
   );
