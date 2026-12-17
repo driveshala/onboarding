@@ -7,7 +7,7 @@ interface SEOHeadProps {
   ogImage?: string
 }
 
-export default function SEOHead({ title, description, canonical, ogImage = '/brand/icon_obsidian-on-porcelain_512.png' }: SEOHeadProps) {
+export default function SEOHead({ title, description, canonical, ogImage = '/brand/Icon-512.png' }: SEOHeadProps) {
   return (
     <Helmet>
       <title>{title}</title>

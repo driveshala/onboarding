@@ -37,7 +37,7 @@ export default function AboutPage() {
               <img
                 src="/photos/steering-open-road.jpg"
                 alt="Dual-control driving training on an open road"
-                className="w-full h-full object-cover object-center grayscale contrast-105"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </div>
@@ -97,10 +97,10 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-12">
             <div className="grid grid-cols-2 gap-3 sm:gap-5">
               <div className="rounded-2xl lg:rounded-3xl overflow-hidden aspect-[4/3]">
-                <img src="/photos/instructor-evaluation.jpg" alt="Certified instructor guiding learner inside training vehicle" className="w-full h-full object-cover grayscale contrast-105" loading="lazy" />
+                <img src="/photos/instructor-evaluation.jpg" alt="Certified instructor guiding learner inside training vehicle" className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="rounded-2xl lg:rounded-3xl overflow-hidden aspect-[4/3]">
-                <img src="/photos/mirror-highway.jpg" alt="Highway mirror visibility check during driving session" className="w-full h-full object-cover grayscale contrast-105" loading="lazy" />
+                <img src="/photos/mirror-highway.jpg" alt="Highway mirror visibility check during driving session" className="w-full h-full object-cover" loading="lazy" />
               </div>
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function AboutPage() {
               </div>
               <div className="lg:col-span-7">
                 <div className="rounded-2xl lg:rounded-3xl overflow-hidden aspect-[16/10]">
-                  <img src="/photos/cockpit-two-lane.jpg" alt="View from learner training cockpit on two-lane road" className="w-full h-full object-cover grayscale contrast-105" loading="lazy" />
+                  <img src="/photos/cockpit-two-lane.jpg" alt="View from learner training cockpit on two-lane road" className="w-full h-full object-cover" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -198,13 +198,13 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
               <div className="rounded-2xl lg:rounded-3xl overflow-hidden aspect-[3/4]">
-                <img src="/photos/instructor-evaluation.jpg" alt="DriveShala certified driving instructor" className="w-full h-full object-cover grayscale contrast-105" loading="lazy" />
+                <img src="/photos/instructor-evaluation.jpg" alt="DriveShala certified driving instructor" className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="rounded-2xl lg:rounded-3xl overflow-hidden aspect-[3/4]">
-                <img src="/photos/steering-open-road.jpg" alt="Structured on-road driving instruction" className="w-full h-full object-cover grayscale contrast-105" loading="lazy" />
+                <img src="/photos/steering-open-road.jpg" alt="Structured on-road driving instruction" className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="rounded-2xl lg:rounded-3xl overflow-hidden aspect-[3/4]">
-                <img src="/photos/mirror-highway.jpg" alt="Road awareness and highway lane training" className="w-full h-full object-cover grayscale contrast-105" loading="lazy" />
+                <img src="/photos/mirror-highway.jpg" alt="Road awareness and highway lane training" className="w-full h-full object-cover" loading="lazy" />
               </div>
             </div>
           </div>

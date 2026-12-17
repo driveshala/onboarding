@@ -54,7 +54,7 @@ export default function HeroSection() {
   }
 
   return (
-    <section id="home" className="bg-[#0A0A0A] text-white">
+    <section id="home" className="bg-[#102044] text-white">
       <div
         ref={heroRef}
         className={`mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 pt-28 sm:pt-36 lg:pt-44 pb-16 sm:pb-20 lg:pb-28 reveal-hidden ${isVisible ? 'reveal-visible' : ''}`}
@@ -112,7 +112,7 @@ export default function HeroSection() {
               <div className="bg-white rounded-2xl p-6 sm:p-7 shadow-xl">
                 <div className="flex items-center justify-between mb-5">
                   <h2 className="text-[15px] font-semibold text-slate-900">Find driving schools</h2>
-                  <span className="text-[11px] font-medium text-[#0A0A0A] bg-[#0A0A0A]/[0.06] px-2 py-0.5 rounded">Verified</span>
+                  <span className="text-[11px] font-medium text-[#086745] bg-[#ECFDF3] px-2 py-0.5 rounded">Verified</span>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3">
@@ -150,7 +150,7 @@ export default function HeroSection() {
                     <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="form-input cursor-pointer" />
                   </div>
 
-                  <button type="submit" className="w-full py-3.5 bg-[#0A0A0A] text-white text-[14px] font-semibold rounded-xl hover:bg-[#1a1f2e] transition-colors cursor-pointer mt-1">
+                  <button type="submit" className="w-full py-3.5 bg-[#244DED] text-white text-[14px] font-semibold rounded-xl hover:bg-[#193AC4] transition-colors cursor-pointer mt-1">
                     Search schools
                   </button>
                 </form>
@@ -162,7 +162,7 @@ export default function HeroSection() {
             ) : (
               <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl animate-scale-in">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-[#0A0A0A]/[0.06] flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#ECFDF3] flex items-center justify-center flex-shrink-0">
                     <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 10l3 3 5-6" stroke="#059669" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </div>
                   <div>
@@ -173,7 +173,7 @@ export default function HeroSection() {
                 <p className="text-[14px] text-slate-600 leading-[1.7] mb-5">
                   Our team verifies every instructor before connecting you. You'll hear from us shortly.
                 </p>
-                <button onClick={resetForm} className="text-[14px] font-medium text-[#0A0A0A] hover:text-slate-600 transition-colors cursor-pointer">
+                <button onClick={resetForm} className="text-[14px] font-medium text-[#244DED] hover:text-[#193AC4] transition-colors cursor-pointer">
                   ← Search again
                 </button>
               </div>

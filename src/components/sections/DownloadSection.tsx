@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export default function DownloadSection() {
   return (
-    <section id="download" className="relative overflow-hidden bg-[#0A0A0A]">
+    <section id="download" className="relative overflow-hidden bg-[#102044]">
       {/* Background image — DriveShala car on road */}
       <div className="absolute inset-0">
         <img
@@ -11,20 +11,20 @@ export default function DownloadSection() {
           className="w-full h-full object-cover"
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/95 via-[#0A0A0A]/90 to-[#0A0A0A]/85" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(255,208,0,0.12),transparent_60%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#102044]/95 via-[#102044]/90 to-[#102044]/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(36,77,237,0.22),transparent_60%)]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 md:py-32 lg:py-40">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Text */}
           <div>
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] mb-4 sm:mb-5">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#7596FF] mb-4 sm:mb-5">
               Mobile Learning
             </span>
             <h2 className="text-[28px] sm:text-[38px] lg:text-[50px] font-black leading-[1.08] tracking-[-0.035em] text-white">
               Start Your Driving{' '}
-              <span className="text-[#0A0A0A]">Journey</span>
+              <span className="text-[#7596FF]">Journey</span>
             </h2>
             <p className="mt-4 sm:mt-5 text-[14px] sm:text-[16px] lg:text-[18px] text-white/70 leading-[1.7] max-w-[440px]">
               Find verified motor training schools, track your practical driving milestones, and prepare for your RTO driving test with DriveShala.
@@ -33,7 +33,7 @@ export default function DownloadSection() {
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 to="/download/android"
-                className="flex items-center justify-center sm:justify-start gap-3 px-5 py-3.5 bg-[#0A0A0A] rounded-xl text-[#0A0A0A] hover:bg-[#1C1C1C] hover:shadow-[0_8px_30px_rgba(255,208,0,0.25)] hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98]"
+                className="flex items-center justify-center sm:justify-start gap-3 px-5 py-3.5 bg-[#244DED] rounded-xl text-white hover:bg-[#193AC4] hover:shadow-[0_8px_30px_rgba(36,77,237,0.35)] hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98]"
               >
                 <svg width="20" height="22" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
                   <path d="M4.068 3.198A1.24 1.24 0 003.5 4.18v15.64c0 .4.21.76.568.98l8.432-8.8-8.432-8.802z" fill="#4285F4"/>
@@ -42,7 +42,7 @@ export default function DownloadSection() {
                   <path d="M20.152 10.898l-4.022-2.54-3.63 3.642 3.63 3.642 4.022-2.54c.553-.35.553-1.854 0-2.204z" fill="#FBBC04"/>
                 </svg>
                 <div className="text-left">
-                  <div className="text-[9px] font-semibold text-[#0A0A0A]/70 uppercase tracking-[0.08em] leading-none">Get it on</div>
+                  <div className="text-[9px] font-semibold text-white/75 uppercase tracking-[0.08em] leading-none">Get it on</div>
                   <div className="text-[15px] font-extrabold leading-tight mt-0.5">Google Play</div>
                 </div>
               </Link>

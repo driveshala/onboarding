@@ -92,17 +92,17 @@ export default function FileUpload({
   return (
     <div className="w-full mb-4">
       <label className="block text-sm font-bold text-brand-dark uppercase tracking-wider mb-2">
-        {label} {required && <span className="text-[#0A0A0A]">*</span>}
+        {label} {required && <span className="text-[#B42318]">*</span>}
       </label>
 
       {!value ? (
         <div
           className={`relative flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-xl transition-colors cursor-pointer ${
             dragActive
-              ? 'border-[#0A0A0A] bg-[#0A0A0A] text-[#FAFAFA]/10'
+              ? 'border-[#244DED] bg-[#EAF0FF]/60 text-[#244DED]'
               : error
-              ? 'border-[#0A0A0A] bg-[#0A0A0A]/[0.05]'
-              : 'border-gray-300 hover:border-[#0A0A0A] bg-gray-50 hover:bg-gray-100'
+              ? 'border-[#B42318] bg-[#FEF3F2]'
+              : 'border-[#DEE4EF] hover:border-[#244DED] bg-[#F6F8FC] hover:bg-[#EAF0FF]/35'
           }`}
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
@@ -117,19 +117,19 @@ export default function FileUpload({
             className="hidden"
             onChange={handleChange}
           />
-          <UploadCloud className={`w-10 h-10 mb-3 ${dragActive ? 'text-[#0A0A0A]' : 'text-gray-400'}`} />
-          <p className="text-sm text-gray-600 mb-1">
-            <span className="font-semibold text-brand-dark">Click to upload</span> or drag and drop
+          <UploadCloud className={`w-10 h-10 mb-3 ${dragActive ? 'text-[#244DED]' : 'text-[#64748B]'}`} />
+          <p className="text-sm text-[#52617A] mb-1">
+            <span className="font-semibold text-[#102044]">Click to upload</span> or drag and drop
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[#64748B]">
             {accept.split(',').join(', ')} (Max {maxSizeMB}MB)
           </p>
-          {error && <p className="text-sm text-[#0A0A0A] mt-2 font-medium">{error}</p>}
+          {error && <p className="text-sm text-[#B42318] mt-2 font-medium">{error}</p>}
         </div>
       ) : (
-        <div className="flex items-center justify-between p-4 border border-[#0A0A0A]/20 bg-[#0A0A0A]/[0.06] rounded-xl relative overflow-hidden">
+        <div className="flex items-center justify-between p-4 border border-[#086745]/25 bg-[#ECFDF3] rounded-xl relative overflow-hidden">
           {/* Progress bar visual simulation */}
-          <div className="absolute bottom-0 left-0 h-1 bg-[#0A0A0A] text-[#FAFAFA] w-full" />
+          <div className="absolute bottom-0 left-0 h-1 bg-[#086745] w-full" />
           
           <div className="flex items-center gap-4">
             {value.type.startsWith('image/') && previewUrl ? (
@@ -149,7 +149,7 @@ export default function FileUpload({
               </span>
               <span className="text-xs text-gray-500 flex items-center gap-1">
                 {(value.size / 1024 / 1024).toFixed(2)} MB
-                <CheckCircle2 className="w-3 h-3 text-[#0A0A0A] ml-1" />
+                <CheckCircle2 className="w-3 h-3 text-[#086745] ml-1" />
               </span>
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function FileUpload({
               if (inputRef.current) inputRef.current.value = '';
               onRemove();
             }}
-            className="p-2 text-gray-500 hover:text-[#0A0A0A] hover:bg-[#0A0A0A]/[0.05] rounded-full transition-colors"
+            className="p-2 text-[#64748B] hover:text-[#B42318] hover:bg-[#FEF3F2] rounded-full transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

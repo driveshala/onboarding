@@ -40,7 +40,7 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#0A0A0A]/12 bg-[#FAFAFA]/95 backdrop-blur-md md:hidden pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#DEE4EF] bg-[#FAFBFD]/95 backdrop-blur-md lg:hidden pb-[env(safe-area-inset-bottom)]"
     >
       <div className="mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-1.5">
         {items.map((item) => {
@@ -51,8 +51,8 @@ export default function MobileBottomNav() {
               to={item.href}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 transition-all active:scale-95 ${
                 item.active
-                  ? 'bg-[#0A0A0A] text-[#FAFAFA]'
-                  : 'text-[#0A0A0A]/65 hover:bg-[#0A0A0A]/[0.05] hover:text-[#0A0A0A]'
+                  ? 'bg-[#EAF0FF] text-[#244DED]'
+                  : 'text-[#52617A] hover:bg-[#EEF2F8] hover:text-[#102044]'
               }`}
             >
               <Icon className="h-[18px] w-[18px]" strokeWidth={item.active ? 2.2 : 1.75} />

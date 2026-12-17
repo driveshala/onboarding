@@ -13,13 +13,13 @@ import { formatInr, type EnrichedMarketplaceSchool } from '../../lib/catalog.ts'
 
 function buildPriceMarkerHtml(label: string, isActive: boolean): string {
   if (isActive) {
-    return `<div style="transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;background:#0A0A0A;color:#FAFAFA;border:2px solid #FAFAFA;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(10,10,10,0.32);cursor:pointer;">
-      <span style="width:6px;height:6px;border-radius:9999px;background:#FAFAFA;display:inline-block;"></span>
+    return `<div style="transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;background:#244DED;color:#FFFFFF;border:2px solid #FFFFFF;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(36,77,237,0.38);cursor:pointer;">
+      <span style="width:6px;height:6px;border-radius:9999px;background:#FFFFFF;display:inline-block;"></span>
       <span>${label}</span>
     </div>`;
   }
-  return `<div style="transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;background:#FAFAFA;color:#0A0A0A;border:1.5px solid #0A0A0A;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;white-space:nowrap;box-shadow:0 4px 10px rgba(10,10,10,0.16);cursor:pointer;">
-    <span style="width:5px;height:5px;border-radius:9999px;background:#0A0A0A;display:inline-block;"></span>
+  return `<div style="transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;background:#FFFFFF;color:#102044;border:1.5px solid #102044;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;white-space:nowrap;box-shadow:0 4px 10px rgba(16,32,68,0.16);cursor:pointer;">
+    <span style="width:5px;height:5px;border-radius:9999px;background:#244DED;display:inline-block;"></span>
     <span>${label}</span>
   </div>`;
 }
@@ -112,9 +112,9 @@ export function SchoolsMap({
     if (originCoords && isValidIndiaCoord(originCoords.lat, originCoords.lng)) {
       L.circleMarker([originCoords.lat, originCoords.lng], {
         radius: 7,
-        color: '#0A0A0A',
-        fillColor: '#2563EB',
-        fillOpacity: 0.9,
+        color: '#FFFFFF',
+        fillColor: '#244DED',
+        fillOpacity: 0.95,
         weight: 2,
       }).addTo(group);
     }
@@ -186,24 +186,24 @@ export function SchoolsMap({
   };
 
   return (
-    <div className={`relative isolate z-0 w-full overflow-hidden bg-[#F3F4F6] ${heightClassName}`}>
+    <div className={`relative isolate z-0 w-full overflow-hidden bg-[#EEF2F8] ${heightClassName}`}>
       <div ref={containerRef} className="h-full w-full" aria-label="Interactive verified schools map" />
 
       {activeSchool && (
         <div className="pointer-events-none absolute left-3 top-3 z-[450]">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E6EB] bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium text-[#0A0A0A] shadow-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#DEE4EF] bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium text-[#102044] shadow-xs">
             {activeSchool.latitude?.toFixed(4)}° N, {activeSchool.longitude?.toFixed(4)}° E
           </span>
         </div>
       )}
 
       {/* Map zoom + recenter controls */}
-      <div className="absolute right-3 top-3 z-[450] flex flex-col overflow-hidden rounded-lg border border-[#E4E6EB] bg-white shadow-xs">
+      <div className="absolute right-3 top-3 z-[450] flex flex-col overflow-hidden rounded-lg border border-[#DEE4EF] bg-white shadow-xs">
         <button
           type="button"
           onClick={() => mapRef.current?.zoomIn()}
           aria-label="Zoom in map"
-          className="flex h-8 w-8 items-center justify-center border-b border-[#E4E6EB] text-[#0A0A0A] transition hover:bg-[#FAFAFA]"
+          className="flex h-9 w-9 items-center justify-center border-b border-[#DEE4EF] text-[#102044] transition hover:bg-[#F6F8FC] sm:h-8 sm:w-8"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -211,7 +211,7 @@ export function SchoolsMap({
           type="button"
           onClick={() => mapRef.current?.zoomOut()}
           aria-label="Zoom out map"
-          className="flex h-8 w-8 items-center justify-center border-b border-[#E4E6EB] text-[#0A0A0A] transition hover:bg-[#FAFAFA]"
+          className="flex h-9 w-9 items-center justify-center border-b border-[#DEE4EF] text-[#102044] transition hover:bg-[#F6F8FC] sm:h-8 sm:w-8"
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -219,7 +219,7 @@ export function SchoolsMap({
           type="button"
           onClick={handleRecenter}
           aria-label="Center on selected school"
-          className="flex h-8 w-8 items-center justify-center text-[#0A0A0A] transition hover:bg-[#FAFAFA]"
+          className="flex h-9 w-9 items-center justify-center text-[#102044] transition hover:bg-[#F6F8FC] sm:h-8 sm:w-8"
         >
           <Crosshair className="h-4 w-4" />
         </button>
@@ -227,16 +227,16 @@ export function SchoolsMap({
 
       {/* Selected school floating popup (multi-school explorer mode) */}
       {!singleSchoolMode && activeSchool && (
-        <div className="absolute bottom-3 left-3 right-3 z-[450] rounded-xl border border-[#0A0A0A] bg-white p-3.5 shadow-lg sm:right-auto sm:max-w-sm">
+        <div className="absolute bottom-3 left-3 right-3 z-[450] rounded-xl border border-[#244DED] bg-white p-3 shadow-lg sm:right-auto sm:max-w-sm sm:p-3.5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate text-[13px] font-bold text-[#0A0A0A]">
+              <p className="truncate text-[13px] font-bold text-[#102044]">
                 {activeSchool.name}
               </p>
-              <p className="mt-0.5 truncate text-[11.5px] text-[#6B7280]">
+              <p className="mt-0.5 truncate text-[11.5px] text-[#64748B]">
                 {[activeSchool.city, activeSchool.pincode].filter(Boolean).join(' · ')} — Gate PIN Verified
               </p>
-              <p className="mt-1 font-mono text-[11.5px] font-semibold text-[#0A0A0A] tabular-nums">
+              <p className="mt-1 font-mono text-[11.5px] font-semibold text-[#102044] tabular-nums">
                 {formatDistanceKm(activeSchool.distanceKm)
                   ? `${formatDistanceKm(activeSchool.distanceKm)} away · `
                   : ''}
@@ -248,7 +248,7 @@ export function SchoolsMap({
             <div className="flex flex-col items-end gap-1.5 shrink-0">
               <Link
                 to={`/schools/${activeSchool.slug}${detailQuery ? `?${detailQuery}` : ''}`}
-                className="inline-flex h-8 items-center justify-center rounded-lg bg-[#0A0A0A] px-3 text-[11.5px] font-semibold text-[#FAFAFA] hover:bg-[#1C1C1C]"
+                className="inline-flex h-8 items-center justify-center rounded-lg bg-[#244DED] px-3 text-[11.5px] font-semibold text-white hover:bg-[#193AC4]"
               >
                 Book
               </Link>
@@ -257,7 +257,7 @@ export function SchoolsMap({
                   href={buildGoogleMapsDirectionsUrl(activeSchool.latitude, activeSchool.longitude)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#0A0A0A] underline underline-offset-2"
+                  className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#244DED] underline underline-offset-2"
                 >
                   Directions
                   <ExternalLink className="h-3 w-3" />

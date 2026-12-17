@@ -41,7 +41,7 @@ export default function ServicesSection() {
       <div ref={sectionRef} className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
 
         <div className={`max-w-[480px] mb-10 sm:mb-14 reveal-hidden ${isVisible ? 'reveal-visible' : ''}`}>
-          <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]">
+          <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#102044]">
             Our services
           </h2>
           <p className="mt-3 text-[15px] text-brand-body leading-[1.7]">
@@ -55,10 +55,10 @@ export default function ServicesSection() {
               key={service.title}
               className={`bg-white p-6 sm:p-8 group reveal-hidden reveal-delay-${Math.min(i + 1, 6)} ${isVisible ? 'reveal-visible' : ''}`}
             >
-              <div className="w-10 h-10 rounded-lg bg-[#F9FAFB] flex items-center justify-center text-[#0A0A0A] mb-4">
+              <div className="w-10 h-10 rounded-lg bg-[#EAF0FF] flex items-center justify-center text-[#244DED] mb-4">
                 {service.icon}
               </div>
-              <h3 className="text-[16px] font-semibold text-[#0A0A0A] tracking-tight mb-1.5">
+              <h3 className="text-[16px] font-semibold text-[#102044] tracking-tight mb-1.5">
                 {service.title}
               </h3>
               <p className="text-[14px] text-brand-body leading-[1.65]">

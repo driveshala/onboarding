@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   Car,
   Check,
+  CheckCircle2,
   Clock,
   CreditCard,
   FileCheck2,
@@ -223,7 +224,7 @@ export function TechStackMarquee({
   );
 
   return (
-    <div className={cn("w-full bg-[#FAFAFA] py-10 sm:py-12", className)}>
+    <div className={cn("w-full bg-[#FAFBFD] py-10 sm:py-12", className)}>
       <style>{`
         @keyframes ds-marquee-${uid} {
           0% { transform: translate3d(0, 0, 0); }
@@ -243,30 +244,30 @@ export function TechStackMarquee({
       `}</style>
 
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666]">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
           {caption}
         </p>
 
         <div className="relative mt-5 overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#FAFAFA] via-[#FAFAFA]/85 to-transparent sm:w-24"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#FAFBFD] via-[#FAFBFD]/85 to-transparent sm:w-24"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#FAFAFA] via-[#FAFAFA]/85 to-transparent sm:w-24"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#FAFBFD] via-[#FAFBFD]/85 to-transparent sm:w-24"
           />
 
           <div
             className={cn(
-              "flex w-max items-center gap-10 text-[#0A0A0A]/75 sm:gap-14",
+              "flex w-max items-center gap-10 text-[#102044]/75 sm:gap-14",
               `ds-marquee-track-${uid}`
             )}
           >
             {repeatedPartners.map((partner, idx) => (
               <div
                 key={`${partner.name}-${idx}`}
-                className="flex shrink-0 items-center select-none transition-colors duration-200 hover:text-[#0A0A0A]"
+                className="flex shrink-0 items-center select-none transition-colors duration-200 hover:text-[#244DED]"
               >
                 <PartnerWordmark partner={partner} />
               </div>
@@ -347,27 +348,33 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
   const [schoolPayEnabled, setSchoolPayEnabled] = useState(true);
 
   return (
-    <div className="flex h-full w-full flex-col bg-white text-left text-[#0A0A0A] select-none md:flex-row">
+    <div className="flex h-full w-full flex-col bg-white text-left text-[#102044] select-none md:flex-row">
       {/* Left Workspace Rail */}
       <aside
         aria-label="Portal workspace preview navigation"
-        className="flex shrink-0 flex-row items-center justify-between gap-2 border-b border-[#0A0A0A]/10 bg-[#FAFAFA] p-3 md:w-[215px] md:flex-col md:items-stretch md:border-b-0 md:border-r md:p-3.5"
+        className="flex shrink-0 flex-col gap-2.5 border-b border-[#DEE4EF] bg-[#F6F8FC] p-3 md:w-[215px] md:justify-between md:border-b-0 md:border-r md:p-3.5"
       >
         <div className="space-y-3">
-          <div className="flex items-center gap-2 rounded-lg border border-[#0A0A0A]/12 bg-white px-2.5 py-2">
-            <img
-              src="/brand/symbol_obsidian-transparent.svg"
-              alt={brandName}
-              className="h-5 w-5 shrink-0 object-contain"
-            />
-            <div className="min-w-0">
-              <p className="truncate text-[12px] font-bold leading-tight text-[#0A0A0A]">
-                {brandName}
-              </p>
-              <p className="truncate font-mono text-[10px] text-[#666666]">
-                School Portal
-              </p>
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-[#DEE4EF] bg-white px-2.5 py-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <img
+                src="/brand/Symbol-Primary.svg"
+                alt={brandName}
+                className="h-5 w-5 shrink-0 object-contain"
+              />
+              <div className="min-w-0">
+                <p className="truncate text-[12px] font-bold leading-tight text-[#102044]">
+                  {brandName}
+                </p>
+                <p className="truncate font-mono text-[10px] text-[#64748B]">
+                  School Portal
+                </p>
+              </div>
             </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#ECFDF3] px-2 py-0.5 font-mono text-[9.5px] font-bold text-[#086745] md:hidden">
+              <CheckCircle2 className="h-2.5 w-2.5" />
+              Live
+            </span>
           </div>
 
           <div className="hidden space-y-1 md:block">
@@ -382,8 +389,8 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                   className={cn(
                     "flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-[12px] font-medium transition",
                     active
-                      ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#FAFAFA]"
-                      : "border-transparent text-[#404040] hover:bg-[#0A0A0A]/[0.05] hover:text-[#0A0A0A]"
+                      ? "border-[#C7D5FF] bg-[#EAF0FF] font-semibold text-[#244DED]"
+                      : "border-transparent text-[#52617A] hover:bg-white hover:text-[#102044]"
                   )}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -395,7 +402,7 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
         </div>
 
         {/* Mobile Tab Switcher */}
-        <div className="flex items-center gap-1 overflow-x-auto md:hidden">
+        <div className="grid grid-cols-3 gap-1.5 md:hidden">
           {PREVIEW_TABS.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -404,10 +411,10 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "shrink-0 rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition",
+                  "flex h-9 items-center justify-center rounded-lg px-2 text-[11.5px] font-semibold transition",
                   active
-                    ? "bg-[#0A0A0A] text-[#FAFAFA]"
-                    : "border border-[#0A0A0A]/12 bg-white text-[#404040]"
+                    ? "bg-[#244DED] text-white"
+                    : "border border-[#DEE4EF] bg-white text-[#52617A]"
                 )}
               >
                 {tab.label.split(" ")[0]}
@@ -416,12 +423,12 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
           })}
         </div>
 
-        <div className="hidden rounded-lg border border-[#0A0A0A]/10 bg-white px-2.5 py-2 md:block">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0A0A0A]">
-            <MapPin className="h-3 w-3 shrink-0" />
+        <div className="hidden rounded-lg border border-[#DEE4EF] bg-white px-2.5 py-2 md:block">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#102044]">
+            <MapPin className="h-3 w-3 shrink-0 text-[#244DED]" />
             <span>Exact Gate Pinning</span>
           </div>
-          <p className="mt-0.5 text-[10px] leading-snug text-[#666666]">
+          <p className="mt-0.5 text-[10px] leading-snug text-[#64748B]">
             Ranked by real distance when learners search your city or PIN.
           </p>
         </div>
@@ -429,16 +436,16 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
 
       {/* Main Preview Content */}
       <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0A0A0A]/10 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEE4EF] pb-3">
           <div>
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#666666]">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
               School Portal Overview
             </span>
-            <h3 className="text-[14px] font-bold text-[#0A0A0A] sm:text-[15px]">
+            <h3 className="text-[14px] font-bold text-[#102044] sm:text-[15px]">
               {PREVIEW_TABS.find((t) => t.id === activeTab)?.label}
             </h3>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A]/15 bg-[#FAFAFA] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#0A0A0A]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#086745]/20 bg-[#ECFDF3] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#086745]">
             <ShieldCheck className="h-3 w-3" />
             RTO Verified Listing Ready
           </span>
@@ -459,19 +466,19 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                     className={cn(
                       "flex w-full items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition",
                       isLive
-                        ? "border-[#0A0A0A]/25 bg-white"
-                        : "border-[#0A0A0A]/10 bg-[#FAFAFA] opacity-65"
+                        ? "border-[#DEE4EF] bg-white hover:border-[#C7D5FF]"
+                        : "border-[#DEE4EF] bg-[#F6F8FC] opacity-65"
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#0A0A0A]/12 bg-[#FAFAFA] text-[#0A0A0A]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C7D5FF] bg-[#EAF0FF] text-[#244DED]">
                         <Car className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-[13.5px] font-bold text-[#0A0A0A]">
+                        <p className="truncate text-[13.5px] font-bold text-[#102044]">
                           {course.title}
                         </p>
-                        <p className="font-mono text-[11px] text-[#666666]">
+                        <p className="font-mono text-[11px] text-[#64748B]">
                           {course.meta}
                         </p>
                       </div>
@@ -482,7 +489,7 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                         {course.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded border border-[#0A0A0A]/12 bg-[#FAFAFA] px-2 py-0.5 text-[10.5px] font-medium text-[#404040]"
+                            className="rounded border border-[#DEE4EF] bg-[#F6F8FC] px-2 py-0.5 text-[10.5px] font-medium text-[#52617A]"
                           >
                             {tag}
                           </span>
@@ -492,8 +499,8 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                         className={cn(
                           "rounded-md px-2 py-0.5 font-mono text-[10.5px] font-bold uppercase",
                           isLive
-                            ? "bg-[#0A0A0A] text-[#FAFAFA]"
-                            : "border border-[#0A0A0A]/20 bg-white text-[#666666]"
+                            ? "bg-[#ECFDF3] text-[#086745]"
+                            : "border border-[#DEE4EF] bg-[#F2F4F7] text-[#52617A]"
                         )}
                       >
                         {isLive ? "Live" : "Paused"}
@@ -504,7 +511,7 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
               })}
             </div>
 
-            <div className="rounded-xl border border-[#0A0A0A]/10 bg-[#FAFAFA] px-3.5 py-2.5 text-[12px] text-[#404040]">
+            <div className="rounded-xl border border-[#DEE4EF] bg-[#F6F8FC] px-3.5 py-2.5 text-[12px] text-[#52617A]">
               Set custom course packages, durations, and doorstep pickup options directly from School Portal Settings whenever your fleet updates.
             </div>
           </div>
@@ -513,7 +520,7 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
         {activeTab === "slots" && (
           <div className="mt-4 flex flex-1 flex-col justify-between gap-4">
             <div>
-              <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+              <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                 Toggle Daily Training Slots
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -532,19 +539,19 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                       className={cn(
                         "flex items-center justify-between rounded-xl border px-3 py-2.5 text-left transition",
                         enabled
-                          ? "border-[#0A0A0A] bg-white"
-                          : "border-[#0A0A0A]/12 bg-[#FAFAFA] opacity-65"
+                          ? "border-[#244DED] bg-[#EAF0FF]/40"
+                          : "border-[#DEE4EF] bg-[#F6F8FC] opacity-65"
                       )}
                     >
-                      <span className="font-mono text-[12px] font-semibold text-[#0A0A0A]">
+                      <span className="font-mono text-[12px] font-semibold text-[#102044]">
                         {s.label}
                       </span>
                       <span
                         className={cn(
                           "flex h-5 w-5 items-center justify-center rounded border",
                           enabled
-                            ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#FAFAFA]"
-                            : "border-[#0A0A0A]/25 bg-white"
+                            ? "border-[#244DED] bg-[#244DED] text-white"
+                            : "border-[#C2CCDD] bg-white"
                         )}
                       >
                         {enabled && <Check className="h-3 w-3" />}
@@ -565,17 +572,17 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                 className={cn(
                   "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition",
                   onlineEnabled
-                    ? "border-[#0A0A0A] bg-[#FAFAFA]"
-                    : "border-[#0A0A0A]/12 bg-white opacity-60"
+                    ? "border-[#244DED] bg-[#EAF0FF]/50"
+                    : "border-[#DEE4EF] bg-white opacity-60"
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <CreditCard className="h-4 w-4 text-[#0A0A0A]" />
-                  <span className="text-[12.5px] font-semibold text-[#0A0A0A]">
+                  <CreditCard className="h-4 w-4 text-[#244DED]" />
+                  <span className="text-[12.5px] font-semibold text-[#102044]">
                     Pay Online (Razorpay)
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-bold">
+                <span className={cn("font-mono text-[11px] font-bold", onlineEnabled ? "text-[#244DED]" : "text-[#64748B]")}>
                   {onlineEnabled ? "ON" : "OFF"}
                 </span>
               </button>
@@ -589,17 +596,17 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
                 className={cn(
                   "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition",
                   schoolPayEnabled
-                    ? "border-[#0A0A0A] bg-[#FAFAFA]"
-                    : "border-[#0A0A0A]/12 bg-white opacity-60"
+                    ? "border-[#244DED] bg-[#EAF0FF]/50"
+                    : "border-[#DEE4EF] bg-white opacity-60"
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4 text-[#0A0A0A]" />
-                  <span className="text-[12.5px] font-semibold text-[#0A0A0A]">
+                  <SlidersHorizontal className="h-4 w-4 text-[#244DED]" />
+                  <span className="text-[12.5px] font-semibold text-[#102044]">
                     Reserve — Pay at School
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-bold">
+                <span className={cn("font-mono text-[11px] font-bold", schoolPayEnabled ? "text-[#244DED]" : "text-[#64748B]")}>
                   {schoolPayEnabled ? "ON" : "OFF"}
                 </span>
               </button>
@@ -613,18 +620,18 @@ function DriveShalaPortalPreview({ brandName }: { brandName: string }) {
               {DOC_CATEGORIES.map((doc) => (
                 <div
                   key={doc.code}
-                  className="rounded-xl border border-[#0A0A0A]/12 bg-[#FAFAFA] p-3"
+                  className="rounded-xl border border-[#DEE4EF] bg-[#F6F8FC] p-3"
                 >
-                  <span className="inline-block rounded bg-[#0A0A0A] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#FAFAFA]">
+                  <span className="inline-block rounded bg-[#102044] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
                     {doc.code}
                   </span>
-                  <p className="mt-2 text-[12.5px] font-semibold text-[#0A0A0A]">
+                  <p className="mt-2 text-[12.5px] font-semibold text-[#102044]">
                     {doc.title}
                   </p>
                 </div>
               ))}
             </div>
-            <div className="rounded-xl border border-[#0A0A0A]/10 bg-[#FAFAFA] px-3.5 py-2.5 text-[12px] text-[#404040]">
+            <div className="rounded-xl border border-[#DEE4EF] bg-[#F6F8FC] px-3.5 py-2.5 text-[12px] text-[#52617A]">
               Track student licence deadlines and fleet certificates cleanly with automated WhatsApp reminders sent from your linked school number.
             </div>
           </div>
@@ -680,6 +687,19 @@ export const SkylineFreelanceHero = React.forwardRef<
     0,
     Math.min(35, Number.isFinite(tiltAngle) ? tiltAngle : 16)
   );
+  const tiltCapMv = useMotionValue(1);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 767px)");
+    const syncCap = () => {
+      tiltCapMv.set(mq.matches ? 0 : 1);
+    };
+    syncCap();
+    mq.addEventListener("change", syncCap);
+    return () => mq.removeEventListener("change", syncCap);
+  }, [tiltCapMv]);
+
   const rawScrollProgress = useMotionValue(0);
   const smoothScrollProgress = useSpring(rawScrollProgress, {
     stiffness: 160,
@@ -703,16 +723,16 @@ export const SkylineFreelanceHero = React.forwardRef<
   );
 
   const dashboardRotateX = useTransform(
-    activeScrollFactor,
-    (t) => (reducedMotion ? 0 : t * clampedTilt)
+    [activeScrollFactor, tiltCapMv],
+    ([t, cap]: number[]) => (reducedMotion ? 0 : t * clampedTilt * cap)
   );
   const dashboardScale = useTransform(
-    activeScrollFactor,
-    (t) => (reducedMotion ? 1 : 1 - t * 0.05)
+    [activeScrollFactor, tiltCapMv],
+    ([t, cap]: number[]) => (reducedMotion ? 1 : 1 - t * 0.05 * cap)
   );
   const dashboardTranslateY = useTransform(
-    activeScrollFactor,
-    (t) => (reducedMotion ? 0 : t * 18)
+    [activeScrollFactor, tiltCapMv],
+    ([t, cap]: number[]) => (reducedMotion ? 0 : t * 18 * cap)
   );
   const bezelSheenOpacity = useTransform(
     activeScrollFactor,
@@ -802,17 +822,17 @@ export const SkylineFreelanceHero = React.forwardRef<
   const highlightedNav = hoveredNav ?? activeNav;
 
   const primaryCtaClass =
-    "group relative inline-flex h-11 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-b from-[#262626] via-[#141414] to-[#0A0A0A] px-5 text-[13.5px] font-semibold text-[#FAFAFA] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.22),0_12px_28px_-10px_rgba(10,10,10,0.45)] transition-transform duration-200 hover:-translate-y-[1px] sm:h-12 sm:px-7 sm:text-[14px]";
+    "group relative inline-flex h-11 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-b from-[#476BFA] via-[#244DED] to-[#193AC4] px-5 text-[13.5px] font-semibold text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),0_12px_28px_-10px_rgba(36,77,237,0.45)] transition-transform duration-200 hover:-translate-y-[1px] sm:h-12 sm:px-7 sm:text-[14px]";
 
   const secondaryCtaClass =
-    "inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full border border-[#0A0A0A]/18 bg-white/85 px-5 text-[13.5px] font-semibold text-[#0A0A0A] backdrop-blur-xl transition hover:border-[#0A0A0A] hover:bg-white sm:h-12 sm:px-7 sm:text-[14px]";
+    "inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full border border-[#DEE4EF] bg-white/90 px-5 text-[13.5px] font-semibold text-[#102044] backdrop-blur-xl transition hover:border-[#244DED]/40 hover:bg-white sm:h-12 sm:px-7 sm:text-[14px]";
 
   return (
     <section
       ref={setMergedRef}
       aria-label={`${brandName} Hero Showcase`}
       className={cn(
-        "relative w-full overflow-x-clip bg-[#FAFAFA] text-[#0A0A0A] antialiased",
+        "relative w-full overflow-x-clip bg-[#FAFBFD] text-[#102044] antialiased",
         className
       )}
     >
@@ -825,16 +845,16 @@ export const SkylineFreelanceHero = React.forwardRef<
               className={cn(
                 "mx-auto flex items-center justify-between border backdrop-blur-md",
                 isScrolled
-                  ? "max-w-[780px] rounded-full border-[#0A0A0A]/12 bg-white/90 px-3.5 py-2 shadow-sm sm:px-5"
+                  ? "max-w-[780px] rounded-full border-[#DEE4EF] bg-white/90 px-3.5 py-2 shadow-sm sm:px-5"
                   : "max-w-[1160px] rounded-full border-transparent bg-transparent px-2 py-2.5 backdrop-blur-none"
               )}
             >
               <a
                 href="/"
-                className="inline-flex items-center gap-2 rounded-full px-1.5 py-1 text-[#0A0A0A]"
+                className="inline-flex items-center gap-2 rounded-full px-1.5 py-1 text-[#102044]"
               >
                 <img
-                  src="/brand/horizontal_obsidian-transparent.svg"
+                  src="/brand/Horizontal-Primary.svg"
                   alt={brandName}
                   className="h-7 w-auto object-contain"
                 />
@@ -857,7 +877,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                       onClick={() => setActiveNav(item.label)}
                       className={cn(
                         "relative rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors",
-                        isHighlighted ? "text-[#0A0A0A]" : "text-[#0A0A0A]/75 hover:text-[#0A0A0A]"
+                        isHighlighted ? "text-[#102044]" : "text-[#52617A] hover:text-[#102044]"
                       )}
                     >
                       {isHighlighted && (
@@ -865,7 +885,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                           layoutId={reducedMotion ? undefined : navPillLayoutId}
                           transition={{ type: "spring", stiffness: 420, damping: 34 }}
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 rounded-full bg-white/80 shadow-xs"
+                          className="pointer-events-none absolute inset-0 rounded-full bg-white/85 shadow-xs"
                         />
                       )}
                       <span className="relative z-10">{item.label}</span>
@@ -879,7 +899,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                   href={primaryCtaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden rounded-full bg-[#0A0A0A] px-5 py-2 text-[13.5px] font-semibold text-[#FAFAFA] transition hover:bg-[#1F1F1F] md:inline-flex"
+                  className="hidden rounded-full bg-[#244DED] px-5 py-2 text-[13.5px] font-semibold text-white transition hover:bg-[#193AC4] md:inline-flex"
                 >
                   {primaryCtaLabel}
                 </a>
@@ -888,7 +908,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                   aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={mobileMenuOpen}
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0A0A0A]/15 bg-white text-[#0A0A0A] md:hidden"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DEE4EF] bg-white text-[#102044] md:hidden"
                 >
                   {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
                 </button>
@@ -902,7 +922,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                   transition={{ duration: 0.2, ease: SMOOTH_EASE }}
-                  className="mx-auto mt-2 max-w-[780px] rounded-2xl border border-[#0A0A0A]/12 bg-white p-3 shadow-lg md:hidden"
+                  className="mx-auto mt-2 max-w-[780px] rounded-2xl border border-[#DEE4EF] bg-white p-3 shadow-lg md:hidden"
                 >
                   <div className="flex flex-col gap-1">
                     {navItems.map((item) => (
@@ -913,7 +933,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                           setActiveNav(item.label);
                           setMobileMenuOpen(false);
                         }}
-                        className="w-full rounded-xl px-3.5 py-2 text-left text-[14px] font-medium text-[#0A0A0A]"
+                        className="w-full rounded-xl px-3.5 py-2 text-left text-[14px] font-medium text-[#102044]"
                       >
                         {item.label}
                       </a>
@@ -926,10 +946,10 @@ export const SkylineFreelanceHero = React.forwardRef<
         </div>
       )}
 
-      {/* Atmospheric Monochrome Porcelain Backdrop & Volumetric Mist Clouds */}
+      {/* Atmospheric Skylight Backdrop & Volumetric Mist Clouds */}
       <div
         className={cn(
-          "relative w-full overflow-hidden border-b border-[#0A0A0A]/10 bg-[linear-gradient(180deg,#EAEAEA_0%,#F1F1F1_38%,#F6F6F6_72%,#FAFAFA_100%)]",
+          "relative w-full overflow-hidden border-b border-[#DEE4EF] bg-[linear-gradient(180deg,#E0E8FF_0%,#F0F4FF_38%,#F6F8FC_72%,#FAFBFD_100%)]",
           showNavbar ? "pt-[80px]" : "pt-8 sm:pt-12"
         )}
       >
@@ -946,9 +966,9 @@ export const SkylineFreelanceHero = React.forwardRef<
           >
             <VolumetricMistBank
               side="left"
-              fillClass="fill-white/75"
+              fillClass="fill-white/80"
               highlightClass="fill-white"
-              shadeClass="fill-[#D4D4D4]/55"
+              shadeClass="fill-[#C7D5FF]/45"
               uid={`far-${uid}`}
             />
           </motion.div>
@@ -960,9 +980,9 @@ export const SkylineFreelanceHero = React.forwardRef<
           >
             <VolumetricMistBank
               side="right"
-              fillClass="fill-white/75"
+              fillClass="fill-white/80"
               highlightClass="fill-white"
-              shadeClass="fill-[#D4D4D4]/55"
+              shadeClass="fill-[#C7D5FF]/45"
               uid={`far-${uid}`}
             />
           </motion.div>
@@ -983,7 +1003,7 @@ export const SkylineFreelanceHero = React.forwardRef<
               side="left"
               fillClass="fill-white/95"
               highlightClass="fill-white"
-              shadeClass="fill-[#DEDEDE]/50"
+              shadeClass="fill-[#DEE4EF]/55"
               uid={`near-${uid}`}
             />
           </motion.div>
@@ -997,7 +1017,7 @@ export const SkylineFreelanceHero = React.forwardRef<
               side="right"
               fillClass="fill-white/95"
               highlightClass="fill-white"
-              shadeClass="fill-[#DEDEDE]/50"
+              shadeClass="fill-[#DEE4EF]/55"
               uid={`near-${uid}`}
             />
           </motion.div>
@@ -1020,8 +1040,8 @@ export const SkylineFreelanceHero = React.forwardRef<
         </svg>
 
         {/* Hero Copy + CTAs */}
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-0 pt-6 text-center sm:px-6 sm:pt-8">
-          <h1 className="mx-auto max-w-[820px] text-balance font-display text-[29px] font-bold leading-[1.09] tracking-[-0.035em] text-[#0A0A0A] sm:text-[50px] lg:text-[60px]">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-0 pt-4 text-center sm:px-6 sm:pt-8">
+          <h1 className="mx-auto max-w-[820px] text-balance font-display text-[28px] font-bold leading-[1.09] tracking-[-0.035em] text-[#102044] sm:text-[50px] lg:text-[60px]">
             <span className="block">
               {headlineLine1Words.map((word, idx) => (
                 <React.Fragment key={`h1-l1-${idx}`}>
@@ -1073,7 +1093,7 @@ export const SkylineFreelanceHero = React.forwardRef<
             </span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-[580px] text-pretty text-[14.5px] leading-[1.65] text-[#0A0A0A]/70 sm:text-[16.5px]">
+          <p className="mx-auto mt-4 max-w-[580px] text-pretty text-[14.5px] leading-[1.65] text-[#52617A] sm:text-[16.5px]">
             {subheadlineWords.map((word, idx) => (
               <React.Fragment key={`sub-${idx}`}>
                 <motion.span
@@ -1193,7 +1213,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                 rawFocusFlatten.set(0);
               }
             }}
-            className="mx-auto mt-10 -mb-[2px] max-w-[1080px] sm:mt-12"
+            className="mx-auto mt-7 -mb-[2px] max-w-[1080px] sm:mt-12"
           >
             <motion.div
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
@@ -1206,7 +1226,7 @@ export const SkylineFreelanceHero = React.forwardRef<
                 transformOrigin: "50% 100%",
                 willChange: "transform",
               }}
-              className="relative rounded-t-[20px] rounded-b-none border border-b-0 border-[#0A0A0A]/15 bg-white/75 p-2 pb-0 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_-12px_40px_-18px_rgba(10,10,10,0.16)] sm:rounded-t-[26px] sm:p-3 sm:pb-0"
+              className="relative rounded-t-[20px] rounded-b-none border border-b-0 border-[#DEE4EF] bg-white/85 p-2 pb-0 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_-12px_40px_-18px_rgba(16,32,68,0.16)] sm:rounded-t-[26px] sm:p-3 sm:pb-0"
             >
               <motion.div
                 aria-hidden="true"
@@ -1216,7 +1236,7 @@ export const SkylineFreelanceHero = React.forwardRef<
 
               <div
                 className={cn(
-                  "relative min-h-[380px] w-full rounded-t-[14px] rounded-b-none border border-b-0 border-[#0A0A0A]/12 bg-white sm:rounded-t-[18px]",
+                  "relative min-h-[380px] w-full rounded-t-[14px] rounded-b-none border border-b-0 border-[#DEE4EF] bg-white sm:rounded-t-[18px]",
                   overflowVisibleShowcase ? "overflow-visible" : "overflow-hidden"
                 )}
               >

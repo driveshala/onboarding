@@ -15,25 +15,25 @@ export default function PlayStoreComingSoon() {
 
       <Header />
 
-      <main className="flex-1 relative min-h-screen overflow-hidden bg-[#FAFAFA]">
+      <main className="flex-1 relative min-h-screen overflow-hidden bg-[#FAFBFD]">
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12 w-full pt-12 lg:pt-20 pb-24 lg:pb-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Left content */}
             <div className="max-w-lg">
-              <span className="inline-flex items-center px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FAFAFA] bg-[#0A0A0A] rounded-md">
+              <span className="inline-flex items-center px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#244DED] bg-[#EAF0FF] border border-[#C7D5FF] rounded-md">
                 Android Release
               </span>
 
-              <h1 className="mt-6 text-[34px] sm:text-[48px] lg:text-[54px] font-black leading-[1.06] tracking-[-0.035em] text-[#0A0A0A]">
+              <h1 className="mt-6 text-[34px] sm:text-[48px] lg:text-[54px] font-black leading-[1.06] tracking-[-0.035em] text-[#102044]">
                 Coming Soon to Google Play
               </h1>
 
-              <p className="mt-5 text-[16px] sm:text-[18px] text-slate-600 leading-[1.7]">
+              <p className="mt-5 text-[16px] sm:text-[18px] text-[#52617A] leading-[1.7]">
                 We are putting the final touches on the DriveShala Android application. Discover top-rated driving schools, manage practical lesson times, and prepare for your RTO driving test right from your phone.
               </p>
 
               {/* Store badge preview */}
-              <div className="mt-8 flex items-center gap-3.5 pl-4 pr-6 py-3.5 bg-[#0A0A0A] rounded-xl text-white w-fit shadow-md">
+              <div className="mt-8 flex items-center gap-3.5 pl-4 pr-6 py-3.5 bg-[#102044] rounded-xl text-white w-fit shadow-md">
                 <svg width="22" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M4.068 3.198A1.24 1.24 0 003.5 4.18v15.64c0 .4.21.76.568.98l8.432-8.8-8.432-8.802z" fill="#4285F4"/>
                   <path d="M16.13 8.358L4.068 3.198l8.432 8.802 3.63-3.642z" fill="#34A853"/>
@@ -47,18 +47,18 @@ export default function PlayStoreComingSoon() {
               </div>
 
               {/* Driving school owner callout */}
-              <div className="mt-8 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <p className="text-[13px] font-bold text-slate-800">
+              <div className="mt-8 p-4 rounded-xl bg-[#F6F8FC] border border-[#DEE4EF]">
+                <p className="text-[13px] font-bold text-[#102044]">
                   Are you a Driving School Owner?
                 </p>
-                <p className="text-[12px] text-slate-600 mt-1">
+                <p className="text-[12px] text-[#52617A] mt-1">
                   The DriveShala School Portal is live now with an included trial on automated WhatsApp document renewals.
                 </p>
                 <a
                   href="https://school.driveshala.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-3 text-[13px] font-bold text-[#0A0A0A] underline hover:text-black"
+                  className="inline-block mt-3 text-[13px] font-bold text-[#244DED] underline hover:text-[#193AC4]"
                 >
                   Register your school online &rarr;
                 </a>
@@ -67,7 +67,7 @@ export default function PlayStoreComingSoon() {
               <div className="mt-8">
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-2 text-[14px] font-semibold text-slate-600 hover:text-[#0A0A0A] transition-colors"
+                  className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#52617A] hover:text-[#244DED] transition-colors"
                 >
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M13 8H3M7 4L3 8L7 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -79,16 +79,16 @@ export default function PlayStoreComingSoon() {
 
             {/* Right — Image + feature card */}
             <div className="space-y-5">
-              <div className="rounded-2xl overflow-hidden shadow-sm border border-[#0A0A0A]/12">
+              <div className="rounded-2xl overflow-hidden shadow-sm border border-[#DEE4EF]">
                 <img
                   src="/photos/cockpit-two-lane.jpg"
                   alt="DriveShala driving lesson experience"
-                  className="w-full h-auto object-cover grayscale contrast-105"
+                  className="w-full h-auto object-cover"
                 />
               </div>
 
-              <div className="bg-white rounded-2xl border border-[#0A0A0A]/12 p-6 sm:p-8 shadow-xs">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]/50 mb-4">
+              <div className="bg-white rounded-2xl border border-[#DEE4EF] p-6 sm:p-8 shadow-xs">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#244DED] mb-4">
                   What to Expect
                 </p>
                 <div className="grid grid-cols-2 gap-4">
@@ -99,17 +99,17 @@ export default function PlayStoreComingSoon() {
                     'Direct RTO Guidance',
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-2.5">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#0A0A0A] flex-shrink-0" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#244DED] flex-shrink-0" aria-hidden="true">
                         <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <span className="text-[13px] font-bold text-[#0A0A0A]">{item}</span>
+                      <span className="text-[13px] font-bold text-[#102044]">{item}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#0A0A0A]/10 flex items-center justify-between gap-3">
-                  <img src="/brand/horizontal_obsidian-transparent.svg" alt="DriveShala" className="h-6 w-auto object-contain" />
-                  <p className="font-mono text-[11px] text-[#0A0A0A]/60">Android Edition · Release Pending</p>
+                <div className="mt-6 pt-4 border-t border-[#DEE4EF] flex items-center justify-between gap-3">
+                  <img src="/brand/Horizontal-Primary.svg" alt="DriveShala" className="h-6 w-auto object-contain" />
+                  <p className="font-mono text-[11px] text-[#64748B]">Android Edition · Release Pending</p>
                 </div>
               </div>
             </div>

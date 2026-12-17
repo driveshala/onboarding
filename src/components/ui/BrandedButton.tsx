@@ -24,11 +24,11 @@ export default function BrandedButton({
 
   const variants = {
     primary:
-      'bg-[#0A0A0A] text-[#FAFAFA] hover:bg-[#1C1C1C] active:scale-[0.98]',
+      'bg-[#244DED] text-white hover:bg-[#193AC4] active:bg-[#19329E]',
     secondary:
-      'bg-[#FAFAFA] text-[#0A0A0A] border border-[#0A0A0A]/20 hover:border-[#0A0A0A] active:scale-[0.98]',
+      'bg-[#102044] text-white hover:bg-[#09142D] active:scale-[0.98]',
     outline:
-      'bg-transparent text-[#0A0A0A] border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FAFAFA] active:scale-[0.98]',
+      'bg-white text-[#102044] border border-[#DEE4EF] hover:border-[#244DED] hover:text-[#244DED] active:scale-[0.98]',
   }
 
   const sizes = {

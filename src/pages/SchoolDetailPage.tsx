@@ -124,20 +124,20 @@ export default function SchoolDetailPage() {
       />
       <Header />
 
-      <main className="min-h-[75vh] bg-[#FAFAFA] py-6 sm:py-8">
+      <main className="min-h-[75vh] bg-[#FAFBFD] py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-5 flex items-center justify-between gap-3">
             <Link
               to="/schools"
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0A0A0A] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#244DED] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>All driving schools</span>
             </Link>
 
             {school?.isKycVerified && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#0A0A0A]/20 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0A0A0A]">
-                <BadgeCheck className="h-3.5 w-3.5 text-[#0A0A0A]" />
+              <span className="inline-flex items-center gap-1 rounded-md border border-[#086745]/20 bg-[#ECFDF3] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#086745]">
+                <BadgeCheck className="h-3.5 w-3.5 text-[#086745]" />
                 RTO Verified School
               </span>
             )}
@@ -145,18 +145,18 @@ export default function SchoolDetailPage() {
 
           {loading ? (
             <div className="space-y-4">
-              <div className="h-44 animate-pulse rounded-xl border border-[#E4E6EB] bg-white" />
-              <div className="h-80 animate-pulse rounded-xl border border-[#E4E6EB] bg-white" />
+              <div className="h-44 animate-pulse rounded-xl border border-[#DEE4EF] bg-white" />
+              <div className="h-80 animate-pulse rounded-xl border border-[#DEE4EF] bg-white" />
             </div>
           ) : !school || !enriched ? (
-            <div className="rounded-xl border border-[#E4E6EB] bg-white p-10 text-center">
-              <h1 className="text-xl font-bold text-[#0A0A0A]">Driving school not found</h1>
-              <p className="mt-2 text-[14px] text-[#6B7280]">
+            <div className="rounded-xl border border-[#DEE4EF] bg-white p-10 text-center">
+              <h1 className="text-xl font-bold text-[#102044]">Driving school not found</h1>
+              <p className="mt-2 text-[14px] text-[#64748B]">
                 The requested school may have updated its listing or URL.
               </p>
               <Link
                 to="/schools"
-                className="mt-5 inline-flex h-10 items-center justify-center rounded-lg bg-[#0A0A0A] px-5 text-[13px] font-semibold text-[#FAFAFA]"
+                className="mt-5 inline-flex h-10 items-center justify-center rounded-lg bg-[#244DED] px-5 text-[13px] font-semibold text-white hover:bg-[#193AC4]"
               >
                 Browse Active Schools
               </Link>
@@ -164,18 +164,18 @@ export default function SchoolDetailPage() {
           ) : (
             <div className="space-y-6">
               {/* Top School Overview + Gate Map Strip */}
-              <section className="rounded-xl border border-[#E4E6EB] bg-white p-4 sm:p-6">
+              <section className="rounded-xl border border-[#DEE4EF] bg-white p-4 sm:p-6">
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
                   <div className="space-y-3 lg:col-span-7">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h1 className="text-[22px] font-extrabold tracking-tight text-[#0A0A0A] sm:text-[28px]">
+                      <h1 className="text-[22px] font-extrabold tracking-tight text-[#102044] sm:text-[28px]">
                         {school.name}
                       </h1>
 
                       {enriched.hasDriveShalaRating && (
-                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#0A0A0A] bg-[#0A0A0A] px-2.5 py-1 font-mono text-[11.5px] font-bold text-[#FAFAFA] tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#102044] bg-[#102044] px-2.5 py-1 font-mono text-[11.5px] font-bold text-white tabular-nums">
                           <span>DriveShala</span>
-                          <Star className="h-3 w-3 fill-[#FAFAFA] text-[#FAFAFA]" />
+                          <Star className="h-3 w-3 fill-white text-white" />
                           <span>
                             {Number(school.driveshalaRating).toFixed(1)} ({school.driveshalaReviewCount})
                           </span>
@@ -188,19 +188,19 @@ export default function SchoolDetailPage() {
                             href={school.googleMapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-md border border-[#0A0A0A]/20 bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11.5px] font-bold text-[#0A0A0A] tabular-nums hover:border-[#0A0A0A]"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-[#DEE4EF] bg-[#F6F8FC] px-2.5 py-1 font-mono text-[11.5px] font-bold text-[#102044] tabular-nums hover:border-[#244DED]"
                           >
                             <span>Google Maps</span>
-                            <Star className="h-3 w-3 fill-[#0A0A0A] text-[#0A0A0A]" />
+                            <Star className="h-3 w-3 fill-[#244DED] text-[#244DED]" />
                             <span>
                               {Number(school.googleRating).toFixed(1)} ({school.googleReviewCount})
                             </span>
-                            <ExternalLink className="h-3 w-3 text-[#6B7280]" />
+                            <ExternalLink className="h-3 w-3 text-[#64748B]" />
                           </a>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#0A0A0A]/20 bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11.5px] font-bold text-[#0A0A0A] tabular-nums">
+                          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#DEE4EF] bg-[#F6F8FC] px-2.5 py-1 font-mono text-[11.5px] font-bold text-[#102044] tabular-nums">
                             <span>Google Maps</span>
-                            <Star className="h-3 w-3 fill-[#0A0A0A] text-[#0A0A0A]" />
+                            <Star className="h-3 w-3 fill-[#244DED] text-[#244DED]" />
                             <span>
                               {Number(school.googleRating).toFixed(1)} ({school.googleReviewCount})
                             </span>
@@ -209,13 +209,13 @@ export default function SchoolDetailPage() {
                     </div>
 
                     {school.listingConfig?.description && (
-                      <p className="text-[13.5px] leading-relaxed text-[#4B5563]">
+                      <p className="text-[13.5px] leading-relaxed text-[#52617A]">
                         {school.listingConfig.description}
                       </p>
                     )}
 
-                    <p className="flex items-start gap-2 text-[14px] text-[#374151]">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0A0A0A]" />
+                    <p className="flex items-start gap-2 text-[14px] text-[#52617A]">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#244DED]" />
                       <span>
                         {[school.address, school.city, school.state, school.pincode]
                           .filter(Boolean)
@@ -223,13 +223,13 @@ export default function SchoolDetailPage() {
                       </span>
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
                       {mapsUrl && (
                         <a
                           href={mapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#0A0A0A] bg-white px-3 text-[12.5px] font-semibold text-[#0A0A0A] hover:bg-[#FAFAFA]"
+                          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#DEE4EF] bg-white px-3.5 text-[12.5px] font-semibold text-[#102044] hover:border-[#244DED] hover:text-[#244DED]"
                         >
                           <span>Directions to School Gate</span>
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -238,9 +238,9 @@ export default function SchoolDetailPage() {
                       {school.phone && (
                         <a
                           href={`tel:${school.phone}`}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E4E6EB] bg-[#FAFAFA] px-3 font-mono text-[12.5px] font-medium text-[#0A0A0A] hover:border-[#0A0A0A]"
+                          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#DEE4EF] bg-[#F6F8FC] px-3.5 font-mono text-[12.5px] font-medium text-[#102044] hover:border-[#244DED]"
                         >
-                          <Phone className="h-3.5 w-3.5 text-[#6B7280]" />
+                          <Phone className="h-3.5 w-3.5 text-[#244DED]" />
                           <span>{school.phone}</span>
                         </a>
                       )}
@@ -249,7 +249,7 @@ export default function SchoolDetailPage() {
 
                   {hasPin && (
                     <div className="lg:col-span-5">
-                      <div className="overflow-hidden rounded-xl border border-[#E4E6EB]">
+                      <div className="overflow-hidden rounded-xl border border-[#DEE4EF]">
                         <SchoolsMap
                           schools={[enriched]}
                           selectedSchoolId={school.id}
@@ -262,8 +262,8 @@ export default function SchoolDetailPage() {
                 </div>
 
                 {schoolPhotos.length > 0 && (
-                  <div className="mt-5 border-t border-[#E4E6EB] pt-5">
-                    <div className="overflow-hidden rounded-xl border border-[#E4E6EB] bg-[#FAFAFA]">
+                  <div className="mt-5 border-t border-[#DEE4EF] pt-5">
+                    <div className="overflow-hidden rounded-xl border border-[#DEE4EF] bg-[#F6F8FC]">
                       <div className="aspect-[16/9] max-h-[360px] w-full overflow-hidden">
                         <img
                           src={schoolPhotos[activePhotoIdx] ?? schoolPhotos[0]}
@@ -273,7 +273,7 @@ export default function SchoolDetailPage() {
                       </div>
                     </div>
                     {schoolPhotos.length > 1 && (
-                      <div className="mt-2.5 flex items-center gap-2 overflow-x-auto pb-1">
+                      <div className="no-scrollbar mt-2.5 flex items-center gap-2 overflow-x-auto pb-1">
                         {schoolPhotos.map((url, idx) => (
                           <button
                             key={url}
@@ -281,7 +281,7 @@ export default function SchoolDetailPage() {
                             onClick={() => setActivePhotoIdx(idx)}
                             className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition ${
                               idx === activePhotoIdx
-                                ? 'border-[#0A0A0A]'
+                                ? 'border-[#244DED]'
                                 : 'border-transparent opacity-70 hover:opacity-100'
                             }`}
                           >
@@ -306,13 +306,13 @@ export default function SchoolDetailPage() {
               />
 
               {/* Verified DriveShala Reviews + Enrolled Learner Submission */}
-              <section className="rounded-xl border border-[#E4E6EB] bg-white p-4 sm:p-6">
+              <section className="rounded-xl border border-[#DEE4EF] bg-white p-4 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-[13px] font-bold uppercase tracking-wider text-[#0A0A0A]">
+                    <h2 className="text-[13px] font-bold uppercase tracking-wider text-[#102044]">
                       DriveShala Learner Reviews
                     </h2>
-                    <p className="mt-0.5 text-[12.5px] text-[#6B7280]">
+                    <p className="mt-0.5 text-[12.5px] text-[#64748B]">
                       {enriched.hasDriveShalaRating
                         ? `${Number(school.driveshalaRating).toFixed(1)} average from ${school.driveshalaReviewCount} verified DriveShala learner${school.driveshalaReviewCount === 1 ? '' : 's'}.`
                         : 'Only students who enrolled or booked with this school can publish a verified review.'}
@@ -326,7 +326,7 @@ export default function SchoolDetailPage() {
                       setRevError(null);
                       setRevSuccess(null);
                     }}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#0A0A0A] bg-white px-3 text-[12.5px] font-semibold text-[#0A0A0A] hover:bg-[#FAFAFA]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DEE4EF] bg-white px-3 text-[12.5px] font-semibold text-[#102044] hover:border-[#244DED] hover:text-[#244DED]"
                   >
                     <MessageSquarePlus className="h-3.5 w-3.5" />
                     <span>{reviewFormOpen ? 'Close form' : 'Rate this school'}</span>
@@ -334,7 +334,7 @@ export default function SchoolDetailPage() {
                 </div>
 
                 {revSuccess && (
-                  <p className="mt-3 rounded-lg border border-[#0A0A0A] bg-[#FAFAFA] px-3 py-2 text-[12.5px] font-medium text-[#0A0A0A]">
+                  <p className="mt-3 rounded-lg border border-[#086745]/25 bg-[#ECFDF3] px-3 py-2 text-[12.5px] font-medium text-[#086745]">
                     {revSuccess}
                   </p>
                 )}
@@ -342,13 +342,13 @@ export default function SchoolDetailPage() {
                 {reviewFormOpen && (
                   <form
                     onSubmit={(e) => void handleSubmitReview(e)}
-                    className="mt-4 space-y-3 rounded-xl border border-[#E4E6EB] bg-[#FAFAFA] p-4"
+                    className="mt-4 space-y-3 rounded-xl border border-[#DEE4EF] bg-[#F6F8FC] p-4"
                   >
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="review-phone"
-                          className="mb-1 block text-[12px] font-semibold text-[#0A0A0A]"
+                          className="mb-1 block text-[12px] font-semibold text-[#102044]"
                         >
                           Registered Student Mobile
                         </label>
@@ -360,12 +360,12 @@ export default function SchoolDetailPage() {
                           value={revPhone}
                           onChange={(e) => setRevPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                           placeholder="10-digit enrolled number"
-                          className="h-10 w-full rounded-lg border border-[#E4E6EB] bg-white px-3 font-mono text-[13px] text-[#0A0A0A]"
+                          className="h-10 w-full rounded-lg border border-[#DEE4EF] bg-white px-3 font-mono text-base text-[#102044] focus:border-[#244DED] focus:outline-none sm:text-[13px]"
                         />
                       </div>
 
                       <div>
-                        <span className="mb-1 block text-[12px] font-semibold text-[#0A0A0A]">
+                        <span className="mb-1 block text-[12px] font-semibold text-[#102044]">
                           Rating (1 to 5)
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -376,8 +376,8 @@ export default function SchoolDetailPage() {
                               onClick={() => setRevRating(n)}
                               className={`inline-flex h-10 flex-1 items-center justify-center gap-1 rounded-lg border font-mono text-[13px] font-bold transition ${
                                 revRating >= n
-                                  ? 'border-[#0A0A0A] bg-[#0A0A0A] text-[#FAFAFA]'
-                                  : 'border-[#E4E6EB] bg-white text-[#6B7280]'
+                                  ? 'border-[#244DED] bg-[#244DED] text-white'
+                                  : 'border-[#DEE4EF] bg-white text-[#64748B]'
                               }`}
                             >
                               {n}★
@@ -390,7 +390,7 @@ export default function SchoolDetailPage() {
                     <div>
                       <label
                         htmlFor="review-title"
-                        className="mb-1 block text-[12px] font-semibold text-[#0A0A0A]"
+                        className="mb-1 block text-[12px] font-semibold text-[#102044]"
                       >
                         Headline (optional)
                       </label>
@@ -401,14 +401,14 @@ export default function SchoolDetailPage() {
                         value={revTitle}
                         onChange={(e) => setRevTitle(e.target.value)}
                         placeholder="e.g. Patient instructor & clear RTO test prep"
-                        className="h-10 w-full rounded-lg border border-[#E4E6EB] bg-white px-3 text-[13px] text-[#0A0A0A]"
+                        className="h-10 w-full rounded-lg border border-[#DEE4EF] bg-white px-3 text-base text-[#102044] focus:border-[#244DED] focus:outline-none sm:text-[13px]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="review-comment"
-                        className="mb-1 block text-[12px] font-semibold text-[#0A0A0A]"
+                        className="mb-1 block text-[12px] font-semibold text-[#102044]"
                       >
                         Your real experience
                       </label>
@@ -420,12 +420,12 @@ export default function SchoolDetailPage() {
                         value={revComment}
                         onChange={(e) => setRevComment(e.target.value)}
                         placeholder="Share instructor quality, vehicle condition, or schedule adherence..."
-                        className="w-full rounded-lg border border-[#E4E6EB] bg-white p-3 text-[13px] text-[#0A0A0A]"
+                        className="w-full rounded-lg border border-[#DEE4EF] bg-white p-3 text-base text-[#102044] focus:border-[#244DED] focus:outline-none sm:text-[13px]"
                       />
                     </div>
 
                     {revError && (
-                      <p className="rounded-lg border border-[#0A0A0A] bg-white px-3 py-2 text-[12.5px] font-medium text-[#0A0A0A]">
+                      <p className="rounded-lg border border-[#B42318]/25 bg-[#FEF3F2] px-3 py-2 text-[12.5px] font-medium text-[#B42318]">
                         {revError}
                       </p>
                     )}
@@ -434,7 +434,7 @@ export default function SchoolDetailPage() {
                       <button
                         type="submit"
                         disabled={revBusy}
-                        className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0A0A0A] px-4 text-[13px] font-semibold text-[#FAFAFA] disabled:opacity-60"
+                        className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#244DED] px-4 text-[13px] font-semibold text-white hover:bg-[#193AC4] disabled:bg-[#C7D5FF]"
                       >
                         {revBusy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                         <span>Submit Verified Review</span>
@@ -446,21 +446,21 @@ export default function SchoolDetailPage() {
                 {school.reviews && school.reviews.length > 0 && (
                   <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
                     {school.reviews.map((rev) => (
-                      <div key={rev.id} className="rounded-lg border border-[#E4E6EB] bg-[#FAFAFA] p-4">
+                      <div key={rev.id} className="rounded-lg border border-[#DEE4EF] bg-[#F6F8FC] p-4">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1 font-mono text-[12px] font-bold text-[#0A0A0A]">
-                            <Star className="h-3.5 w-3.5 fill-[#0A0A0A] text-[#0A0A0A]" />
+                          <span className="inline-flex items-center gap-1 font-mono text-[12px] font-bold text-[#102044]">
+                            <Star className="h-3.5 w-3.5 fill-[#244DED] text-[#244DED]" />
                             {Number(rev.rating).toFixed(1)}
                           </span>
-                          <span className="font-mono text-[11px] text-[#6B7280]">
+                          <span className="font-mono text-[11px] text-[#64748B]">
                             {rev.created_at.slice(0, 10)}
                           </span>
                         </div>
                         {rev.title && (
-                          <p className="mt-2 text-[13.5px] font-semibold text-[#0A0A0A]">{rev.title}</p>
+                          <p className="mt-2 text-[13.5px] font-semibold text-[#102044]">{rev.title}</p>
                         )}
                         {rev.comment && (
-                          <p className="mt-1 text-[13px] leading-relaxed text-[#4B5563]">{rev.comment}</p>
+                          <p className="mt-1 text-[13px] leading-relaxed text-[#52617A]">{rev.comment}</p>
                         )}
                       </div>
                     ))}

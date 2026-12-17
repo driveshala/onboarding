@@ -43,12 +43,12 @@ export default function HowItWorksSection() {
     <SectionWrapper id="how-it-works" background="white">
       {/* Header */}
       <div className="max-w-[580px] mx-auto text-center mb-10 sm:mb-16 lg:mb-20">
-        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A] mb-3 sm:mb-4">
+        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#244DED] mb-3 sm:mb-4">
           How It Works
         </span>
         <h2 className="text-[26px] sm:text-[34px] lg:text-[44px] font-extrabold leading-[1.12] tracking-[-0.025em] text-brand-dark">
           From Search to{' '}
-          <span className="text-[#0A0A0A]">Confidence</span>
+          <span className="text-[#244DED]">Confidence</span>
         </h2>
         <p className="mt-4 text-[15px] lg:text-[17px] text-brand-body leading-[1.7] max-w-[420px] mx-auto">
           Five clear steps. One seamless experience. Every detail designed
@@ -78,10 +78,10 @@ export default function HowItWorksSection() {
             {/* Content */}
             <div className={`flex flex-col justify-center p-6 sm:p-8 lg:p-12 xl:p-16 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
               <div className="flex items-center gap-3 mb-4 sm:mb-5">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0A0A0A] text-[#FAFAFA] flex items-center justify-center text-[#0A0A0A] text-[13px] sm:text-[14px] font-black group-hover:bg-[#0A0A0A] text-[#FAFAFA]-dark transition-colors duration-300 flex-shrink-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#244DED] text-white flex items-center justify-center text-[13px] sm:text-[14px] font-black group-hover:bg-[#193AC4] transition-colors duration-300 flex-shrink-0">
                   {item.step}
                 </div>
-                <div className="h-[2px] flex-1 bg-gradient-to-r from-[#0A0A0A]/40 to-transparent rounded-full" />
+                <div className="h-[2px] flex-1 bg-gradient-to-r from-[#244DED]/40 to-transparent rounded-full" />
               </div>
               <h3 className="text-[20px] sm:text-[24px] lg:text-[28px] font-bold text-brand-dark mb-2 sm:mb-3 tracking-tight">
                 {item.title}

@@ -30,7 +30,7 @@ export default function PartnerSchoolPage() {
       <Header />
 
       {/* Hero */}
-      <section className="bg-[#0A0A0A] text-white">
+      <section className="bg-[#102044] text-white">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 pt-28 sm:pt-36 lg:pt-44 pb-16 sm:pb-24">
           <div className="max-w-[640px]">
             <Link to="/become-a-partner" className="inline-flex items-center gap-2 text-[13px] text-white/40 hover:text-white transition-colors mb-6">
@@ -52,7 +52,7 @@ export default function PartnerSchoolPage() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="https://school.driveshala.com" target="_blank" rel="noopener noreferrer" className="px-7 py-3.5 text-[14px] font-semibold text-[#0A0A0A] bg-[#FAFAFA] rounded-xl hover:bg-white transition-colors">
+              <a href="https://school.driveshala.com" target="_blank" rel="noopener noreferrer" className="px-7 py-3.5 text-[14px] font-semibold text-white bg-[#244DED] rounded-xl hover:bg-[#193AC4] transition-colors">
                 Register your school
               </a>
               <a href="#capabilities" className="px-5 py-3.5 text-[14px] font-medium text-white/50 hover:text-white transition-colors">
@@ -67,7 +67,7 @@ export default function PartnerSchoolPage() {
       <section id="capabilities" className="py-16 sm:py-24 bg-white border-b border-slate-100">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-[480px] mb-12">
-            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0A0A]">
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#102044]">
               Portal capabilities
             </h2>
             <p className="mt-3 text-[15px] text-brand-body">
@@ -85,7 +85,7 @@ export default function PartnerSchoolPage() {
               { title: 'RTO audit readiness', desc: 'Digital Form 5 registers and compliance documentation for instant RTO inspections. Always audit-ready.' },
             ].map((f, i) => (
               <div key={i} className="bg-white p-6 sm:p-8">
-                <h3 className="text-[16px] font-semibold text-[#0A0A0A] mb-1.5">{f.title}</h3>
+                <h3 className="text-[16px] font-semibold text-[#102044] mb-1.5">{f.title}</h3>
                 <p className="text-[14px] text-brand-body leading-[1.65]">{f.desc}</p>
               </div>
             ))}
@@ -97,7 +97,7 @@ export default function PartnerSchoolPage() {
       <section className="py-16 sm:py-24 bg-[#F9FAFB]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-[480px] mb-10">
-            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0A0A]">
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#102044]">
               Document categories
             </h2>
             <p className="mt-3 text-[15px] text-brand-body">
@@ -116,7 +116,7 @@ export default function PartnerSchoolPage() {
             ].map((doc, idx) => (
               <div key={idx} className="p-4 rounded-xl bg-white border border-slate-200 text-center">
                 <div className="text-[10px] font-medium text-brand-muted uppercase tracking-wide mb-1.5">{doc.tag}</div>
-                <div className="text-[14px] font-semibold text-[#0A0A0A]">{doc.name}</div>
+                <div className="text-[14px] font-semibold text-[#102044]">{doc.name}</div>
               </div>
             ))}
           </div>
@@ -126,7 +126,7 @@ export default function PartnerSchoolPage() {
       {/* Onboarding steps */}
       <SectionWrapper background="white">
         <div className="max-w-[480px] mb-10">
-          <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0A0A]">
+          <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#102044]">
             How onboarding works
           </h2>
         </div>
@@ -140,10 +140,10 @@ export default function PartnerSchoolPage() {
           ].map((item, i, arr) => (
             <div key={item.step} className={`relative pl-14 ${i < arr.length - 1 ? 'pb-8' : ''}`}>
               {i < arr.length - 1 && <div className="absolute left-[19px] top-10 bottom-0 w-px bg-slate-200" />}
-              <div className="absolute left-0 top-0 w-10 h-10 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[13px] font-semibold">
+              <div className="absolute left-0 top-0 w-10 h-10 rounded-full bg-[#244DED] text-white flex items-center justify-center text-[13px] font-semibold">
                 {item.step}
               </div>
-              <h3 className="text-[16px] font-semibold text-[#0A0A0A] mb-1">{item.title}</h3>
+              <h3 className="text-[16px] font-semibold text-[#102044] mb-1">{item.title}</h3>
               <p className="text-[14px] text-brand-body leading-[1.7]">{item.text}</p>
             </div>
           ))}
@@ -153,7 +153,7 @@ export default function PartnerSchoolPage() {
       {/* FAQ */}
       <section className="py-16 sm:py-24 bg-[#F9FAFB]">
         <div className="max-w-[680px] mx-auto px-5 sm:px-6">
-          <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0A0A] mb-8">
+          <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#102044] mb-8">
             Common questions
           </h2>
           <div className="space-y-1">
@@ -162,7 +162,7 @@ export default function PartnerSchoolPage() {
               return (
                 <div key={i} className={`rounded-lg transition-colors ${isOpen ? 'bg-white' : ''}`}>
                   <button onClick={() => setOpenFaq(isOpen ? null : i)} className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer" aria-expanded={isOpen}>
-                    <span className={`text-[15px] font-medium pr-4 ${isOpen ? 'text-[#0A0A0A] font-semibold' : 'text-[#0A0A0A]'}`}>{faq.q}</span>
+                    <span className={`text-[15px] font-medium pr-4 ${isOpen ? 'text-[#102044] font-semibold' : 'text-[#102044]'}`}>{faq.q}</span>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`flex-shrink-0 transition-transform duration-200 text-brand-muted ${isOpen ? 'rotate-180' : ''}`}>
                       <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
@@ -178,7 +178,7 @@ export default function PartnerSchoolPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#0A0A0A] text-white py-16 sm:py-24">
+      <section className="bg-[#102044] text-white py-16 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 text-center">
           <div className="max-w-[480px] mx-auto">
             <h2 className="text-[28px] sm:text-[36px] font-extrabold text-white mb-4">
@@ -188,7 +188,7 @@ export default function PartnerSchoolPage() {
               Register now and get 30 days of free document renewal reminders.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href="https://school.driveshala.com" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-7 py-3.5 text-[14px] font-semibold text-[#0A0A0A] bg-[#FAFAFA] rounded-xl hover:bg-white transition-colors text-center">
+              <a href="https://school.driveshala.com" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-7 py-3.5 text-[14px] font-semibold text-white bg-[#244DED] rounded-xl hover:bg-[#193AC4] transition-colors text-center">
                 Register driving school
               </a>
               <a href="mailto:support@driveshala.com?subject=School%20Partnership" className="w-full sm:w-auto px-6 py-3.5 text-[14px] font-medium text-white/60 border border-white/12 rounded-xl hover:text-white hover:border-white/25 transition-colors text-center">

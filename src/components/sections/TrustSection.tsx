@@ -17,10 +17,10 @@ export default function TrustSection() {
 
           {/* Content side */}
           <div className="bg-gradient-to-br from-brand-surface to-neutral-100 p-6 sm:p-10 lg:p-14 flex flex-col justify-center">
-            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A] mb-3 sm:mb-4">Our Promise</span>
+            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#244DED] mb-3 sm:mb-4">Our Promise</span>
             <h2 className="text-[24px] sm:text-[30px] lg:text-[38px] font-extrabold leading-[1.15] tracking-[-0.025em] text-brand-dark">
               Crafted with Care,{' '}
-              <span className="text-[#0A0A0A]">Launching Soon</span>
+              <span className="text-[#244DED]">Launching Soon</span>
             </h2>
             <p className="mt-4 text-[14px] sm:text-[15px] text-brand-body leading-[1.7]">
               Every element is refined to deliver a product
@@ -61,7 +61,7 @@ export default function TrustSection() {
                 },
               ].map((item) => (
                 <div key={item.title} className="flex gap-3 sm:gap-4 items-start bg-white/80 rounded-xl p-4 sm:p-5 border border-brand-border">
-                  <div className="w-9 h-9 rounded-lg bg-[#0A0A0A] text-[#FAFAFA]/20 text-[#0A0A0A] flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-lg bg-[#EAF0FF] text-[#244DED] flex items-center justify-center flex-shrink-0 mt-0.5">
                     {item.icon}
                   </div>
                   <div>

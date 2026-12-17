@@ -80,7 +80,7 @@ export default function BecomePartnerPage() {
       />
       <Header />
 
-      <main className="bg-[#FAFAFA] pb-16 sm:pb-20">
+      <main className="bg-[#FAFBFD] pb-16 sm:pb-20">
         <SkylineFreelanceHero
           brandName="DriveShala"
           badgeText="DriveShala Partner Platform"
@@ -98,22 +98,22 @@ export default function BecomePartnerPage() {
         />
 
         {/* Core Capabilities */}
-        <section className="mx-auto max-w-6xl border-t border-[#0A0A0A]/10 px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <section className="mx-auto max-w-6xl border-t border-[#DEE4EF] px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {BENEFITS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-[#0A0A0A]/12 bg-white p-5 sm:p-6"
+                  className="rounded-xl border border-[#DEE4EF] bg-white p-5 sm:p-6"
                 >
-                  <div className="mb-3.5 flex h-9 w-9 items-center justify-center rounded-lg border border-[#0A0A0A]/12 bg-[#FAFAFA] text-[#0A0A0A]">
+                  <div className="mb-3.5 flex h-9 w-9 items-center justify-center rounded-lg border border-[#C7D5FF] bg-[#EAF0FF] text-[#244DED]">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h2 className="font-display text-[16px] font-bold text-[#0A0A0A]">
+                  <h2 className="font-display text-[16px] font-bold text-[#102044]">
                     {item.title}
                   </h2>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#0A0A0A]/65">
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#52617A]">
                     {item.desc}
                   </p>
                 </div>
@@ -125,10 +125,10 @@ export default function BecomePartnerPage() {
         {/* 3-Step Onboarding */}
         <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-14 lg:px-8">
           <div className="mb-6">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#244DED]">
               How It Works
             </p>
-            <h2 className="mt-1 font-display text-[22px] font-bold tracking-tight text-[#0A0A0A] sm:text-[26px]">
+            <h2 className="mt-1 font-display text-[22px] font-bold tracking-tight text-[#102044] sm:text-[26px]">
               Get listed in 3 steps
             </h2>
           </div>
@@ -137,15 +137,15 @@ export default function BecomePartnerPage() {
             {ONBOARDING_STEPS.map((step) => (
               <div
                 key={step.num}
-                className="rounded-xl border border-[#0A0A0A]/12 bg-white p-5 sm:p-6"
+                className="rounded-xl border border-[#DEE4EF] bg-white p-5 sm:p-6"
               >
-                <span className="inline-block rounded bg-[#0A0A0A] px-2.5 py-1 font-mono text-[11.5px] font-bold text-[#FAFAFA]">
+                <span className="inline-block rounded bg-[#244DED] px-2.5 py-1 font-mono text-[11.5px] font-bold text-white">
                   {step.num}
                 </span>
-                <h3 className="mt-3.5 font-display text-[15.5px] font-bold text-[#0A0A0A]">
+                <h3 className="mt-3.5 font-display text-[15.5px] font-bold text-[#102044]">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#0A0A0A]/65">
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#52617A]">
                   {step.desc}
                 </p>
               </div>
@@ -155,11 +155,11 @@ export default function BecomePartnerPage() {
 
         {/* Concise FAQ */}
         <section className="mx-auto max-w-3xl px-4 pb-8 sm:px-6 lg:px-8">
-          <h2 className="mb-5 font-display text-[20px] font-bold tracking-tight text-[#0A0A0A] sm:text-[24px]">
+          <h2 className="mb-5 font-display text-[20px] font-bold tracking-tight text-[#102044] sm:text-[24px]">
             Common questions
           </h2>
 
-          <div className="divide-y divide-[#0A0A0A]/10 overflow-hidden rounded-xl border border-[#0A0A0A]/12 bg-white">
+          <div className="divide-y divide-[#DEE4EF] overflow-hidden rounded-xl border border-[#DEE4EF] bg-white">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -168,19 +168,19 @@ export default function BecomePartnerPage() {
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#FAFAFA]"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#F6F8FC]"
                   >
-                    <span className="text-[14px] font-semibold text-[#0A0A0A]">
+                    <span className="text-[14px] font-semibold text-[#102044]">
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#6B7280] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#0A0A0A]' : ''
+                      className={`h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#244DED]' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-[13.5px] leading-relaxed text-[#0A0A0A]/70">
+                    <div className="px-5 pb-4 text-[13.5px] leading-relaxed text-[#52617A]">
                       {faq.a}
                     </div>
                   )}
@@ -189,9 +189,9 @@ export default function BecomePartnerPage() {
             })}
           </div>
 
-          <p className="mt-6 text-center text-[13px] text-[#0A0A0A]/60">
+          <p className="mt-6 text-center text-[13px] text-[#52617A]">
             Have a question before registering?{' '}
-            <Link to="/contact" className="font-semibold text-[#0A0A0A] underline underline-offset-2">
+            <Link to="/contact" className="font-semibold text-[#244DED] underline underline-offset-2">
               Contact our support team
             </Link>
             .

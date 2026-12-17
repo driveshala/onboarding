@@ -22,30 +22,30 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    <footer className="safe-bottom border-t border-[#FAFAFA]/10 bg-[#0A0A0A] pb-24 text-[#FAFAFA] md:pb-0" role="contentinfo">
+    <footer className="safe-bottom border-t border-[#203358] bg-[#102044] pb-24 text-white lg:pb-0" role="contentinfo">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link to="/" className="mb-4 inline-flex items-center">
               <img
-                src="/brand/horizontal_porcelain-transparent.svg"
+                src="/brand/Horizontal-White.svg"
                 alt="DriveShala"
                 className="h-7 w-auto object-contain"
               />
             </Link>
-            <p className="max-w-sm text-[13.5px] leading-relaxed text-[#FAFAFA]/60">
+            <p className="max-w-sm text-[13.5px] leading-relaxed text-[#C2CCDD]">
               India&apos;s verified motor driving school directory and booking platform. Compare exact distances, inspect transparent fees, and reserve training slots online.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Link
                 to="/download/android"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-2 text-[12px] font-medium text-white/75 transition hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#203358] bg-[#203358]/50 px-3 py-2 text-[12px] font-medium text-[#DEE4EF] transition hover:bg-[#244DED] hover:border-[#244DED] hover:text-white"
               >
                 Google Play
               </Link>
               <Link
                 to="/download/ios"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-2 text-[12px] font-medium text-white/75 transition hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#203358] bg-[#203358]/50 px-3 py-2 text-[12px] font-medium text-[#DEE4EF] transition hover:bg-[#244DED] hover:border-[#244DED] hover:text-white"
               >
                 App Store
               </Link>
@@ -118,7 +118,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-[12px] text-white/45 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#203358] pt-6 text-[12px] text-[#8C9BB5] sm:flex-row">
           <p>&copy; {new Date().getFullYear()} DriveShala. All rights reserved.</p>
           <p>RTO-verified partner school network across coastal &amp; central India.</p>
         </div>

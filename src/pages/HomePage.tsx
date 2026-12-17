@@ -183,7 +183,7 @@ export default function HomePage() {
       />
       <Header />
 
-      <main className="bg-[#FAFAFA]">
+      <main className="bg-[#FAFBFD]">
         {/* Atmospheric Skyline Hero with Scroll-Scrubbed Live Search Popup & Tech Marquee */}
         <SkylineFreelanceHero
           brandName="DriveShala"
@@ -224,7 +224,7 @@ export default function HomePage() {
         />
 
         {/* Assurance Grid */}
-        <section className="border-y border-[#0A0A0A]/10 bg-white">
+        <section className="border-y border-[#DEE4EF] bg-white">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
             <motion.div
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
@@ -233,15 +233,15 @@ export default function HomePage() {
               transition={{ duration: 0.55, ease: SMOOTH_EASE }}
               className="mb-9 max-w-xl"
             >
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#244DED]">
                 Built for Clarity
               </p>
-              <h2 className="mt-1 font-display text-[24px] font-bold tracking-tight text-[#0A0A0A] sm:text-[30px]">
+              <h2 className="mt-1 font-display text-[24px] font-bold tracking-tight text-[#102044] sm:text-[30px]">
                 Transparent fees, verified school gates
               </h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#0A0A0A]/12 bg-[#0A0A0A]/10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#DEE4EF] bg-[#DEE4EF] sm:grid-cols-2 lg:grid-cols-4">
               {ASSURANCE_ITEMS.map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -253,11 +253,11 @@ export default function HomePage() {
                     transition={{ duration: 0.5, delay: idx * 0.06, ease: SMOOTH_EASE }}
                     className="bg-white p-6"
                   >
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-[#0A0A0A]/12 bg-[#FAFAFA] text-[#0A0A0A]">
+                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-[#C7D5FF] bg-[#EAF0FF] text-[#244DED]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-[15.5px] font-bold text-[#0A0A0A]">{item.title}</h3>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#404040]">
+                    <h3 className="text-[15.5px] font-bold text-[#102044]">{item.title}</h3>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#52617A]">
                       {item.desc}
                     </p>
                   </motion.div>
@@ -276,10 +276,10 @@ export default function HomePage() {
             transition={{ duration: 0.55, ease: SMOOTH_EASE }}
             className="mb-9 max-w-xl"
           >
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#244DED]">
               How Booking Works
             </p>
-            <h2 className="mt-1 font-display text-[24px] font-bold tracking-tight text-[#0A0A0A] sm:text-[30px]">
+            <h2 className="mt-1 font-display text-[24px] font-bold tracking-tight text-[#102044] sm:text-[30px]">
               From area search to steering wheel in 3 steps
             </h2>
           </motion.div>
@@ -293,15 +293,15 @@ export default function HomePage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.52, delay: idx * 0.08, ease: SMOOTH_EASE }}
                 whileHover={reducedMotion ? undefined : { y: -3 }}
-                className="rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 transition-shadow hover:shadow-sm"
+                className="rounded-2xl border border-[#DEE4EF] bg-white p-6 transition-shadow hover:border-[#C7D5FF] hover:shadow-sm"
               >
-                <span className="inline-block rounded-md bg-[#0A0A0A] px-2.5 py-1 font-mono text-[12px] font-bold text-[#FAFAFA]">
+                <span className="inline-block rounded-md bg-[#244DED] px-2.5 py-1 font-mono text-[12px] font-bold text-white">
                   {step.num}
                 </span>
-                <h3 className="mt-4 font-display text-[16.5px] font-bold text-[#0A0A0A]">
+                <h3 className="mt-4 font-display text-[16.5px] font-bold text-[#102044]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[#0A0A0A]/65">
+                <p className="mt-2 text-[13.5px] leading-relaxed text-[#52617A]">
                   {step.desc}
                 </p>
               </motion.div>
@@ -316,26 +316,26 @@ export default function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, ease: SMOOTH_EASE }}
-            className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#0A0A0A]/12 bg-white p-6 sm:p-8 lg:flex-row lg:items-center"
+            className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#DEE4EF] bg-white p-6 sm:p-8 lg:flex-row lg:items-center"
           >
             <div className="max-w-2xl">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#0A0A0A]/15 bg-[#FAFAFA] px-2.5 py-1">
-                <ClipboardCheck className="h-4 w-4 text-[#0A0A0A]" />
-                <span className="font-mono text-[11px] font-semibold uppercase text-[#0A0A0A]">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#C7D5FF] bg-[#EAF0FF] px-2.5 py-1">
+                <ClipboardCheck className="h-4 w-4 text-[#244DED]" />
+                <span className="font-mono text-[11px] font-semibold uppercase text-[#244DED]">
                   Free LL Practice · 15 Official Rules Questions
                 </span>
               </div>
-              <h2 className="font-display text-[22px] font-bold tracking-tight text-[#0A0A0A] sm:text-[26px]">
+              <h2 className="font-display text-[22px] font-bold tracking-tight text-[#102044] sm:text-[26px]">
                 Preparing for your Learner&apos;s Licence test?
               </h2>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#0A0A0A]/65">
+              <p className="mt-2 text-[14px] leading-relaxed text-[#52617A]">
                 Practice mandatory road signs, Motor Vehicles Act provisions, and right-of-way rules with instant feedback before your RTO appointment.
               </p>
             </div>
 
             <Link
               to="/rto-practice"
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-6 text-[13.5px] font-semibold text-[#FAFAFA] transition hover:bg-[#1C1C1C]"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#244DED] px-6 text-[13.5px] font-semibold text-white transition hover:bg-[#193AC4]"
             >
               <span>Start Free RTO Mock Test</span>
               <ArrowRight className="h-4 w-4" />
@@ -344,7 +344,7 @@ export default function HomePage() {
         </section>
 
         {/* Partner Schools Strip */}
-        <section className="border-t border-[#0A0A0A]/10 bg-white">
+        <section className="border-t border-[#DEE4EF] bg-white">
           <motion.div
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -353,13 +353,13 @@ export default function HomePage() {
             className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8"
           >
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A0A0A]/55">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#244DED]">
                 For Motor Training Schools
               </p>
-              <h2 className="mt-1 font-display text-[22px] font-bold tracking-tight text-[#0A0A0A] sm:text-[26px]">
+              <h2 className="mt-1 font-display text-[22px] font-bold tracking-tight text-[#102044] sm:text-[26px]">
                 Own a driving school? Pin your gate &amp; accept online bookings
               </h2>
-              <p className="mt-2 text-[14px] text-[#0A0A0A]/65">
+              <p className="mt-2 text-[14px] text-[#52617A]">
                 Get listed on DriveShala Search, configure packages and slots, and automate WhatsApp document renewal alerts.
               </p>
             </div>
@@ -369,14 +369,14 @@ export default function HomePage() {
                 href="https://school.driveshala.com/register"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-5 text-[13.5px] font-semibold text-[#FAFAFA] transition hover:bg-[#1C1C1C]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#244DED] px-5 text-[13.5px] font-semibold text-white transition hover:bg-[#193AC4]"
               >
-                <ShieldCheck className="h-4 w-4 text-[#FAFAFA]" />
+                <ShieldCheck className="h-4 w-4 text-white" />
                 <span>Register Your School</span>
               </a>
               <Link
                 to="/become-a-partner"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#0A0A0A]/15 bg-[#FAFAFA] px-5 text-[13.5px] font-semibold text-[#0A0A0A] transition hover:border-[#0A0A0A]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#DEE4EF] bg-[#F6F8FC] px-5 text-[13.5px] font-semibold text-[#102044] transition hover:border-[#244DED] hover:text-[#244DED]"
               >
                 <span>Explore Partner Platform</span>
                 <ArrowRight className="h-4 w-4" />

@@ -29,10 +29,10 @@ function ScrollToTop() {
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA]">
-      <div className="flex items-center gap-2.5 rounded-xl border border-[#0A0A0A]/15 bg-white px-4 py-2.5 font-mono text-[12px] font-medium text-[#0A0A0A] shadow-xs">
+    <div className="flex min-h-screen items-center justify-center bg-[#FAFBFD]">
+      <div className="flex items-center gap-2.5 rounded-xl border border-[#DEE4EF] bg-white px-4 py-2.5 font-mono text-[12px] font-medium text-[#102044] shadow-xs">
         <svg
-          className="h-3.5 w-3.5 animate-spin text-[#0A0A0A]"
+          className="h-3.5 w-3.5 animate-spin text-[#244DED]"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"

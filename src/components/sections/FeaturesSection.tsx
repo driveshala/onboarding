@@ -82,10 +82,10 @@ export default function FeaturesSection() {
   return (
     <SectionWrapper id="features" background="light">
       <div className="max-w-[580px] mx-auto text-center mb-10 sm:mb-16 lg:mb-20">
-        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A] mb-3 sm:mb-4">Features</span>
+        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#244DED] mb-3 sm:mb-4">Features</span>
         <h2 className="text-[26px] sm:text-[34px] lg:text-[44px] font-extrabold leading-[1.12] tracking-[-0.025em] text-brand-dark">
           Designed for{' '}
-          <span className="text-[#0A0A0A]">Excellence</span>
+          <span className="text-[#244DED]">Excellence</span>
         </h2>
         <p className="mt-4 text-[15px] lg:text-[17px] text-brand-body leading-[1.7] max-w-[460px] mx-auto">
           Every feature exists with purpose — organized, transparent, enjoyable.
@@ -94,7 +94,7 @@ export default function FeaturesSection() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {features.map((feature) => (
-          <div key={feature.title} className="premium-card bg-white rounded-xl sm:rounded-2xl border border-brand-border hover:border-[#0A0A0A]/30 group overflow-hidden">
+          <div key={feature.title} className="premium-card bg-white rounded-xl sm:rounded-2xl border border-brand-border hover:border-[#244DED]/35 group overflow-hidden">
             <div className="aspect-[16/10] overflow-hidden">
               <img
                 src={feature.image}
@@ -104,7 +104,7 @@ export default function FeaturesSection() {
               />
             </div>
             <div className="p-5 sm:p-7">
-              <div className="w-10 h-10 rounded-xl bg-[#0A0A0A] text-[#FAFAFA]/20 text-[#0A0A0A] flex items-center justify-center mb-4 group-hover:bg-[#0A0A0A] text-[#FAFAFA]/30 transition-colors duration-300">
+              <div className="w-10 h-10 rounded-xl bg-[#EAF0FF] text-[#244DED] flex items-center justify-center mb-4 group-hover:bg-[#E0E8FF] transition-colors duration-300">
                 {feature.icon}
               </div>
               <h3 className="text-[16px] sm:text-[17px] font-bold text-brand-dark mb-2 tracking-tight">{feature.title}</h3>

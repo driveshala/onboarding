@@ -20,11 +20,11 @@ function Field({ label, required, error, children }: { label: string; required?:
   return (
     <div>
       <label className="block text-xs font-bold text-brand-dark uppercase tracking-wider mb-2">
-        {label} {required && <span className="text-[#0A0A0A]">*</span>}
+        {label} {required && <span className="text-[#B42318]">*</span>}
       </label>
       {children}
       {error && (
-        <p className="mt-1.5 text-xs text-[#0A0A0A] font-medium flex items-center gap-1">
+        <p className="mt-1.5 text-xs text-[#B42318] font-medium flex items-center gap-1">
           <AlertCircle size={12} /> {error}
         </p>
       )}
@@ -32,8 +32,8 @@ function Field({ label, required, error, children }: { label: string; required?:
   );
 }
 
-const inputClass = "w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/20 outline-none transition text-[15px]";
-const inputErrorClass = "w-full px-4 py-3 rounded-xl bg-[#0A0A0A]/[0.05] border border-[#0A0A0A] focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/20 outline-none transition text-[15px]";
+const inputClass = "w-full px-4 py-3 rounded-xl bg-[#F6F8FC] border border-[#DEE4EF] focus:border-[#244DED] focus:ring-2 focus:ring-[#244DED]/20 outline-none transition text-[15px]";
+const inputErrorClass = "w-full px-4 py-3 rounded-xl bg-[#FEF3F2] border border-[#B42318] focus:border-[#B42318] focus:ring-2 focus:ring-[#B42318]/20 outline-none transition text-[15px]";
 
 export default function SchoolRegistrationForm() {
   const [currentStep, setCurrentStep] = useState(1);
@@ -392,8 +392,8 @@ export default function SchoolRegistrationForm() {
   if (isSuccess) {
     return (
       <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 sm:p-12 text-center max-w-2xl mx-auto">
-        <div className="w-20 h-20 bg-[#0A0A0A]/[0.06] rounded-full flex items-center justify-center mx-auto mb-6 animate-scale-in">
-          <CheckCircle className="w-10 h-10 text-[#0A0A0A]" />
+        <div className="w-20 h-20 bg-[#ECFDF3] rounded-full flex items-center justify-center mx-auto mb-6 animate-scale-in">
+          <CheckCircle className="w-10 h-10 text-[#086745]" />
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark mb-3 font-display">Application Submitted!</h2>
         <p className="text-gray-500 mb-2 text-base">Thank you for registering your school with DriveShala.</p>
@@ -401,11 +401,11 @@ export default function SchoolRegistrationForm() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={() => window.location.href = '/'}
-            className="px-8 py-3 rounded-xl font-bold bg-[#0A0A0A] text-[#FAFAFA] hover:bg-[#1C1C1C] transition shadow-md text-[15px]"
+            className="px-8 py-3 rounded-xl font-bold bg-[#244DED] text-white hover:bg-[#193AC4] transition shadow-md text-[15px]"
           >
             Return to Home
           </button>
-          <a href="tel:+919481453355" className="px-8 py-3 rounded-xl font-bold border-2 border-gray-200 text-brand-dark hover:border-[#0A0A0A] transition text-[15px] inline-flex items-center justify-center gap-2">
+          <a href="tel:+919481453355" className="px-8 py-3 rounded-xl font-bold border-2 border-[#DEE4EF] text-[#102044] hover:border-[#244DED] transition text-[15px] inline-flex items-center justify-center gap-2">
             <Phone size={16} /> Contact Support
           </a>
         </div>
@@ -422,9 +422,9 @@ export default function SchoolRegistrationForm() {
 
       <div className="mt-10 mb-8 min-h-[420px]">
         {errorMsg && (
-          <div className="bg-[#0A0A0A]/[0.05] border-l-4 border-[#0A0A0A] p-4 mb-6 rounded-r-xl flex items-start gap-3">
-            <AlertCircle className="text-[#0A0A0A] flex-shrink-0 mt-0.5" size={18} />
-            <p className="text-[#0A0A0A] text-sm font-medium">{errorMsg}</p>
+          <div className="bg-[#FEF3F2] border-l-4 border-[#B42318] p-4 mb-6 rounded-r-xl flex items-start gap-3">
+            <AlertCircle className="text-[#B42318] flex-shrink-0 mt-0.5" size={18} />
+            <p className="text-[#B42318] text-sm font-medium">{errorMsg}</p>
           </div>
         )}
 
@@ -449,7 +449,7 @@ export default function SchoolRegistrationForm() {
                   ].map(t => (
                     <button key={t.value} type="button" onClick={() => setFormData(p => ({ ...p, schoolType: t.value }))}
                       className={`flex-1 px-3 py-3 rounded-xl text-sm font-semibold transition cursor-pointer ${formData.schoolType === t.value
-                        ? 'bg-[#0A0A0A] text-[#FAFAFA]/15 border-2 border-[#0A0A0A] text-brand-dark'
+                        ? 'bg-[#EAF0FF] border-2 border-[#244DED] text-[#244DED]'
                         : 'bg-gray-50 border-2 border-gray-200 text-gray-500 hover:border-gray-300'}`}>
                       {t.label}
                     </button>
@@ -502,15 +502,15 @@ export default function SchoolRegistrationForm() {
                       if (otpVerified) { setOtpVerified(false); setOtpSent(false); setOtpCode(['','','','','','']); }
                     }}
                     maxLength={10} placeholder="10-digit number"
-                    className={`flex-1 px-4 py-3 rounded-r-xl bg-gray-50 border border-gray-200 focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/20 outline-none transition text-[15px] ${otpVerified ? 'bg-[#0A0A0A]/[0.06] border-[#0A0A0A]/20' : ''}`}
+                    className={`flex-1 px-4 py-3 rounded-r-xl bg-[#F6F8FC] border border-[#DEE4EF] focus:border-[#244DED] focus:ring-2 focus:ring-[#244DED]/20 outline-none transition text-[15px] ${otpVerified ? 'bg-[#ECFDF3] border-[#086745]/25' : ''}`}
                     disabled={otpVerified} />
                   {otpVerified ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#0A0A0A]/[0.06] text-[#0A0A0A] rounded-xl text-xs font-bold whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#ECFDF3] text-[#086745] rounded-xl text-xs font-bold whitespace-nowrap">
                       <ShieldCheck size={14} /> Verified
                     </span>
                   ) : (
                     <button type="button" onClick={sendOTP} disabled={otpLoading || otpCountdown > 0 || formData.ownerPhone.length !== 10}
-                      className="px-4 py-2 bg-[#0A0A0A] text-[#FAFAFA] rounded-xl text-xs font-bold hover:bg-[#1C1C1C] transition whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                      className="px-4 py-2 bg-[#244DED] text-white rounded-xl text-xs font-bold hover:bg-[#193AC4] transition whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                       {otpLoading ? <Loader2 size={14} className="animate-spin" /> : otpCountdown > 0 ? `${otpCountdown}s` : otpSent ? 'Resend' : 'Send OTP'}
                     </button>
                   )}
@@ -527,12 +527,12 @@ export default function SchoolRegistrationForm() {
                     <input key={i} ref={el => { otpRefs.current[i] = el; }} type="text" inputMode="numeric" maxLength={1} value={d}
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => { if (e.key === 'Backspace' && !otpCode[i] && i > 0) otpRefs.current[i-1]?.focus(); }}
-                      className={`w-12 h-14 text-center text-xl font-bold border-2 rounded-xl outline-none transition ${d ? 'border-[#0A0A0A] bg-[#0A0A0A] text-[#FAFAFA]/10 text-brand-dark' : 'border-gray-200 bg-white text-gray-700'} focus:border-[#0A0A0A]`} />
+                      className={`w-12 h-14 text-center text-xl font-bold border-2 rounded-xl outline-none transition ${d ? 'border-[#244DED] bg-[#EAF0FF] text-[#102044]' : 'border-[#DEE4EF] bg-white text-[#52617A]'} focus:border-[#244DED]`} />
                   ))}
                 </div>
-                {otpError && <p className="text-[#0A0A0A] text-xs text-center mb-2">{otpError}</p>}
+                {otpError && <p className="text-[#B42318] text-xs text-center mb-2">{otpError}</p>}
                 <button type="button" onClick={verifyOTP} disabled={otpLoading || otpCode.join('').length !== 6}
-                  className="w-full py-3 bg-[#0A0A0A] text-white rounded-xl font-bold hover:bg-black transition disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2">
+                  className="w-full py-3 bg-[#244DED] text-white rounded-xl font-bold hover:bg-[#193AC4] transition disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2">
                   {otpLoading ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
                   {otpLoading ? 'Verifying...' : 'Verify OTP'}
                 </button>
@@ -553,7 +553,7 @@ export default function SchoolRegistrationForm() {
                   {['male', 'female', 'other'].map(g => (
                     <button key={g} type="button" onClick={() => setFormData(p => ({ ...p, ownerGender: g }))}
                       className={`flex-1 py-3 rounded-xl text-sm font-semibold transition capitalize cursor-pointer ${formData.ownerGender === g
-                        ? 'bg-[#0A0A0A] text-[#FAFAFA]/15 border-2 border-[#0A0A0A] text-brand-dark'
+                        ? 'bg-[#EAF0FF] border-2 border-[#244DED] text-[#244DED]'
                         : 'bg-gray-50 border-2 border-gray-200 text-gray-500 hover:border-gray-300'}`}>
                       {g}
                     </button>
@@ -656,8 +656,8 @@ export default function SchoolRegistrationForm() {
                 onRemove={() => setDocs(p => ({...p, docBusinessReg: null}))} />
             </div>
             {(fieldErrors.docRtoLicense || fieldErrors.docPanCard || fieldErrors.docAadhaarCard || fieldErrors.docOwnerPhoto) && (
-              <div className="mt-4 bg-[#0A0A0A]/[0.05] border-l-4 border-[#0A0A0A] p-3 rounded-r-xl">
-                <p className="text-[#0A0A0A] text-sm font-medium">Please upload all required documents marked with *</p>
+              <div className="mt-4 bg-[#FEF3F2] border-l-4 border-[#B42318] p-3 rounded-r-xl">
+                <p className="text-[#B42318] text-sm font-medium">Please upload all required documents marked with *</p>
               </div>
             )}
           </div>
@@ -672,7 +672,7 @@ export default function SchoolRegistrationForm() {
                 <p className="text-gray-400 text-sm mt-1">Add your training vehicles (minimum 1 required)</p>
               </div>
               <button type="button" onClick={addVehicle}
-                className="flex items-center gap-2 text-brand-dark bg-[#0A0A0A] text-[#FAFAFA] px-4 py-2.5 rounded-xl font-bold hover:bg-[#1C1C1C] transition text-sm cursor-pointer self-start">
+                className="flex items-center gap-2 bg-[#244DED] text-white px-4 py-2.5 rounded-xl font-bold hover:bg-[#193AC4] transition text-sm cursor-pointer self-start">
                 <Plus size={16} /> Add Vehicle
               </button>
             </div>
@@ -681,7 +681,7 @@ export default function SchoolRegistrationForm() {
               {vehicles.map((vehicle, idx) => (
                 <div key={idx} className="p-5 rounded-xl border border-gray-200 bg-gray-50/50 relative">
                   {vehicles.length > 1 && (
-                    <button type="button" onClick={() => removeVehicle(idx)} className="absolute top-3 right-3 text-gray-400 hover:text-[#0A0A0A] transition p-2 cursor-pointer">
+                    <button type="button" onClick={() => removeVehicle(idx)} className="absolute top-3 right-3 text-[#64748B] hover:text-[#B42318] transition p-2 cursor-pointer">
                       <Trash2 size={18} />
                     </button>
                   )}
@@ -738,7 +738,7 @@ export default function SchoolRegistrationForm() {
               <div className="bg-gray-50 rounded-xl p-5 border border-gray-200">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">School Information</h3>
-                  <button type="button" onClick={() => setCurrentStep(1)} className="text-xs text-[#0A0A0A] font-bold hover:underline cursor-pointer">Edit</button>
+                  <button type="button" onClick={() => setCurrentStep(1)} className="text-xs text-[#244DED] font-bold hover:underline cursor-pointer">Edit</button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
                   <div><span className="block text-gray-400 text-xs">Name</span><span className="font-semibold text-brand-dark">{formData.schoolName}</span></div>
@@ -752,7 +752,7 @@ export default function SchoolRegistrationForm() {
               <div className="bg-gray-50 rounded-xl p-5 border border-gray-200">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Owner Details</h3>
-                  <button type="button" onClick={() => setCurrentStep(2)} className="text-xs text-[#0A0A0A] font-bold hover:underline cursor-pointer">Edit</button>
+                  <button type="button" onClick={() => setCurrentStep(2)} className="text-xs text-[#244DED] font-bold hover:underline cursor-pointer">Edit</button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
                   <div><span className="block text-gray-400 text-xs">Name</span><span className="font-semibold text-brand-dark">{formData.ownerName}</span></div>
@@ -765,7 +765,7 @@ export default function SchoolRegistrationForm() {
               <div className="bg-gray-50 rounded-xl p-5 border border-gray-200">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Location</h3>
-                  <button type="button" onClick={() => setCurrentStep(3)} className="text-xs text-[#0A0A0A] font-bold hover:underline cursor-pointer">Edit</button>
+                  <button type="button" onClick={() => setCurrentStep(3)} className="text-xs text-[#244DED] font-bold hover:underline cursor-pointer">Edit</button>
                 </div>
                 <p className="text-sm font-semibold text-brand-dark">{formData.address}</p>
                 <p className="text-sm text-gray-500">{formData.city}, {formData.state} — {formData.pinCode}</p>
@@ -775,15 +775,15 @@ export default function SchoolRegistrationForm() {
               <div className="bg-gray-50 rounded-xl p-5 border border-gray-200">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Documents</h3>
-                  <button type="button" onClick={() => setCurrentStep(4)} className="text-xs text-[#0A0A0A] font-bold hover:underline cursor-pointer">Edit</button>
+                  <button type="button" onClick={() => setCurrentStep(4)} className="text-xs text-[#244DED] font-bold hover:underline cursor-pointer">Edit</button>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {docs.docRtoLicense && <span className="px-3 py-1 bg-[#0A0A0A]/[0.06] text-[#0A0A0A] rounded-full text-xs font-bold">RTO License ✓</span>}
-                  {docs.docPanCard && <span className="px-3 py-1 bg-[#0A0A0A]/[0.06] text-[#0A0A0A] rounded-full text-xs font-bold">PAN ✓</span>}
-                  {docs.docAadhaarCard && <span className="px-3 py-1 bg-[#0A0A0A]/[0.06] text-[#0A0A0A] rounded-full text-xs font-bold">Aadhaar ✓</span>}
-                  {docs.docOwnerPhoto && <span className="px-3 py-1 bg-[#0A0A0A]/[0.06] text-[#0A0A0A] rounded-full text-xs font-bold">Photo ✓</span>}
-                  {docs.docGstCert && <span className="px-3 py-1 bg-[#0A0A0A]/10 text-[#0A0A0A] rounded-full text-xs font-bold">GST ✓</span>}
-                  {docs.docBusinessReg && <span className="px-3 py-1 bg-[#0A0A0A]/10 text-[#0A0A0A] rounded-full text-xs font-bold">Business Reg ✓</span>}
+                  {docs.docRtoLicense && <span className="px-3 py-1 bg-[#ECFDF3] text-[#086745] rounded-full text-xs font-bold">RTO License ✓</span>}
+                  {docs.docPanCard && <span className="px-3 py-1 bg-[#ECFDF3] text-[#086745] rounded-full text-xs font-bold">PAN ✓</span>}
+                  {docs.docAadhaarCard && <span className="px-3 py-1 bg-[#ECFDF3] text-[#086745] rounded-full text-xs font-bold">Aadhaar ✓</span>}
+                  {docs.docOwnerPhoto && <span className="px-3 py-1 bg-[#ECFDF3] text-[#086745] rounded-full text-xs font-bold">Photo ✓</span>}
+                  {docs.docGstCert && <span className="px-3 py-1 bg-[#EAF0FF] text-[#244DED] rounded-full text-xs font-bold">GST ✓</span>}
+                  {docs.docBusinessReg && <span className="px-3 py-1 bg-[#EAF0FF] text-[#244DED] rounded-full text-xs font-bold">Business Reg ✓</span>}
                 </div>
               </div>
 
@@ -791,7 +791,7 @@ export default function SchoolRegistrationForm() {
               <div className="bg-gray-50 rounded-xl p-5 border border-gray-200">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Vehicles ({vehicles.length})</h3>
-                  <button type="button" onClick={() => setCurrentStep(5)} className="text-xs text-[#0A0A0A] font-bold hover:underline cursor-pointer">Edit</button>
+                  <button type="button" onClick={() => setCurrentStep(5)} className="text-xs text-[#244DED] font-bold hover:underline cursor-pointer">Edit</button>
                 </div>
                 <div className="space-y-1">
                   {vehicles.filter(v => v.make).map((v, i) => (
@@ -802,14 +802,14 @@ export default function SchoolRegistrationForm() {
             </div>
 
             {/* Agreement */}
-            <div className="space-y-3 bg-white p-5 border-2 border-gray-200 rounded-xl">
+            <div className="space-y-3 bg-white p-5 border-2 border-[#DEE4EF] rounded-xl">
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" name="confirmAccurate" checked={formData.confirmAccurate} onChange={handleChange} className="mt-1 w-5 h-5 accent-[#0A0A0A] cursor-pointer" />
+                <input type="checkbox" name="confirmAccurate" checked={formData.confirmAccurate} onChange={handleChange} className="mt-1 w-5 h-5 accent-[#244DED] cursor-pointer" />
                 <span className="text-gray-700 text-sm leading-relaxed">I confirm that all information provided is accurate and I possess the original documents for verification.</span>
               </label>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" name="agreeTerms" checked={formData.agreeTerms} onChange={handleChange} className="mt-1 w-5 h-5 accent-[#0A0A0A] cursor-pointer" />
-                <span className="text-gray-700 text-sm leading-relaxed">I agree to DriveShala's <a href="/terms" className="text-[#0A0A0A] font-semibold hover:underline" target="_blank">Terms of Service</a> and <a href="/privacy" className="text-[#0A0A0A] font-semibold hover:underline" target="_blank">Privacy Policy</a>.</span>
+                <input type="checkbox" name="agreeTerms" checked={formData.agreeTerms} onChange={handleChange} className="mt-1 w-5 h-5 accent-[#244DED] cursor-pointer" />
+                <span className="text-gray-700 text-sm leading-relaxed">I agree to DriveShala's <a href="/terms" className="text-[#244DED] font-semibold hover:underline" target="_blank">Terms of Service</a> and <a href="/privacy" className="text-[#244DED] font-semibold hover:underline" target="_blank">Privacy Policy</a>.</span>
               </label>
             </div>
           </div>
@@ -827,13 +827,13 @@ export default function SchoolRegistrationForm() {
 
         {currentStep < 6 ? (
           <button type="button" onClick={handleNext}
-            className="flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold bg-[#0A0A0A] text-[#0A0A0A] hover:bg-[#1C1C1C] transition shadow-md text-sm cursor-pointer">
+            className="flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold bg-[#244DED] text-white hover:bg-[#193AC4] transition shadow-md text-sm cursor-pointer">
             Next Step <ArrowRight size={18} />
           </button>
         ) : (
           <button type="button" onClick={handleSubmit} disabled={isSubmitting}
             className={`flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold transition shadow-md text-sm cursor-pointer ${
-              isSubmitting ? 'bg-gray-400 text-white cursor-not-allowed' : 'bg-[#0A0A0A] text-white hover:bg-black'
+              isSubmitting ? 'bg-[#C7D5FF] text-white cursor-not-allowed' : 'bg-[#244DED] text-white hover:bg-[#193AC4]'
             }`}>
             {isSubmitting ? (
               <><Loader2 size={18} className="animate-spin" /> Submitting...</>

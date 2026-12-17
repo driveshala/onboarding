@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export default function FinalCTASection() {
   return (
-    <section className="bg-[#0A0A0A] text-white">
+    <section className="bg-[#102044] text-white">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 py-20 sm:py-28 lg:py-32">
         <div className="max-w-[560px] mx-auto text-center">
           <h2 className="text-[28px] sm:text-[38px] lg:text-[44px] font-extrabold leading-[1.1] tracking-[-0.03em] text-white">
@@ -17,7 +17,7 @@ export default function FinalCTASection() {
               href="https://school.driveshala.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-7 py-3.5 text-[14px] font-semibold text-[#FAFAFA] bg-[#0A0A0A] rounded-xl hover:bg-[#1C1C1C] transition-colors text-center"
+              className="w-full sm:w-auto px-7 py-3.5 text-[14px] font-semibold text-white bg-[#244DED] rounded-xl hover:bg-[#193AC4] transition-colors text-center"
             >
               Register driving school
             </a>

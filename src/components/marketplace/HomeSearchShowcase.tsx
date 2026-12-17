@@ -41,30 +41,31 @@ export function HomeSearchShowcase({
   const reducedMotion = Boolean(useReducedMotion());
 
   return (
-    <div className="flex w-full flex-col bg-white text-left text-[#0A0A0A]">
+    <div className="flex w-full flex-col bg-white text-left text-[#102044]">
       {/* Window Toolbar Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0A0A0A]/10 bg-[#FAFAFA] px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[#DEE4EF] bg-[#F6F8FC] px-3.5 py-2.5 sm:px-6 sm:py-3">
+        <div className="flex min-w-0 items-center gap-2">
           <img
-            src="/brand/symbol_obsidian-transparent.svg"
+            src="/brand/Symbol-Primary.svg"
             alt="DriveShala"
             className="h-5 w-5 shrink-0 object-contain"
           />
-          <span className="font-mono text-[11.5px] font-bold tracking-tight text-[#0A0A0A]">
-            DriveShala Search
+          <span className="truncate font-mono text-[11.5px] font-bold tracking-tight text-[#102044]">
+            DriveShala<span className="hidden sm:inline"> Search</span>
           </span>
-          <span className="hidden rounded-full border border-[#0A0A0A]/15 bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#0A0A0A]/75 sm:inline-flex">
-            {totalSchoolsCount} active {totalSchoolsCount === 1 ? 'school' : 'schools'}
+          <span className="inline-flex shrink-0 rounded-full border border-[#C7D5FF] bg-[#EAF0FF] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#244DED] sm:px-2.5 sm:text-[10.5px]">
+            {totalSchoolsCount} {totalSchoolsCount === 1 ? 'school' : 'schools'}
           </span>
         </div>
 
         <Link
           to={mapExplorerHref}
-          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#0A0A0A]/18 bg-white px-3 py-1 font-mono text-[11px] font-semibold text-[#0A0A0A] transition hover:border-[#0A0A0A] hover:bg-[#FAFAFA] sm:min-h-0"
+          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-[#DEE4EF] bg-white px-2.5 font-mono text-[11px] font-semibold text-[#102044] transition hover:border-[#244DED] hover:text-[#244DED] sm:px-3"
         >
-          <MapIcon className="h-3 w-3" />
-          <span>Full Map Explorer</span>
-          <ArrowRight className="h-3 w-3" />
+          <MapIcon className="h-3 w-3 shrink-0" />
+          <span className="sm:hidden">Map</span>
+          <span className="hidden sm:inline">Full Map Explorer</span>
+          <ArrowRight className="h-3 w-3 shrink-0" />
         </Link>
       </div>
 
@@ -73,10 +74,10 @@ export function HomeSearchShowcase({
         <SearchBar cities={cities} onSearch={onSearch} />
 
         {/* City Hubs + Quick Course Filters */}
-        <div className="flex flex-col gap-2.5 border-b border-[#0A0A0A]/10 pb-4">
+        <div className="flex flex-col gap-2.5 border-b border-[#DEE4EF] pb-4">
           {/* City Hubs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <span className="mr-0.5 shrink-0 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#666666]">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
+            <span className="mr-0.5 shrink-0 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#64748B]">
               Hubs:
             </span>
             <button
@@ -84,8 +85,8 @@ export function HomeSearchShowcase({
               onClick={() => onSelectCity('all')}
               className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium transition active:scale-95 sm:min-h-0 ${
                 selectedCity === 'all'
-                  ? 'bg-[#0A0A0A] text-[#FAFAFA]'
-                  : 'border border-[#0A0A0A]/15 bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#0A0A0A]'
+                  ? 'bg-[#244DED] text-white'
+                  : 'border border-[#DEE4EF] bg-[#F6F8FC] text-[#102044] hover:border-[#244DED]/50'
               }`}
             >
               <span>All Cities</span>
@@ -102,8 +103,8 @@ export function HomeSearchShowcase({
                   onClick={() => onSelectCity(city.name)}
                   className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium transition active:scale-95 sm:min-h-0 ${
                     active
-                      ? 'bg-[#0A0A0A] text-[#FAFAFA]'
-                      : 'border border-[#0A0A0A]/15 bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#0A0A0A]'
+                      ? 'bg-[#244DED] text-white'
+                      : 'border border-[#DEE4EF] bg-[#F6F8FC] text-[#102044] hover:border-[#244DED]/50'
                   }`}
                 >
                   <span>{city.name}</span>
@@ -116,7 +117,7 @@ export function HomeSearchShowcase({
           </div>
 
           {/* Course Category & Pickup Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
             {[
               { key: 'all', label: 'All Courses' },
               { key: 'car_manual', label: 'Car Manual' },
@@ -129,10 +130,10 @@ export function HomeSearchShowcase({
                   key={chip.key}
                   type="button"
                   onClick={() => onSelectCourseChip(chip.key as ShowcaseCourseChip)}
-                  className={`h-7 shrink-0 rounded-lg px-2.5 text-[11.5px] transition ${
+                  className={`inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-[12px] transition active:scale-95 sm:h-8 sm:px-3 sm:text-[11.5px] ${
                     active
-                      ? 'bg-[#0A0A0A] font-semibold text-[#FAFAFA]'
-                      : 'border border-[#0A0A0A]/12 bg-white font-medium text-[#404040] hover:border-[#0A0A0A] hover:text-[#0A0A0A]'
+                      ? 'border border-[#C7D5FF] bg-[#EAF0FF] font-semibold text-[#244DED]'
+                      : 'border border-[#DEE4EF] bg-white font-medium text-[#52617A] hover:border-[#244DED]/40 hover:text-[#102044]'
                   }`}
                 >
                   {chip.label}
@@ -142,10 +143,10 @@ export function HomeSearchShowcase({
             <button
               type="button"
               onClick={onTogglePickupOnly}
-              className={`h-7 shrink-0 rounded-lg px-2.5 text-[11.5px] transition ${
+              className={`inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-[12px] transition active:scale-95 sm:h-8 sm:px-3 sm:text-[11.5px] ${
                 pickupOnly
-                  ? 'bg-[#0A0A0A] font-semibold text-[#FAFAFA]'
-                  : 'border border-[#0A0A0A]/12 bg-white font-medium text-[#404040] hover:border-[#0A0A0A] hover:text-[#0A0A0A]'
+                  ? 'border border-[#C7D5FF] bg-[#EAF0FF] font-semibold text-[#244DED]'
+                  : 'border border-[#DEE4EF] bg-white font-medium text-[#52617A] hover:border-[#244DED]/40 hover:text-[#102044]'
               }`}
             >
               Doorstep Pickup
@@ -159,19 +160,19 @@ export function HomeSearchShowcase({
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="h-56 animate-pulse rounded-xl border border-[#0A0A0A]/10 bg-[#FAFAFA]"
+                className="h-56 animate-pulse rounded-xl border border-[#DEE4EF] bg-[#F6F8FC]"
               />
             ))}
           </div>
         ) : visibleSchools.length === 0 ? (
-          <div className="rounded-xl border border-[#0A0A0A]/12 bg-[#FAFAFA] p-8 text-center">
-            <p className="text-[14.5px] font-semibold text-[#0A0A0A]">
+          <div className="rounded-xl border border-[#DEE4EF] bg-[#F6F8FC] p-8 text-center">
+            <p className="text-[14.5px] font-semibold text-[#102044]">
               No active driving schools match that filter yet.
             </p>
             <button
               type="button"
               onClick={onResetFilters}
-              className="mt-3 rounded-lg bg-[#0A0A0A] px-4 py-2 text-[12.5px] font-semibold text-[#FAFAFA]"
+              className="mt-3 rounded-lg bg-[#244DED] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#193AC4]"
             >
               Reset filters
             </button>
@@ -200,15 +201,15 @@ export function HomeSearchShowcase({
         )}
 
         {/* Showcase Footer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#0A0A0A]/10 pt-3.5 text-[12.5px]">
-          <span className="font-mono text-[#666666]">
+        <div className="flex flex-col items-start gap-2.5 border-t border-[#DEE4EF] pt-3.5 text-[12.5px] sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-mono text-[#64748B]">
             Showing {visibleSchools.length} {selectedCity === 'all' ? 'featured & active' : `in ${selectedCity}`}
           </span>
           <Link
             to={mapExplorerHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#0A0A0A] hover:underline"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#C7D5FF] bg-[#EAF0FF] px-3 py-1.5 font-semibold text-[#244DED] transition hover:bg-[#E0E8FF] sm:min-h-0 sm:border-0 sm:bg-transparent sm:p-0 sm:hover:bg-transparent sm:hover:underline"
           >
-            <span>Explore all {totalSchoolsCount} schools with map &amp; PIN distance</span>
+            <span>Explore all {totalSchoolsCount} schools on map</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

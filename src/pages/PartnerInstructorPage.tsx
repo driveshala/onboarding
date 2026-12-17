@@ -27,7 +27,7 @@ export default function PartnerInstructorPage() {
       <Header />
 
       {/* Hero */}
-      <section className="bg-[#0A0A0A] text-white">
+      <section className="bg-[#102044] text-white">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 pt-28 sm:pt-36 lg:pt-44 pb-16 sm:pb-24">
           <div className="max-w-[600px]">
             <Link to="/become-a-partner" className="inline-flex items-center gap-2 text-[13px] text-white/40 hover:text-white transition-colors mb-6">
@@ -44,7 +44,7 @@ export default function PartnerInstructorPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="mailto:support@driveshala.com?subject=Instructor%20Application" className="px-7 py-3.5 text-[14px] font-semibold text-[#0A0A0A] bg-[#FAFAFA] rounded-xl hover:bg-white transition-colors">
+              <a href="mailto:support@driveshala.com?subject=Instructor%20Application" className="px-7 py-3.5 text-[14px] font-semibold text-white bg-[#244DED] rounded-xl hover:bg-[#193AC4] transition-colors">
                 Apply as instructor
               </a>
               <Link to="/become-a-partner/school" className="px-5 py-3.5 text-[14px] font-medium text-white/50 hover:text-white transition-colors">
@@ -59,7 +59,7 @@ export default function PartnerInstructorPage() {
       <section className="py-16 sm:py-24 bg-white">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-[480px] mb-10">
-            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0A0A]">
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#102044]">
               Why instructors choose DriveShala
             </h2>
           </div>
@@ -77,7 +77,7 @@ export default function PartnerInstructorPage() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-[15px] font-semibold text-[#0A0A0A] mb-0.5">{item.title}</h3>
+                  <h3 className="text-[15px] font-semibold text-[#102044] mb-0.5">{item.title}</h3>
                   <p className="text-[14px] text-brand-body leading-[1.65]">{item.text}</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function PartnerInstructorPage() {
       <section className="py-16 sm:py-24 bg-[#F9FAFB]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-[480px] mb-10">
-            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0A0A]">
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#102044]">
               Mobile-first tools
             </h2>
             <p className="mt-3 text-[15px] text-brand-body">Designed for in-vehicle use with quick taps and clear visibility.</p>
@@ -106,7 +106,7 @@ export default function PartnerInstructorPage() {
               { title: 'Offline sync', text: 'Continue logging sessions even in low-connectivity zones. Syncs automatically.' },
             ].map((card, idx) => (
               <div key={idx} className="bg-white p-6">
-                <h3 className="text-[15px] font-semibold text-[#0A0A0A] mb-1">{card.title}</h3>
+                <h3 className="text-[15px] font-semibold text-[#102044] mb-1">{card.title}</h3>
                 <p className="text-[13px] text-brand-body leading-[1.65]">{card.text}</p>
               </div>
             ))}
@@ -117,7 +117,7 @@ export default function PartnerInstructorPage() {
       {/* FAQ */}
       <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-[680px] mx-auto px-5 sm:px-6">
-          <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#0A0A0A] mb-8">
+          <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#102044] mb-8">
             Common questions
           </h2>
           <div className="space-y-1">
@@ -126,7 +126,7 @@ export default function PartnerInstructorPage() {
               return (
                 <div key={i} className={`rounded-lg transition-colors ${isOpen ? 'bg-[#F9FAFB]' : ''}`}>
                   <button onClick={() => setOpenFaq(isOpen ? null : i)} className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer" aria-expanded={isOpen}>
-                    <span className={`text-[15px] font-medium pr-4 ${isOpen ? 'font-semibold' : ''} text-[#0A0A0A]`}>{faq.q}</span>
+                    <span className={`text-[15px] font-medium pr-4 ${isOpen ? 'font-semibold' : ''} text-[#102044]`}>{faq.q}</span>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`flex-shrink-0 transition-transform duration-200 text-brand-muted ${isOpen ? 'rotate-180' : ''}`}>
                       <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
@@ -142,7 +142,7 @@ export default function PartnerInstructorPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#0A0A0A] text-white py-16 sm:py-24">
+      <section className="bg-[#102044] text-white py-16 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10 text-center">
           <div className="max-w-[440px] mx-auto">
             <h2 className="text-[28px] sm:text-[36px] font-extrabold text-white mb-4">
@@ -152,7 +152,7 @@ export default function PartnerInstructorPage() {
               Join our network of verified driving instructors.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href="mailto:support@driveshala.com?subject=Instructor%20Application" className="w-full sm:w-auto px-7 py-3.5 text-[14px] font-semibold text-[#0A0A0A] bg-[#FAFAFA] rounded-xl hover:bg-white transition-colors">
+              <a href="mailto:support@driveshala.com?subject=Instructor%20Application" className="w-full sm:w-auto px-7 py-3.5 text-[14px] font-semibold text-white bg-[#244DED] rounded-xl hover:bg-[#193AC4] transition-colors">
                 Apply as instructor
               </a>
               <Link to="/become-a-partner/school" className="w-full sm:w-auto px-6 py-3.5 text-[14px] font-medium text-white/60 border border-white/12 rounded-xl hover:text-white transition-colors text-center">

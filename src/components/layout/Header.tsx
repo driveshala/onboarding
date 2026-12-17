@@ -24,7 +24,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 left-0 right-0 z-50 h-16 border-b border-[#0A0A0A]/10 bg-[#FAFAFA]/95 backdrop-blur-md transition-shadow ${
+        className={`sticky top-0 left-0 right-0 z-50 h-16 border-b border-[#DEE4EF] bg-[#FAFBFD]/95 backdrop-blur-md transition-shadow ${
           scrolled ? 'shadow-xs' : ''
         }`}
       >
@@ -40,7 +40,7 @@ export default function Header() {
             }}
           >
             <img
-              src="/brand/horizontal_obsidian-transparent.svg"
+              src="/brand/Horizontal-Primary.svg"
               alt="DriveShala"
               className="h-7 w-auto object-contain sm:h-8"
             />
@@ -61,7 +61,7 @@ export default function Header() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[13.5px] font-medium text-[#0A0A0A]/60 transition-colors hover:text-[#0A0A0A]"
+                    className="text-[13.5px] font-medium text-[#52617A] transition-colors hover:text-[#102044]"
                   >
                     {link.label}
                   </a>
@@ -74,8 +74,8 @@ export default function Header() {
                   to={link.href}
                   className={`border-b-2 py-1 text-[13.5px] transition-colors ${
                     isActive
-                      ? 'border-[#0A0A0A] font-semibold text-[#0A0A0A]'
-                      : 'border-transparent font-medium text-[#0A0A0A]/60 hover:text-[#0A0A0A]'
+                      ? 'border-[#244DED] font-semibold text-[#102044]'
+                      : 'border-transparent font-medium text-[#52617A] hover:text-[#102044]'
                   }`}
                 >
                   {link.label}
@@ -89,7 +89,7 @@ export default function Header() {
               href="https://school.driveshala.com/register"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-9 items-center justify-center rounded-lg bg-[#0A0A0A] px-4 text-[13px] font-semibold text-[#FAFAFA] transition-colors hover:bg-[#1C1C1C] sm:inline-flex"
+              className="hidden h-9 items-center justify-center rounded-lg bg-[#244DED] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#193AC4] active:bg-[#19329E] sm:inline-flex"
             >
               Register Your School
             </a>
@@ -97,7 +97,7 @@ export default function Header() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#0A0A0A]/15 bg-[#FAFAFA] text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A]/[0.05] lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#DEE4EF] bg-white text-[#102044] transition-colors hover:bg-[#F6F8FC] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>

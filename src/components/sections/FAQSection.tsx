@@ -38,11 +38,11 @@ export default function FAQSection() {
   const { ref: sectionRef, isVisible } = useScrollReveal()
 
   return (
-    <section id="faq" className="bg-[#F9FAFB] py-16 sm:py-24 lg:py-32">
+    <section id="faq" className="bg-[#F6F8FC] py-16 sm:py-24 lg:py-32">
       <div ref={sectionRef} className="mx-auto max-w-[700px] px-5 sm:px-6">
 
         <div className={`text-center mb-10 sm:mb-14 reveal-hidden ${isVisible ? 'reveal-visible' : ''}`}>
-          <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]">
+          <h2 className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#102044]">
             Frequently asked questions
           </h2>
           <p className="mt-3 text-[15px] text-brand-body leading-[1.7] max-w-[400px] mx-auto">
@@ -64,7 +64,7 @@ export default function FAQSection() {
                   aria-expanded={isOpen}
                 >
                   <span className={`text-[15px] font-medium pr-4 transition-colors ${
-                    isOpen ? 'text-[#0A0A0A] font-semibold' : 'text-[#0A0A0A] group-hover:text-black'
+                    isOpen ? 'text-[#244DED] font-semibold' : 'text-[#102044] group-hover:text-[#244DED]'
                   }`}>
                     {faq.q}
                   </span>
